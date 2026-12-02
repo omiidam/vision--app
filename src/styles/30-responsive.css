@@ -1,0 +1,608 @@
+/* ============================================================
+   21. Responsive
+   ============================================================ */
+@media (max-width: 1100px) {
+  .hero {
+    gap: 30px;
+  }
+
+  .lesson-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .book-float {
+    min-height: 530px;
+  }
+
+  .float-chip {
+    font-size: .6rem;
+    padding: 7px 10px;
+  }
+
+  .chip-b {
+    right: -2%;
+  }
+}
+
+@media (max-width: 1000px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .78fr);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.7rem, 5.4vw, 4.4rem);
+  }
+
+  .book-3d {
+    width: clamp(240px, 26vw, 300px);
+  }
+
+  .lesson-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lesson-card.featured {
+    grid-column: span 2;
+  }
+
+  .progress-card {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px 20px;
+  }
+
+  .progress-card .eyebrow-2 {
+    grid-column: 1 / -1;
+  }
+
+  .progress-card .ring-wrap {
+    grid-column: 1;
+    grid-row: 2 / span 4;
+    margin: 0;
+  }
+
+  .progress-card .progress-lessons {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .progress-stats {
+    grid-column: 2;
+    grid-row: 3;
+    margin: 0;
+  }
+
+  .exam-chip {
+    grid-column: 2;
+    grid-row: 4;
+  }
+
+  .progress-card .btn {
+    grid-column: 2;
+    grid-row: 5;
+    margin: 0;
+    width: 100%;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    gap: 12px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-actions {
+    margin-left: auto;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-top: 58px;
+    text-align: center;
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-lede,
+  .hero-fa {
+    max-width: 620px;
+    text-align: center;
+  }
+
+  .hero-cta,
+  .hero-stats {
+    justify-content: center;
+  }
+
+  .book-float {
+    min-height: 560px;
+    width: min(520px, 100%);
+    margin: 0 auto;
+  }
+
+  .book-3d {
+    width: clamp(260px, 44vw, 330px);
+  }
+
+  .section-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .section-head > p {
+    max-width: 560px;
+  }
+
+  .reader-actions .seg,
+  .reader-palette {
+    display: none;
+  }
+
+  .reader-lesson-switch {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    width: calc(100% - 20px);
+    margin-top: 10px;
+    top: 10px;
+    min-height: 60px;
+    border-radius: 18px;
+  }
+
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  .hero,
+  .library,
+  .features,
+  .quote,
+  .site-footer {
+    width: calc(100% - 24px);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.55rem, 10.6vw, 4rem);
+  }
+
+  .hero-stats {
+    gap: 18px 26px;
+  }
+
+  .book-float {
+    min-height: 500px;
+  }
+
+  .book-float::after {
+    right: 2%;
+    top: 8%;
+  }
+
+  .chip-a {
+    left: 1%;
+  }
+
+  .chip-b {
+    right: 1%;
+  }
+
+  .chip-c {
+    left: 4%;
+  }
+
+  .lesson-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-card.featured,
+  .progress-card {
+    grid-column: auto;
+  }
+
+  .lesson-card.featured {
+    grid-template-columns: 150px minmax(0, 1fr);
+  }
+
+  .mini-book {
+    min-height: 250px;
+  }
+
+  .progress-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .progress-card .ring-wrap {
+    margin: 4px auto 0;
+  }
+
+  .progress-lessons {
+    width: 100%;
+  }
+
+  .progress-stats,
+  .exam-chip,
+  .progress-card .btn {
+    width: 100%;
+  }
+
+  .progress-card .btn {
+    margin-top: 0;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Reader */
+  .reader {
+    padding:
+      max(8px, env(safe-area-inset-top))
+      8px
+      max(8px, env(safe-area-inset-bottom));
+  }
+
+  .reader-bar {
+    min-height: 56px;
+    border-radius: 16px;
+    padding: 5px 7px;
+  }
+
+  .reader-kicker {
+    font-size: .49rem;
+  }
+
+  .reader-heading strong {
+    font-size: .92rem;
+  }
+
+  .icon-btn {
+    width: 39px;
+    height: 39px;
+    border-radius: 11px;
+  }
+
+  .book-stage {
+    padding-top: 9px;
+  }
+
+  .book-page {
+    border-radius: 6px 16px 16px 6px;
+  }
+
+  .book-edge {
+    display: none;
+  }
+
+  .reader-dock {
+    min-height: 56px;
+    margin-top: 8px;
+    padding: 5px 7px;
+  }
+
+  .dock-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .toc-panel {
+    width: min(400px, 100%);
+    padding: 16px;
+  }
+}
+
+@media (max-width: 620px) {
+  .nav-cta {
+    display: none;
+  }
+
+  .palette {
+    gap: 6px;
+    padding: 4px 6px;
+  }
+
+  .palette button {
+    width: 18px;
+    height: 18px;
+  }
+
+  .hero {
+    padding-top: 46px;
+    padding-bottom: 60px;
+  }
+
+  .hero h1 {
+    letter-spacing: -.045em;
+  }
+
+  .hero-lede {
+    font-size: .92rem;
+  }
+
+  .hero-cta {
+    width: 100%;
+  }
+
+  .hero-cta .btn {
+    flex: 1 1 100%;
+  }
+
+  .hero-stats div {
+    min-width: 68px;
+  }
+
+  .book-float {
+    min-height: 440px;
+  }
+
+  .book-3d {
+    width: clamp(238px, 66vw, 290px);
+  }
+
+  .float-chip {
+    font-size: .56rem;
+    padding: 6px 9px;
+  }
+
+  .chip-b {
+    top: 28%;
+  }
+
+  .lesson-card.featured {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+
+  .mini-book {
+    min-height: 220px;
+  }
+
+  .mini-cover {
+    inset: 0 8px 10px 0;
+  }
+
+  .mini-animal {
+    top: 38px;
+    font-size: 2.8rem;
+  }
+
+  .mini-title {
+    bottom: 38px;
+    font-size: 1.2rem;
+  }
+
+  .lesson-body {
+    padding: 8px 2px 4px;
+  }
+
+  .lesson-body h3 {
+    margin-top: 12px;
+    font-size: 1.5rem;
+  }
+
+  .lesson-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .quote {
+    border-radius: 24px;
+  }
+
+  .site-footer {
+    padding-bottom: 32px;
+  }
+
+  /* Reader */
+  .reader-actions .icon-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .reader-kicker {
+    display: none;
+  }
+
+  .reader-heading strong {
+    font-size: .86rem;
+  }
+
+  .reader-dock {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .dock-mid {
+    padding: 0 4px;
+  }
+
+  #dockSection {
+    font-size: .6rem;
+  }
+
+  .toc-head h3 {
+    font-size: 1.25rem;
+  }
+
+  .toc-item {
+    padding: 8px;
+  }
+
+  .toc-copy b {
+    font-size: .74rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-copy small {
+    display: none;
+  }
+
+  .brand-copy b {
+    font-size: .72rem;
+    letter-spacing: .14em;
+  }
+
+  .topbar {
+    padding-left: 10px;
+    padding-right: 8px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.35rem, 11.4vw, 3.2rem);
+  }
+
+  .eyebrow {
+    font-size: .58rem;
+    letter-spacing: .13em;
+  }
+
+  .book-float::after {
+    font-size: 7rem;
+    opacity: .35;
+  }
+
+  .chip-b {
+    display: none;
+  }
+
+  .section-head h2 {
+    font-size: 1.7rem;
+  }
+
+  .progress-card {
+    padding: 18px;
+  }
+
+  #dockSection {
+    display: none;
+  }
+
+  .dock-top {
+    justify-content: center;
+  }
+
+  .toc-panel {
+    padding: 14px;
+  }
+
+  .toc-progress {
+    padding: 10px 12px;
+  }
+
+  .toc-pct {
+    font-size: 1.35rem;
+  }
+
+  .toc-setting {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .toc-setting .palette,
+  .toc-setting .seg {
+    align-self: flex-start;
+  }
+}
+
+@media (max-height: 640px) and (min-width: 761px) {
+  .reader-bar {
+    min-height: 52px;
+  }
+
+  .reader-dock {
+    min-height: 52px;
+    margin-top: 6px;
+  }
+
+  .dock-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .book-stage {
+    padding-top: 6px;
+  }
+}
+
+/* ============================================================
+   22. Motion preferences
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .reader,
+  .turn-sheet,
+  .toc-panel,
+  .book,
+  .lesson-frame,
+  .toast,
+  .reader-loader,
+  .flip-wash {
+    transition: none !important;
+  }
+
+  .flip-wash.run {
+    animation: none !important;
+  }
+}
+
+/* Short screens: give the section list more room in the contents drawer. */
+@media (max-height: 760px) {
+  .toc-footer {
+    gap: 8px;
+    padding-top: 10px;
+  }
+
+  .toc-note,
+  .toc-shortcuts {
+    display: none;
+  }
+
+  .toc-lessons {
+    margin-top: 8px;
+  }
+}

@@ -1,0 +1,216 @@
+/* ============================================================
+   Vision 1 · lesson embed skin
+   The original lesson keeps every feature. This layer removes
+   its outer chrome so it can live inside the glass book frame.
+   ============================================================ */
+
+html {
+  background: #0b0418 !important;
+  color-scheme: dark;
+}
+
+body {
+  background:
+    radial-gradient(65% 50% at 12% 0%, color-mix(in srgb, var(--b2) 17%, transparent), transparent 68%),
+    radial-gradient(55% 55% at 92% 100%, color-mix(in srgb, var(--b4) 13%, transparent), transparent 68%),
+    linear-gradient(158deg, #1a0a31 0%, #0a0416 58%, #0c0621 100%) !important;
+  overflow: hidden !important;
+  font-size: 15.5px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body .bg,
+body .top,
+body .side,
+body .dock,
+body .bar {
+  display: none !important;
+}
+
+.stage {
+  position: absolute !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  perspective: none !important;
+  overflow: hidden !important;
+  background: #0a0418;
+}
+
+.pg {
+  position: absolute !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: clamp(20px, 3.4vw, 42px) clamp(18px, 4vw, 52px) 60px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background:
+    radial-gradient(60% 45% at 12% 0%, color-mix(in srgb, var(--b2) 11%, transparent), transparent 64%),
+    radial-gradient(55% 55% at 95% 100%, color-mix(in srgb, var(--b4) 9%, transparent), transparent 64%),
+    linear-gradient(158deg, #170a2c 0%, #090318 58%, #0b0520 100%) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  transform-origin: left center !important;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--acc) 42%, transparent) transparent;
+  transition: none !important;
+  animation: visionPageIn .58s cubic-bezier(.22, .8, .2, 1) both;
+  will-change: transform, opacity;
+}
+
+.pg.bf,
+.pg.af {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+@keyframes visionPageIn {
+  0% {
+    opacity: 0;
+    transform: perspective(1600px) rotateY(7deg) translateX(26px);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.pg::-webkit-scrollbar {
+  width: 9px;
+}
+
+.pg::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.pg::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--acc) 40%, transparent);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* The shell already shows the page number. */
+.hd .pn {
+  display: none !important;
+}
+
+/* Keep the in-page hint popover centred inside the book. */
+.pop {
+  left: 50% !important;
+  top: 58px !important;
+  width: min(430px, 92vw) !important;
+}
+
+/* A little more presence for the completion button. */
+.dnb {
+  background: linear-gradient(120deg,
+    color-mix(in srgb, var(--acc) 24%, transparent),
+    color-mix(in srgb, var(--acc2) 18%, transparent)) !important;
+  border: 1px solid color-mix(in srgb, var(--acc) 54%, transparent) !important;
+  border-radius: 999px !important;
+  padding: 9px 20px !important;
+  font-weight: 800 !important;
+  letter-spacing: .01em;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.dnb:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--acc) 22%, transparent);
+}
+
+/* Palettes shared with the shell. No pure white anywhere. */
+body[data-t="aurora"] {
+  --b1: #0b0520;
+  --b2: #ff4d9d;
+  --b3: #6d3dff;
+  --b4: #11c9ad;
+  --ink: #eafff8;
+  --mute: #c3b4e8;
+  --acc: #3ef0c8;
+  --acc2: #ffd166;
+  --pnl: rgba(20, 9, 44, .55);
+  --ln: rgba(170, 255, 238, .16);
+}
+
+body[data-t="sunset"] {
+  --b1: #21051d;
+  --b2: #ff7a3d;
+  --b3: #b026ff;
+  --b4: #ff2e7e;
+  --ink: #ffeedd;
+  --mute: #e9b9b1;
+  --acc: #ffd166;
+  --acc2: #6fffe0;
+  --pnl: rgba(42, 7, 36, .56);
+  --ln: rgba(255, 196, 150, .18);
+}
+
+body[data-t="forest"] {
+  --b1: #031a17;
+  --b2: #20d3a4;
+  --b3: #8fe34a;
+  --b4: #0ea5e9;
+  --ink: #e9ffe9;
+  --mute: #a9cfc4;
+  --acc: #8bffbf;
+  --acc2: #ffd166;
+  --pnl: rgba(5, 32, 29, .56);
+  --ln: rgba(150, 255, 210, .18);
+}
+
+/* Slightly calmer cards so the glass frame stays the hero. */
+.cd {
+  background: rgba(7, 3, 18, .26);
+}
+
+@media (max-width: 700px) {
+  .pg {
+    padding: 18px 15px 54px !important;
+  }
+
+  .pop {
+    top: 48px !important;
+  }
+
+  .hd {
+    gap: 12px;
+  }
+
+  .hd .ic {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    border-radius: 14px;
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.28rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg {
+    transition: none !important;
+    animation: none !important;
+  }
+}

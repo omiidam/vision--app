@@ -1,0 +1,60 @@
+plugins {
+    id 'com.android.application'
+}
+
+def repoRoot = rootProject.projectDir.parentFile
+def generatedAssets = layout.buildDirectory.dir("generated/webAssets").get().asFile
+def webApp = new File(repoRoot, "index.html")
+
+/*
+ * The web app is generated at the repository root by build.py. Copy it into
+ * the APK at build time instead of committing a second copy.
+ */
+tasks.register("copyWebApp", Copy) {
+    from(repoRoot) {
+        include "index.html"
+    }
+    into generatedAssets
+    doFirst {
+        if (!webApp.exists()) {
+            throw new GradleException(
+                "index.html is missing. Run 'python3 build.py' in the repository root first."
+            )
+        }
+    }
+}
+
+android {
+    namespace 'com.omiidam.bookvision'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.omiidam.bookvision"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs += generatedAssets
+        }
+    }
+}
+
+tasks.named("preBuild").configure {
+    dependsOn("copyWebApp")
+}

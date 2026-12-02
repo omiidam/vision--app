@@ -1,0 +1,799 @@
+/* ============================================================
+   26. Roadmap — a book-shaped atlas of the four lessons
+   ============================================================ */
+.roadmap {
+  width: min(1240px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: clamp(46px, 6vw, 88px) 0 clamp(24px, 4vw, 48px);
+  scroll-margin-top: 86px;
+}
+
+.roadmap .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
+/* The closed cover that holds the two paper pages. */
+.roadmap-book {
+  position: relative;
+  padding: clamp(12px, 1.6vw, 20px);
+  border: 1px solid rgba(255, 220, 160, .18);
+  border-radius: 32px;
+  background:
+    radial-gradient(120% 90% at 12% 0%, rgba(255, 224, 160, .16), transparent 44%),
+    linear-gradient(142deg, #32201b 0%, #1d1211 48%, #0d0708 100%);
+  box-shadow:
+    20px 26px 0 -8px rgba(0, 0, 0, .3),
+    0 46px 90px rgba(0, 0, 0, .5),
+    inset 0 1px 0 rgba(255, 235, 190, .13);
+}
+
+.roadmap-book::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(255, 225, 170, .09);
+  border-radius: 26px;
+  pointer-events: none;
+}
+
+/* Two-page spread. The gutter is created with inner page shadows. */
+.rb-pages {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+  overflow: hidden;
+  border-radius: 8px 22px 22px 8px;
+  background: #e9cf90;
+  box-shadow: 0 2px 0 rgba(255, 244, 210, .32);
+}
+
+.rb-pages::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 53%;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, rgba(84, 52, 12, .34) 11%, rgba(84, 52, 12, .34) 89%, transparent);
+  box-shadow: 0 0 20px 7px rgba(60, 35, 5, .14);
+  pointer-events: none;
+}
+
+.rb-page {
+  position: relative;
+  min-width: 0;
+  padding: clamp(21px, 2.6vw, 34px);
+}
+
+.rb-left {
+  background:
+    radial-gradient(circle at 16% 12%, rgba(255, 251, 228, .62), transparent 38%),
+    linear-gradient(112deg, #f6e6b6 0%, #eed79c 62%, #e2c27d 100%);
+  box-shadow: inset -42px 0 48px -40px rgba(74, 45, 10, .5);
+}
+
+.rb-right {
+  display: flex;
+  background:
+    radial-gradient(circle at 84% 10%, rgba(255, 251, 228, .58), transparent 42%),
+    linear-gradient(250deg, #f8ecc4 0%, #f0dda6 60%, #e5c786 100%);
+  box-shadow: inset 42px 0 48px -40px rgba(74, 45, 10, .5);
+}
+
+.rb-right::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 58px;
+  height: 58px;
+  border-radius: 0 0 20px 0;
+  background: linear-gradient(135deg, transparent 46%, rgba(120, 80, 25, .16) 50%, rgba(255, 248, 220, .88) 52%);
+  pointer-events: none;
+}
+
+/* Bookmark ribbon over the gutter. */
+.rb-ribbon {
+  position: absolute;
+  top: -10px;
+  left: 53%;
+  z-index: 4;
+  width: 24px;
+  height: 62px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #c64a34, #9d2f20);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .28));
+}
+
+/* Left page — map header */
+.rb-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #8a5a24;
+  font: 800 .57rem/1 var(--font);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.rb-kicker::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+}
+
+.rb-left h3 {
+  margin-top: 9px;
+  color: #2f1d0c;
+  font: 800 clamp(1.45rem, 2.2vw, 1.95rem)/1 var(--display);
+  letter-spacing: -.035em;
+}
+
+.rb-sub {
+  margin-top: 7px;
+  max-width: 430px;
+  color: #6f4a1b;
+  font: 600 .76rem/1.55 var(--font);
+}
+
+/* The map itself */
+.rb-map {
+  position: relative;
+  height: clamp(300px, 31vw, 388px);
+  margin-top: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(122, 79, 27, .23);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 12% 66%, rgba(28, 132, 123, .18), transparent 25%),
+    radial-gradient(circle at 34% 30%, rgba(96, 92, 180, .13), transparent 24%),
+    radial-gradient(circle at 58% 62%, rgba(180, 69, 42, .11), transparent 24%),
+    radial-gradient(circle at 80% 24%, rgba(19, 120, 133, .16), transparent 25%),
+    radial-gradient(rgba(122, 79, 27, .15) 1px, transparent 1.7px) 0 0 / 26px 26px,
+    linear-gradient(160deg, rgba(255, 249, 225, .5), rgba(229, 198, 132, .22));
+}
+
+.map-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #a97a35;
+  pointer-events: none;
+}
+
+.map-contours {
+  opacity: .34;
+}
+
+.map-river {
+  stroke: #2f8f8e;
+  stroke-width: 1.4;
+  stroke-dasharray: 5 7;
+  opacity: .32;
+}
+
+.map-road-base {
+  stroke: rgba(255, 249, 224, .88);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.map-road {
+  stroke: #8a5a24;
+  stroke-width: 3;
+  stroke-dasharray: 10 9;
+  stroke-linecap: round;
+  opacity: .9;
+}
+
+.map-note {
+  position: absolute;
+  z-index: 1;
+  color: #9a4a2a;
+  font: 800 .48rem/1 var(--font);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.map-start {
+  left: 10%;
+  top: 78%;
+  transform: translateX(-50%);
+}
+
+.map-finish {
+  left: 80%;
+  top: 10%;
+  transform: translateX(-50%);
+  color: #0f6464;
+}
+
+.map-compass {
+  position: absolute;
+  right: 3.4%;
+  bottom: 4.5%;
+  width: 54px;
+  height: 54px;
+  color: #8a5a24;
+  opacity: .72;
+}
+
+.map-compass text {
+  fill: currentColor;
+  font: 800 7px var(--font);
+  letter-spacing: .08em;
+}
+
+/* Lesson stops */
+.map-stop {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #35210d;
+  text-align: left;
+  cursor: pointer;
+  transform: translate(-26px, -50%);
+}
+
+.map-stop-end {
+  flex-direction: row-reverse;
+  text-align: right;
+  transform: translate(calc(26px - 100%), -50%);
+}
+
+.stop-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  border: 1.5px solid #9b6829;
+  border-radius: 50%;
+  background: #fbf1cc;
+  box-shadow:
+    0 0 0 4px rgba(255, 247, 218, .55),
+    0 8px 18px rgba(80, 48, 8, .22);
+  transition: transform .25s ease, background .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.stop-emoji {
+  font-size: 1.18rem;
+  line-height: 1;
+}
+
+.stop-no {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #8a5a24;
+  color: #fff3cf;
+  font: 800 .52rem/1 var(--font);
+  transition: background .25s ease;
+}
+
+.stop-label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 9px;
+  border: 1px solid rgba(122, 79, 27, .18);
+  border-radius: 9px;
+  background: rgba(255, 248, 222, .76);
+  box-shadow: 0 4px 12px rgba(80, 48, 8, .08);
+  transition: background .25s ease, border-color .25s ease, color .25s ease;
+}
+
+.stop-label b {
+  font: 800 .68rem/1.15 var(--display);
+}
+
+.stop-label small {
+  color: #7a521f;
+  font: 700 .51rem/1 var(--font);
+  letter-spacing: .035em;
+  transition: color .25s ease;
+}
+
+.map-stop:hover .stop-dot {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.map-stop:focus-visible {
+  outline: none;
+}
+
+.map-stop:focus-visible .stop-dot {
+  outline: 3px solid #b4452a;
+  outline-offset: 3px;
+}
+
+.map-stop.is-active .stop-dot {
+  border-color: #0b4b4b;
+  background: #0f6464;
+  color: #eafff8;
+  box-shadow:
+    0 0 0 5px rgba(15, 100, 100, .17),
+    0 10px 24px rgba(10, 60, 60, .32);
+}
+
+.map-stop.is-active .stop-no {
+  background: #b4452a;
+}
+
+.map-stop.is-active .stop-label {
+  border-color: #0b3d3d;
+  background: #0f4f4f;
+  color: #f3fffb;
+}
+
+.map-stop.is-active .stop-label small {
+  color: #a9ded7;
+}
+
+.rb-legend {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 13px;
+  color: #7a521f;
+  font: 700 .54rem/1 var(--font);
+  letter-spacing: .04em;
+}
+
+.rb-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-stop {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #0f6464;
+  box-shadow: 0 0 0 3px rgba(15, 100, 100, .15);
+}
+
+.legend-route {
+  width: 22px;
+  height: 0;
+  border-top: 2px dashed #8a5a24;
+}
+
+.rb-scale {
+  margin-left: auto;
+  letter-spacing: .13em;
+}
+
+/* Right page — selected lesson itinerary */
+.rd {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  animation: rdIn .34s ease both;
+}
+
+@keyframes rdIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+
+.rd-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #8a5a24;
+  font: 800 .54rem/1 var(--font);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.rd-pages {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border: 1px solid rgba(122, 79, 27, .24);
+  border-radius: 999px;
+  font-size: .51rem;
+  letter-spacing: .05em;
+}
+
+.rd-title {
+  margin-top: 10px;
+  color: #2c1a09;
+  font: 800 clamp(1.3rem, 2vw, 1.66rem)/1.06 var(--display);
+  letter-spacing: -.03em;
+}
+
+.rd-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 10px;
+}
+
+.rd-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  border: 1.5px solid #9b6829;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 24%, #fff8da, #edd394 68%, #d9b46c);
+  box-shadow:
+    0 0 0 3px rgba(255, 247, 218, .55),
+    0 7px 16px rgba(80, 48, 8, .18);
+  font-size: 1.28rem;
+  line-height: 1;
+}
+
+.rd-head-copy {
+  min-width: 0;
+}
+
+.rd-head .rd-title {
+  margin-top: 0;
+}
+
+.rd-fa {
+  margin-top: 4px;
+  color: #7a4a1c;
+  font: 700 .82rem/1.6 var(--fa);
+  text-align: right;
+}
+
+.rd-theme {
+  margin-top: 9px;
+  padding: 7px 10px;
+  border-left: 3px solid #b4452a;
+  border-radius: 0 6px 6px 0;
+  background: rgba(180, 69, 42, .075);
+  color: #5c3a12;
+  font: 700 .64rem/1.45 var(--font);
+}
+
+.rd-stages {
+  margin: 11px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(122, 79, 27, .22);
+}
+
+.rd-stages li {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  padding: 6.5px 0;
+  border-bottom: 1px dashed rgba(122, 79, 27, .24);
+}
+
+.rd-stage {
+  color: #8a5a24;
+  font: 800 .52rem/1.3 var(--font);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.rd-what {
+  color: #33200c;
+  font: 600 .66rem/1.4 var(--font);
+}
+
+.rd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.rd-tags span {
+  padding: 2px 6px;
+  border: 1px solid rgba(122, 79, 27, .28);
+  border-radius: 999px;
+  background: rgba(255, 250, 228, .45);
+  color: #6d4513;
+  font: 700 .5rem/1.4 var(--font);
+}
+
+.rd-foot-note {
+  margin-top: 9px;
+  color: #7a521f;
+  font: 700 .54rem/1.5 var(--font);
+  letter-spacing: .03em;
+}
+
+.rd-open {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0f6464, #0a4a4a);
+  box-shadow: 0 10px 22px rgba(8, 60, 60, .25);
+  color: #f4ffe9;
+  font: 800 .66rem/1 var(--font);
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.rd-open span {
+  transition: transform .2s ease;
+}
+
+.rd-open:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 26px rgba(8, 60, 60, .3);
+}
+
+.rd-open:hover span {
+  transform: translateX(3px);
+}
+
+.rb-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 6px 2px;
+  color: rgba(255, 225, 170, .58);
+  font: 700 .62rem/1.4 var(--font);
+  letter-spacing: .05em;
+}
+
+.rb-foot button {
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ffd166;
+  font: 800 .66rem/1 var(--font);
+  cursor: pointer;
+  transition: color .2s ease;
+}
+
+.rb-foot button:hover {
+  color: #ffe6a6;
+}
+
+/* ---- Tablet ---- */
+@media (max-width: 1100px) {
+  .rb-page {
+    padding: 24px;
+  }
+
+  .rb-left h3 {
+    font-size: 1.5rem;
+  }
+
+  .rb-map {
+    height: 330px;
+  }
+
+  .map-stop {
+    gap: 7px;
+    transform: translate(-23px, -50%);
+  }
+
+  .map-stop-end {
+    transform: translate(calc(23px - 100%), -50%);
+  }
+
+  .stop-dot {
+    width: 46px;
+    height: 46px;
+  }
+
+  .stop-emoji {
+    font-size: 1.05rem;
+  }
+
+  .stop-label {
+    padding: 5px 7px;
+  }
+
+  .stop-label b {
+    font-size: .62rem;
+  }
+
+  .stop-label small {
+    font-size: .47rem;
+  }
+
+  .rd-stages li {
+    grid-template-columns: 76px minmax(0, 1fr);
+    padding: 5.5px 0;
+  }
+
+  .rd-what {
+    font-size: .61rem;
+  }
+}
+
+/* ---- Small tablet / large phone: stack the two pages ---- */
+@media (max-width: 900px) {
+  .rb-pages {
+    grid-template-columns: 1fr;
+  }
+
+  .rb-pages::after,
+  .rb-ribbon {
+    display: none;
+  }
+
+  .rb-left {
+    box-shadow: none;
+  }
+
+  .rb-right {
+    border-top: 1px solid rgba(122, 79, 27, .26);
+    box-shadow: none;
+  }
+
+  .rb-left,
+  .rb-right {
+    padding: 24px 22px;
+  }
+
+  .rb-map {
+    height: 360px;
+  }
+
+  .rd {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .rd-open {
+    margin-top: 17px;
+  }
+}
+
+/* ---- Phone: turn the map into a vertical route ---- */
+@media (max-width: 640px) {
+  .roadmap {
+    width: min(1240px, calc(100% - 24px));
+  }
+
+  .roadmap-book {
+    padding: 10px;
+    border-radius: 26px;
+    box-shadow:
+      10px 14px 0 -4px rgba(0, 0, 0, .3),
+      0 30px 60px rgba(0, 0, 0, .42);
+  }
+
+  .roadmap-book::before {
+    inset: 5px;
+    border-radius: 21px;
+  }
+
+  .rb-pages {
+    border-radius: 6px 16px 16px 6px;
+  }
+
+  .rb-left,
+  .rb-right {
+    padding: 20px 16px;
+  }
+
+  .rb-left h3 {
+    font-size: 1.36rem;
+  }
+
+  .rb-sub {
+    font-size: .7rem;
+  }
+
+  .rb-map {
+    height: auto;
+    margin-top: 14px;
+    padding: 2px 0 4px 30px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    overflow: visible;
+  }
+
+  .rb-map::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 51px;
+    border-left: 2px dashed rgba(138, 90, 36, .42);
+  }
+
+  .map-svg,
+  .map-note,
+  .map-compass,
+  .rb-legend {
+    display: none;
+  }
+
+  .map-stop,
+  .map-stop-end {
+    position: relative;
+    left: auto;
+    top: auto;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    margin: 0 0 10px;
+    text-align: left;
+    transform: none;
+  }
+
+  .map-stop-end .stop-label {
+    text-align: left;
+  }
+
+  .stop-dot {
+    width: 44px;
+    height: 44px;
+  }
+
+  .stop-label {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .stop-label b {
+    font-size: .68rem;
+  }
+
+  .stop-label small {
+    font-size: .5rem;
+  }
+
+  .rd-stages li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding: 6px 0;
+  }
+
+  .rb-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 14px 4px 2px;
+    font-size: .56rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rd {
+    animation: none;
+  }
+
+  .stop-dot,
+  .stop-label,
+  .rd-open,
+  .rd-open span {
+    transition: none;
+  }
+}

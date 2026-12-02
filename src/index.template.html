@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="aurora">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book Vision 1 · The Glass Reader</title>
+<meta name="description" content="A bilingual, glass-morphism reader for Book Vision 1, Lessons 1–4: Saving Nature, Wonders of Creation, The Value of Knowledge, and Travel in the Earth.">
+<meta name="theme-color" content="#080211">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+__STYLES__
+</style>
+</head>
+<body>
+
+<div class="scene" aria-hidden="true">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="blob b4"></div>
+  <div class="grain"></div>
+</div>
+<div class="spotlight" id="spotlight" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="Book Vision 1 home">
+    <span class="brand-mark">V<span>1</span></span>
+    <span class="brand-copy">
+      <b>BOOK VISION 1</b>
+      <small>Glass Reader</small>
+    </span>
+  </a>
+
+  <nav class="nav-links" aria-label="Main navigation">
+    <button type="button" data-scroll="#library">Library</button>
+    <button type="button" data-scroll="#roadmap">Roadmap</button>
+    <button type="button" data-scroll="#why">The reader</button>
+    <button type="button" data-scroll="#quote">About</button>
+  </nav>
+
+  <div class="nav-actions">
+    <div class="palette" id="homePalette" role="group" aria-label="Color palette">
+      <button type="button" data-palette="aurora" class="on" aria-label="Aurora palette" aria-pressed="true"></button>
+      <button type="button" data-palette="solar" aria-label="Solar palette" aria-pressed="false"></button>
+      <button type="button" data-palette="forest" aria-label="Forest palette" aria-pressed="false"></button>
+    </div>
+    <button type="button" class="nav-cta" id="navOpen">Open lesson <span>→</span></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="pulse"></span> Book One · Lessons 01–04</div>
+      <h1>Read the world.<br><span class="grad-text">Discover its wonders.</span></h1>
+      <div class="hero-cta">
+        <button type="button" class="btn btn-primary" id="openLesson">
+          Begin Lesson 01 <span class="btn-arrow">↗</span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="browseToc">Explore 4 open lessons</button>
+      </div>
+      <div class="hero-stats">
+        <div><b id="statLessons">4</b><span>lessons open</span></div>
+        <div><b id="statPages">60</b><span>glass pages</span></div>
+        <div><b>EN + فا</b><span>bilingual</span></div>
+        <div><b id="statExams">80</b><span>exam questions</span></div>
+      </div>
+    </div>
+
+    <div class="book-float" id="bookFloat">
+      <div class="book-3d" id="book3d">
+        <div class="cover">
+          <span class="cover-spine"></span>
+          <div class="cover-inner">
+            <div class="cover-kicker"><span>Book</span><b>VISION 1</b></div>
+            <div class="cover-art">
+              <span class="ghost-num">1–4</span>
+              <span class="sun"></span>
+              <span class="ring"></span>
+              <span class="hill hill-a"></span>
+              <span class="hill hill-b"></span>
+              <span class="animal">🐆 🌌 💡 🧭</span>
+              <span class="leaf leaf-a">🍃</span>
+              <span class="leaf leaf-b">🌿</span>
+            </div>
+            <div class="cover-title">The Glass<br><em>Reader</em></div>
+            <div class="cover-fa">کتاب ۱ · درس ۱ تا ۴</div>
+            <div class="cover-foot"><span>60 interactive sections</span><span class="barcode"></span></div>
+          </div>
+        </div>
+        <div class="book-pages"></div>
+        <div class="book-ribbon"></div>
+        <div class="book-shadow"></div>
+      </div>
+
+      <span class="float-chip chip-a"><b>EN + فا</b> bilingual</span>
+      <span class="float-chip chip-b">🔊 tap to listen</span>
+      <span class="float-chip chip-c"><i>4</i> lessons open</span>
+    </div>
+  </section>
+
+  <section class="library" id="library">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow-2">The library</span>
+        <h2>Your Vision 1 journey</h2>
+      </div>
+    </div>
+
+    <aside class="progress-card reveal" aria-label="Learning progress">
+      <span class="eyebrow-2">Your journey</span>
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" style="stop-color:var(--a3)"></stop>
+              <stop offset=".55" style="stop-color:var(--a2)"></stop>
+              <stop offset="1" style="stop-color:var(--a1)"></stop>
+            </linearGradient>
+          </defs>
+          <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+          <circle class="ring-value" id="homeRing" cx="60" cy="60" r="52" stroke="url(#ringGrad)" stroke-dasharray="326.73" stroke-dashoffset="326.73"></circle>
+        </svg>
+        <div class="ring-center"><b id="homePct">0%</b><span id="homePctSub">of 60 pages</span></div>
+      </div>
+
+      <div class="progress-lessons">
+        <button type="button" class="progress-lesson" data-open-lesson="1">
+          <span class="pl-head"><b>01</b><span>Saving Nature</span><em id="plPct1">0%</em></span>
+          <span class="pl-meter"><i id="plBar1"></i></span>
+        </button>
+        <button type="button" class="progress-lesson" data-open-lesson="2">
+          <span class="pl-head"><b>02</b><span>Wonders of Creation</span><em id="plPct2">0%</em></span>
+          <span class="pl-meter"><i id="plBar2"></i></span>
+        </button>
+        <button type="button" class="progress-lesson" data-open-lesson="3">
+          <span class="pl-head"><b>03</b><span>The Value of Knowledge</span><em id="plPct3">0%</em></span>
+          <span class="pl-meter"><i id="plBar3"></i></span>
+        </button>
+        <button type="button" class="progress-lesson" data-open-lesson="4">
+          <span class="pl-head"><b>04</b><span>Travel in the Earth</span><em id="plPct4">0%</em></span>
+          <span class="pl-meter"><i id="plBar4"></i></span>
+        </button>
+      </div>
+
+      <div class="progress-stats">
+        <div><b id="doneStat">0</b><span>sections done</span></div>
+        <div><b id="visitedStat">4</b><span>explored</span></div>
+      </div>
+      <button type="button" class="exam-chip" id="examChip">
+        <span>🏆</span>
+        <span id="examText">Final exam · 20 questions</span>
+      </button>
+      <button type="button" class="btn btn-ghost wide" id="resumeOpen">Continue reading <span>→</span></button>
+    </aside>
+
+    <div class="lesson-grid">
+      <article class="lesson-card course-card reveal" id="lessonOneCard" tabindex="0" role="button" aria-label="Open Lesson 1, Saving Nature">
+        <div class="lesson-art l1" aria-hidden="true">
+          <span class="lock-num">01</span>
+          <span class="lock-icon">🐆</span>
+          <span class="open-badge"><i></i> Open</span>
+        </div>
+        <div class="lock-body">
+          <div class="pill-row">
+            <span class="pill live"><i></i> Available</span>
+            <span class="pill">Lesson 01</span>
+            <span class="pill">A1–A2</span>
+          </div>
+          <h3>Saving Nature</h3>
+          <p class="fa">حفاظت از طبیعت</p>
+          <p class="lock-desc">Meet the Iranian cheetah, discover the future tense, and practise the words that help us protect the wild.</p>
+          <div class="lesson-meta"><span>📖 15 sections</span><span>🎧 audio</span><span>🏆 final exam</span></div>
+          <div class="lesson-actions">
+            <button type="button" class="btn btn-primary small" id="cardOpen">Open lesson <span>→</span></button>
+            <span class="resume-note" id="resumeNote">Start from page 01</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card course-card reveal" id="lessonTwoCard" tabindex="0" role="button" aria-label="Open Lesson 2, Wonders of Creation">
+        <div class="lesson-art l2" aria-hidden="true">
+          <span class="lock-num">02</span>
+          <span class="lock-icon">🌌</span>
+          <span class="open-badge"><i></i> Open</span>
+        </div>
+        <div class="lock-body">
+          <div class="pill-row">
+            <span class="pill live"><i></i> Available</span>
+            <span class="pill">Lesson 02</span>
+            <span class="pill">A1–A2</span>
+          </div>
+          <h3>Wonders of Creation</h3>
+          <p class="fa">شگفتی‌های آفرینش</p>
+          <p class="lock-desc">Follow a drop of water through the body, the ocean, and the sky — then learn the adjectives that make the world vivid.</p>
+          <div class="lesson-meta"><span>📖 15 sections</span><span>🎧 audio</span><span>🏆 final exam</span></div>
+          <div class="lesson-actions">
+            <button type="button" class="btn btn-primary small" id="lessonTwoOpen">Open lesson <span>→</span></button>
+            <span class="resume-note" id="resumeNote2">Start from page 01</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card course-card reveal" id="lessonThreeCard" tabindex="0" role="button" aria-label="Open Lesson 3, The Value of Knowledge">
+        <div class="lesson-art l3" aria-hidden="true">
+          <span class="lock-num">03</span>
+          <span class="lock-icon">💡</span>
+          <span class="open-badge"><i></i> Open</span>
+        </div>
+        <div class="lock-body">
+          <div class="pill-row">
+            <span class="pill live"><i></i> Available</span>
+            <span class="pill">Lesson 03</span>
+            <span class="pill">A1–A2</span>
+          </div>
+          <h3>The Value of Knowledge</h3>
+          <p class="fa">ارزش دانش</p>
+          <p class="lock-desc">Meet Razi, Toosi, and Edison — scientists who changed the world — then master the past progressive and reflexive pronouns.</p>
+          <div class="lesson-meta"><span>📖 15 sections</span><span>🎧 audio</span><span>🏆 final exam</span></div>
+          <div class="lesson-actions">
+            <button type="button" class="btn btn-primary small" id="lessonThreeOpen">Open lesson <span>→</span></button>
+            <span class="resume-note" id="resumeNote3">Start from page 01</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card course-card reveal" id="lessonFourCard" tabindex="0" role="button" aria-label="Open Lesson 4, Travel in the Earth">
+        <div class="lesson-art l4" aria-hidden="true">
+          <span class="lock-num">04</span>
+          <span class="lock-icon">🧭</span>
+          <span class="open-badge"><i></i> Open</span>
+        </div>
+        <div class="lock-body">
+          <div class="pill-row">
+            <span class="pill live"><i></i> Available</span>
+            <span class="pill">Lesson 04</span>
+            <span class="pill">A1–A2</span>
+          </div>
+          <h3>Travel in the Earth</h3>
+          <p class="fa">سفر در زمین</p>
+          <p class="lock-desc">Travel from Madrid to Mashhad, discover the modals that guide a journey, and learn the prepositions and adverbs that describe the way.</p>
+          <div class="lesson-meta"><span>📖 15 sections</span><span>🎧 audio</span><span>🏆 final exam</span></div>
+          <div class="lesson-actions">
+            <button type="button" class="btn btn-primary small" id="lessonFourOpen">Open lesson <span>→</span></button>
+            <span class="resume-note" id="resumeNote4">Start from page 01</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="roadmap" id="roadmap" aria-labelledby="roadmapTitle">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow-2">The roadmap</span>
+        <h2 id="roadmapTitle">One book, four journeys</h2>
+      </div>
+      <p>Tap any stop on the map to open its nine milestones.</p>
+    </div>
+
+    <div class="roadmap-book reveal">
+      <div class="rb-pages">
+        <div class="rb-page rb-left">
+          <span class="rb-kicker">Book Vision 1 · Atlas of lessons</span>
+          <h3>The route</h3>
+          <p class="rb-sub">From saving the wild to travelling the Earth — every stop is a complete lesson.</p>
+
+          <div class="rb-map" id="roadmapMap" role="group" aria-label="Map of the four Book Vision 1 lessons">
+            <svg class="map-svg" viewBox="0 0 600 380" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <g class="map-contours" fill="none" stroke="currentColor" stroke-width="1">
+                <path d="M-40 34C38 6 118 36 142 96c22 55-30 106-98 100C-22 190-62 108-40 34Z"/>
+                <path d="M-26 268c64-44 146-18 164 40 16 52-50 94-120 84C-46 382-72 304-26 268Z"/>
+                <path d="M398-30c74-16 152 18 186 78 32 56-12 108-78 112-72 4-126-52-124-108 1-42 8-70 16-82Z"/>
+                <path d="M470 272c40-26 92-12 106 24 13 34-16 66-58 70-44 4-78-24-74-54 2-18 12-30 26-40Z"/>
+                <path d="M246 154c26-20 62-8 68 20 6 26-18 48-48 46-30-2-48-22-42-42 2-8 10-18 22-24Z"/>
+              </g>
+              <path class="map-river" d="M590 22c-58 44-46 92-112 112-58 18-74 64-58 114 14 44 72 70 120 78" fill="none"/>
+              <path class="map-road-base" d="M60 251C110 210 150 130 204 114s106 96 144 122 97-96 132-145" fill="none"/>
+              <path class="map-road" d="M60 251C110 210 150 130 204 114s106 96 144 122 97-96 132-145" fill="none"/>
+            </svg>
+
+            <span class="map-note map-start">Start here</span>
+            <span class="map-note map-finish">Finish</span>
+
+            <button type="button" class="map-stop" data-roadmap-lesson="1" style="--x:10%;--y:66%" aria-controls="roadmapDetail" aria-label="Lesson 1, Saving Nature, pages 15 to 41">
+              <span class="stop-dot"><span class="stop-emoji">🐆</span><span class="stop-no">01</span></span>
+              <span class="stop-label"><b>Saving Nature</b><small>pp. 15–41 · 15 sections</small></span>
+            </button>
+
+            <button type="button" class="map-stop" data-roadmap-lesson="2" style="--x:34%;--y:30%" aria-controls="roadmapDetail" aria-label="Lesson 2, Wonders of Creation, pages 43 to 69">
+              <span class="stop-dot"><span class="stop-emoji">🌌</span><span class="stop-no">02</span></span>
+              <span class="stop-label"><b>Wonders of Creation</b><small>pp. 43–69 · 15 sections</small></span>
+            </button>
+
+            <button type="button" class="map-stop" data-roadmap-lesson="3" style="--x:58%;--y:62%" aria-controls="roadmapDetail" aria-label="Lesson 3, The Value of Knowledge, pages 71 to 95">
+              <span class="stop-dot"><span class="stop-emoji">💡</span><span class="stop-no">03</span></span>
+              <span class="stop-label"><b>The Value of Knowledge</b><small>pp. 71–95 · 15 sections</small></span>
+            </button>
+
+            <button type="button" class="map-stop map-stop-end" data-roadmap-lesson="4" style="--x:80%;--y:24%" aria-controls="roadmapDetail" aria-label="Lesson 4, Travel in the Earth, pages 97 to 119">
+              <span class="stop-dot"><span class="stop-emoji">🧭</span><span class="stop-no">04</span></span>
+              <span class="stop-label"><b>Travel in the Earth</b><small>pp. 97–119 · 15 sections</small></span>
+            </button>
+
+            <svg class="map-compass" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/>
+              <path d="M32 10 38 32 32 54 26 32Z" fill="currentColor" opacity=".8"/>
+              <path d="M32 10 32 32 26 32Z" fill="#b4452a"/>
+              <text x="32" y="9" text-anchor="middle">N</text>
+            </svg>
+          </div>
+
+          <div class="rb-legend" aria-hidden="true">
+            <span><i class="legend-stop"></i> Lesson stop</span>
+            <span><i class="legend-route"></i> Reading route</span>
+            <span class="rb-scale">BOOK PP. 15–119</span>
+          </div>
+        </div>
+
+        <div class="rb-page rb-right">
+          <div class="rd" id="roadmapDetail" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <span class="rb-ribbon" aria-hidden="true"></span>
+    </div>
+
+    <div class="rb-foot">
+      <span>9 milestones per lesson · 15 reader sections · 1 final exam</span>
+      <button type="button" data-scroll="#library">Explore the library →</button>
+    </div>
+  </section>
+
+  <section class="features" id="why">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow-2">The experience</span>
+        <h2>A book that feels alive</h2>
+      </div>
+      <p>Every detail is tuned for a bright screen, a dark room, or a phone on the bus.</p>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature-card reveal">
+        <span class="feature-icon">◐</span>
+        <h3>Glass pages</h3>
+        <p>Layered translucency, a stitched spine, and a page that turns like paper — without the glare.</p>
+      </article>
+      <article class="feature-card reveal">
+        <span class="feature-icon">⇄</span>
+        <h3>Bilingual by design</h3>
+        <p>Switch between English, Persian, or both while the layout follows you.</p>
+      </article>
+      <article class="feature-card reveal">
+        <span class="feature-icon">◉</span>
+        <h3>Listen on tap</h3>
+        <p>Tap any highlighted word or speaker to hear clear pronunciation at a learner-friendly speed.</p>
+      </article>
+      <article class="feature-card reveal">
+        <span class="feature-icon">✦</span>
+        <h3>Practice that counts</h3>
+        <p>Flashcards, quick quizzes, and a 20-question final exam keep score for you.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="quote reveal" id="quote">
+    <span class="quote-mark" aria-hidden="true">“</span>
+    <div class="quote-inner" id="quoteInner">
+      <span class="quote-lesson" id="quoteLesson">Lesson 01 · Saving Nature</span>
+      <blockquote id="quoteEn">We made from water<br>every living thing.</blockquote>
+      <p class="fa" id="quoteFa">«و هر چیز زنده‌ای را از آب پدید آوردیم»</p>
+      <span class="quote-credit" id="quoteCredit">Al-Anbia · 30</span>
+    </div>
+    <div class="quote-dots" id="quoteDots" aria-label="Quotes from lessons 1 to 4">
+      <button type="button" data-quote="0" class="on" aria-label="Lesson 1 quote" aria-current="true"></button>
+      <button type="button" data-quote="1" aria-label="Lesson 2 quote"></button>
+      <button type="button" data-quote="2" aria-label="Lesson 3 quote"></button>
+      <button type="button" data-quote="3" aria-label="Lesson 4 quote"></button>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-brand"><span class="brand-mark">V<span>1</span></span> BOOK VISION 1</div>
+  <p>Built for Book Vision 1 · Lessons 1–4 · Saving Nature, Wonders of Creation, The Value of Knowledge &amp; Travel in the Earth</p>
+  <div class="footer-links">
+    <button type="button" id="footerOpen">Open the book</button>
+    <span>·</span>
+    <button type="button" data-scroll="#roadmap">Roadmap</button>
+    <span>·</span>
+    <button type="button" data-scroll="#top">Back to top</button>
+  </div>
+</footer>
+
+<!-- ============================================================
+     Reader
+     ============================================================ -->
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Lesson reader" aria-hidden="true">
+  <div class="turn-sheet" id="turnSheet" data-label="VISION 1 · LESSON 01" aria-hidden="true"></div>
+
+  <header class="reader-bar">
+    <button type="button" class="icon-btn" id="closeReader" aria-label="Back to library">←</button>
+    <div class="reader-heading">
+      <span class="reader-kicker"><i></i> <span id="readerKicker">Lesson 01 · Saving Nature</span></span>
+      <strong id="readerSection">Start</strong>
+    </div>
+    <div class="lesson-switch reader-lesson-switch" id="readerLessonSwitch" role="group" aria-label="Switch lesson">
+      <button type="button" data-lesson-switch="1" class="on">01</button>
+      <button type="button" data-lesson-switch="2">02</button>
+      <button type="button" data-lesson-switch="3">03</button>
+      <button type="button" data-lesson-switch="4">04</button>
+    </div>
+    <div class="reader-actions">
+      <div class="seg lang-seg" id="langSeg" role="group" aria-label="Reading language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="mix" class="on">EN + فا</button>
+        <button type="button" data-lang="fa">فا</button>
+      </div>
+      <div class="palette reader-palette" id="readerPalette" role="group" aria-label="Color palette">
+        <button type="button" data-palette="aurora" class="on" aria-label="Aurora palette" aria-pressed="true"></button>
+        <button type="button" data-palette="solar" aria-label="Solar palette" aria-pressed="false"></button>
+        <button type="button" data-palette="forest" aria-label="Forest palette" aria-pressed="false"></button>
+      </div>
+      <button type="button" class="icon-btn" id="openToc" aria-label="Open table of contents" title="Contents">☰</button>
+    </div>
+  </header>
+
+  <main class="book-stage">
+    <div class="book" id="book">
+      <div class="book-edge left" aria-hidden="true"></div>
+      <div class="book-page">
+        <div class="frame-wrap" id="frameWrap"></div>
+        <div class="flip-wash" id="flipWash" aria-hidden="true"></div>
+        <div class="reader-loader" id="readerLoader">
+          <div class="loader-book" aria-hidden="true"><i></i><i></i><i></i></div>
+          <b id="loaderTitle">Opening Saving Nature</b>
+          <small id="loaderSub">Preparing the glass pages…</small>
+        </div>
+      </div>
+      <div class="book-edge right" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <footer class="reader-dock">
+    <button type="button" class="dock-btn" id="prevPage" aria-label="Previous page">‹</button>
+    <div class="dock-mid">
+      <div class="dock-top">
+        <span id="dockSection">Start</span>
+        <span id="pageNow">01</span>
+        <span class="dock-sep">/</span>
+        <span id="pageTotal">15</span>
+      </div>
+      <div class="dock-progress"><i id="dockBar"></i></div>
+    </div>
+    <button type="button" class="dock-btn" id="nextPage" aria-label="Next page">›</button>
+  </footer>
+
+  <aside class="toc-panel" id="toc" aria-hidden="true" aria-label="Table of contents">
+    <div class="toc-head">
+      <div>
+        <span class="eyebrow-2">Table of contents</span>
+        <h3 id="tocTitle">Saving Nature</h3>
+        <p class="fa" id="tocFa">درس ۱ · حفاظت از طبیعت</p>
+      </div>
+      <button type="button" class="icon-btn" id="closeToc" aria-label="Close table of contents">✕</button>
+    </div>
+
+    <div class="toc-lessons">
+      <span>Lesson · درس</span>
+      <div class="lesson-switch" id="tocLessonSwitch" role="group" aria-label="Switch lesson">
+        <button type="button" data-lesson-switch="1" class="on"><b>01</b><small>Saving Nature</small></button>
+        <button type="button" data-lesson-switch="2"><b>02</b><small>Wonders of Creation</small></button>
+        <button type="button" data-lesson-switch="3"><b>03</b><small>The Value of Knowledge</small></button>
+        <button type="button" data-lesson-switch="4"><b>04</b><small>Travel in the Earth</small></button>
+      </div>
+    </div>
+
+    <div class="toc-progress">
+      <div class="toc-pct" id="tocPct">0%</div>
+      <div class="toc-progress-copy">
+        <b id="tocDone">0 of 15 sections complete</b>
+        <div class="toc-meter"><i id="tocMeter"></i></div>
+      </div>
+    </div>
+
+    <nav class="toc-list" id="tocList" aria-label="Lesson sections"></nav>
+
+    <div class="toc-footer">
+      <div class="toc-setting">
+        <span>Language · زبان</span>
+        <div class="seg lang-seg" id="langSeg2" role="group" aria-label="Reading language">
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="mix" class="on">EN + فا</button>
+          <button type="button" data-lang="fa">فا</button>
+        </div>
+      </div>
+      <div class="toc-setting">
+        <span>Ink · رنگ</span>
+        <div class="palette" id="tocPalette" role="group" aria-label="Color palette">
+          <button type="button" data-palette="aurora" class="on" aria-label="Aurora palette" aria-pressed="true"></button>
+          <button type="button" data-palette="solar" aria-label="Solar palette" aria-pressed="false"></button>
+          <button type="button" data-palette="forest" aria-label="Forest palette" aria-pressed="false"></button>
+        </div>
+      </div>
+      <button type="button" class="toc-next" id="tocNextLesson">
+        <span>Next lesson</span>
+        <b>Wonders of Creation</b>
+        <i>→</i>
+      </button>
+      <button type="button" class="reset-link" id="resetProgress">Reset lesson progress</button>
+      <p class="toc-note">Tip: golden-underlined words open a meaning card and can be spoken aloud.</p>
+      <div class="toc-shortcuts">
+        <span><kbd>←</kbd><kbd>→</kbd> flip pages</span>
+        <span><kbd>Esc</kbd> close</span>
+      </div>
+    </div>
+  </aside>
+
+  <button type="button" class="scrim" id="tocScrim" tabindex="-1" aria-label="Close table of contents"></button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Complete lesson HTML documents, embedded as base64 JSON. -->
+<script id="lessonPayload" type="application/json">__LESSONS_B64__</script>
+<script>
+__APP_JS__
+</script>
+</body>
+</html>

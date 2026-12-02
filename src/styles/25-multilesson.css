@@ -1,0 +1,586 @@
+/* ============================================================
+   Multi-lesson additions and interaction polish
+   ============================================================ */
+
+/* Compact lesson switchers */
+.lesson-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(10, 3, 22, .42);
+}
+
+.lesson-switch button {
+  min-width: 34px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-dim);
+  font: 800 .68rem/1 var(--display);
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.lesson-switch button:hover {
+  color: var(--ink);
+  background: rgba(190, 255, 240, .06);
+}
+
+.lesson-switch button.on {
+  background: color-mix(in srgb, var(--a3) 17%, transparent);
+  color: var(--a3);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--a3) 32%, transparent);
+}
+
+.reader-lesson-switch {
+  flex: 0 0 auto;
+  margin-left: 2px;
+}
+
+/* Lesson picker inside the contents drawer */
+.toc-lessons {
+  flex: 0 0 auto;
+  margin-top: 12px;
+}
+
+.toc-lessons > span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ink-dim);
+  font: 700 .58rem var(--font);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.toc-lessons .lesson-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+}
+
+.toc-lessons .lesson-switch button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-width: 0;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.toc-lessons .lesson-switch b {
+  font: 800 .72rem/1.1 var(--display);
+  letter-spacing: .05em;
+}
+
+.toc-lessons .lesson-switch small {
+  width: 100%;
+  overflow: hidden;
+  color: inherit;
+  font: 600 .57rem/1.35 var(--font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: .72;
+}
+
+/* Per-lesson progress in the home dashboard */
+.progress-lessons {
+  display: grid;
+  gap: 7px;
+  width: 100%;
+}
+
+.progress-lesson {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(10, 3, 22, .26);
+  color: var(--ink-dim);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+
+.progress-lesson:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--a3) 34%, transparent);
+  background: rgba(190, 255, 240, .045);
+}
+
+.pl-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.pl-head b {
+  color: var(--a4);
+  font: 800 .64rem/1 var(--display);
+  letter-spacing: .08em;
+}
+
+.pl-head span {
+  flex: 1;
+  overflow: hidden;
+  color: var(--ink-soft);
+  font: 700 .64rem/1.2 var(--font);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pl-head em {
+  color: var(--ink-dim);
+  font: 700 .6rem/1 var(--font);
+  font-style: normal;
+}
+
+.pl-meter {
+  display: block;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(180, 255, 240, .1);
+}
+
+.pl-meter i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--grad);
+  transition: width .7s cubic-bezier(.22, .8, .2, 1);
+}
+
+/* Lesson 2 open card */
+.lesson-card.course-card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.lesson-card.course-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--a2) 44%, transparent);
+  box-shadow: 0 28px 64px rgba(3, 0, 12, .34);
+}
+
+.lesson-art {
+  position: relative;
+  height: 148px;
+  margin: 10px 10px 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.lesson-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 76% 18%, rgba(255, 240, 190, .2), transparent 42%),
+    linear-gradient(180deg, transparent 40%, rgba(4, 0, 14, .42));
+}
+
+.lesson-art.l2 {
+  background:
+    radial-gradient(circle at 74% 26%, rgba(190, 240, 255, .34) 0 1px, transparent 2px),
+    radial-gradient(circle at 84% 18%, rgba(255, 230, 190, .5) 0 1px, transparent 2px),
+    radial-gradient(circle at 63% 16%, rgba(190, 255, 240, .4) 0 1px, transparent 2px),
+    radial-gradient(circle at 90% 44%, rgba(255, 230, 190, .36) 0 1px, transparent 2px),
+    linear-gradient(145deg, #061b40, #283b8c 46%, #8c2f8f 78%, #d65c73);
+}
+
+.lesson-art.l2::before {
+  content: "";
+  position: absolute;
+  right: 14%;
+  top: 12%;
+  width: 82px;
+  height: 82px;
+  border: 1px solid rgba(190, 240, 255, .34);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 13px rgba(190, 240, 255, .06),
+    0 0 30px rgba(120, 210, 255, .24);
+}
+
+.lesson-art .lock-icon {
+  font-size: 2.9rem;
+}
+
+.open-badge {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border: 1px solid color-mix(in srgb, var(--a3) 42%, transparent);
+  border-radius: 999px;
+  background: rgba(4, 28, 24, .62);
+  color: var(--a3);
+  font: 800 .58rem/1 var(--font);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.open-badge i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--a3);
+  box-shadow: 0 0 8px var(--a3);
+}
+
+.course-card .lock-body {
+  flex: 1;
+  min-height: 0;
+  padding: 14px 16px 16px;
+}
+
+.course-card .lesson-meta {
+  margin-top: 12px;
+}
+
+.course-card .lesson-actions {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding-top: 15px;
+}
+
+.course-card .lesson-actions .btn {
+  width: 100%;
+}
+
+/* Next lesson shortcut in the drawer */
+.toc-next {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--a3) 28%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--a3) 7%, transparent);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.toc-next:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--a3) 48%, transparent);
+  background: color-mix(in srgb, var(--a3) 12%, transparent);
+}
+
+.toc-next[hidden] {
+  display: none;
+}
+
+.toc-next span {
+  color: var(--ink-dim);
+  font: 700 .55rem/1 var(--font);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.toc-next b {
+  flex: 1;
+  color: var(--a3);
+  font: 700 .69rem/1.2 var(--font);
+}
+
+.toc-next i {
+  color: var(--a3);
+  font-style: normal;
+}
+
+/* Keyboard hint */
+.toc-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-top: 9px;
+  color: var(--ink-dim);
+  font: 600 .56rem/1.4 var(--font);
+}
+
+.toc-shortcuts kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 17px;
+  height: 17px;
+  margin-right: 2px;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-bottom-color: var(--line-strong);
+  border-radius: 4px;
+  background: rgba(190, 255, 240, .05);
+  color: var(--ink-soft);
+  font: 700 .54rem/1 var(--font);
+}
+
+.progress-lesson.is-active {
+  border-color: color-mix(in srgb, var(--a3) 42%, transparent);
+  background: color-mix(in srgb, var(--a3) 9%, transparent);
+}
+
+.progress-lesson.is-active .pl-head b {
+  color: var(--a3);
+}
+
+.progress-lesson:focus-visible,
+.course-card:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--a3) 60%, transparent);
+  outline-offset: 3px;
+}
+
+#homePctSub {
+  letter-spacing: .08em;
+}
+
+/* The lesson switcher keeps a subtle divider between the two lessons. */
+.reader-lesson-switch button + button {
+  position: relative;
+}
+
+.reader-lesson-switch button + button::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 50%;
+  width: 1px;
+  height: 12px;
+  transform: translateY(-50%);
+  background: var(--line);
+  pointer-events: none;
+}
+
+.reader-lesson-switch button.on + button::before,
+.reader-lesson-switch button + button.on::before {
+  opacity: 0;
+}
+
+/* ============================================================
+   Home: three-lesson journey layout
+   ============================================================ */
+
+/* The collection cover hosts one emoji per lesson. */
+.cover-art .animal {
+  font-size: clamp(1.7rem, 3vw, 2.45rem);
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+
+/* Uniform lesson art for Lessons 01 and 03 (02 lives above). */
+.lesson-art.l1 {
+  background:
+    radial-gradient(circle at 74% 24%, rgba(220, 255, 190, .32) 0 1px, transparent 2px),
+    radial-gradient(circle at 85% 42%, rgba(200, 255, 220, .28) 0 1px, transparent 2px),
+    linear-gradient(145deg, #062a1c, #12603f 46%, #2f9a5c 78%, #b6d84f);
+}
+
+.lesson-art.l1::before {
+  content: "";
+  position: absolute;
+  right: 12%;
+  top: 13%;
+  width: 78px;
+  height: 78px;
+  border: 1px solid rgba(200, 255, 190, .3);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 13px rgba(200, 255, 190, .05),
+    0 0 30px rgba(120, 240, 170, .24);
+}
+
+.lesson-art.l3 {
+  background:
+    radial-gradient(circle at 72% 22%, rgba(255, 240, 190, .42) 0 1px, transparent 2px),
+    radial-gradient(circle at 86% 36%, rgba(255, 225, 150, .3) 0 1px, transparent 2px),
+    linear-gradient(145deg, #2a1606, #7a3410 46%, #c0731f 78%, #f2c64d);
+}
+
+.lesson-art.l3::before {
+  content: "";
+  position: absolute;
+  right: 12%;
+  top: 12%;
+  width: 78px;
+  height: 78px;
+  border: 1px solid rgba(255, 240, 190, .36);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 13px rgba(255, 220, 150, .06),
+    0 0 30px rgba(255, 200, 90, .26);
+}
+
+.lesson-art.l4 {
+  background:
+    radial-gradient(circle at 74% 24%, rgba(190, 240, 255, .34) 0 1px, transparent 2px),
+    radial-gradient(circle at 86% 42%, rgba(190, 255, 230, .28) 0 1px, transparent 2px),
+    linear-gradient(145deg, #062a35, #0c6074 46%, #1894a3 78%, #7fe0c8);
+}
+
+.lesson-art.l4::before {
+  content: "";
+  position: absolute;
+  right: 12%;
+  top: 13%;
+  width: 78px;
+  height: 78px;
+  border: 1px solid rgba(190, 240, 255, .34);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 13px rgba(190, 240, 255, .06),
+    0 0 30px rgba(90, 220, 210, .26);
+}
+
+/* Progress dashboard above the three lesson cards. */
+@media (min-width: 761px) {
+  .library > .progress-card {
+    display: grid;
+    grid-template-columns: 132px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px 22px;
+    margin-bottom: 16px;
+    padding: 20px 24px;
+  }
+
+  .library > .progress-card .eyebrow-2 {
+    grid-column: 1 / -1;
+  }
+
+  .library > .progress-card .ring-wrap {
+    grid-column: 1;
+    grid-row: 2 / span 4;
+    margin: 0;
+  }
+
+  .library > .progress-card .progress-lessons {
+    grid-column: 2;
+    grid-row: 2;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .library > .progress-card .progress-stats {
+    grid-column: 2;
+    grid-row: 3;
+    margin: 0;
+  }
+
+  .library > .progress-card .exam-chip {
+    grid-column: 2;
+    grid-row: 4;
+  }
+
+  .library > .progress-card .btn {
+    grid-column: 2;
+    grid-row: 5;
+    margin: 0;
+    width: 100%;
+  }
+}
+
+/* Keep the four-lesson dashboard readable on tablets. */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .library > .progress-card .progress-lessons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ============================================================
+   Animated quote rotator — Lesson 01 → 02 → 03
+   ============================================================ */
+.quote-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity .45s ease, transform .5s cubic-bezier(.22, .8, .2, 1);
+  will-change: opacity, transform;
+}
+
+.quote-inner.swap {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.quote-lesson {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(10, 4, 22, .4);
+  color: var(--ink-soft);
+  font: 700 .58rem/1 var(--font);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.quote-lesson::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--a3);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--a3) 70%, transparent);
+}
+
+.quote-dots {
+  display: flex;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.quote-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  transition: width .3s ease, background .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+.quote-dots button:hover {
+  border-color: var(--a2);
+}
+
+.quote-dots button:focus-visible {
+  outline: 2px solid var(--a2);
+  outline-offset: 3px;
+}
+
+.quote-dots button.on {
+  width: 24px;
+  border-color: transparent;
+  background: var(--grad);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--a3) 45%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quote-inner {
+    transition: none;
+  }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.BookVision" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/vision_bg</item>
+        <item name="android:colorAccent">@color/vision_accent</item>
+        <item name="android:statusBarColor">@color/vision_bg</item>
+        <item name="android:navigationBarColor">@color/vision_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Generated build artefacts
+src/lesson-*.embedded.html
+android/app/src/main/assets/index.html
+
+# Android / Gradle
+android/.gradle/
+android/local.properties
+android/**/build/
+android/app/release/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
