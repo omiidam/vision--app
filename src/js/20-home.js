@@ -28,7 +28,15 @@
   var examChip = $('#examChip');
   if (examChip) {
     examChip.addEventListener('click', function () {
-      openReader(state.total - 1);
+      var exams = $('#exams');
+      if (exams) {
+        exams.scrollIntoView({
+          behavior: reducedMotion ? 'auto' : 'smooth',
+          block: 'start'
+        });
+      } else {
+        openReader(state.total - 1);
+      }
     });
   }
 
@@ -564,6 +572,16 @@
     });
     select(startIndex >= 0 ? startIndex : 0);
   }
+
+  /* ============================================================
+     Public bridge for the exam hall
+     ============================================================ */
+  window.BookVision = {
+    openLesson: openLesson,
+    showToast: showToast,
+    lessons: LESSONS,
+    pad: pad
+  };
 
   /* ============================================================
      Boot

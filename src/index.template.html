@@ -36,6 +36,7 @@ __STYLES__
   <nav class="nav-links" aria-label="Main navigation">
     <button type="button" data-scroll="#library">Library</button>
     <button type="button" data-scroll="#roadmap">Roadmap</button>
+    <button type="button" data-scroll="#exams">Exams</button>
     <button type="button" data-scroll="#why">The reader</button>
     <button type="button" data-scroll="#quote">About</button>
   </nav>
@@ -65,7 +66,7 @@ __STYLES__
         <div><b id="statLessons">4</b><span>lessons open</span></div>
         <div><b id="statPages">60</b><span>glass pages</span></div>
         <div><b>EN + فا</b><span>bilingual</span></div>
-        <div><b id="statExams">80</b><span>exam questions</span></div>
+        <div><b id="statExams">31</b><span>exam papers</span></div>
       </div>
     </div>
 
@@ -151,7 +152,7 @@ __STYLES__
       </div>
       <button type="button" class="exam-chip" id="examChip">
         <span>🏆</span>
-        <span id="examText">Final exam · 20 questions</span>
+        <span id="examText">Exam hall · 31 papers</span>
       </button>
       <button type="button" class="btn btn-ghost wide" id="resumeOpen">Continue reading <span>→</span></button>
     </aside>
@@ -333,6 +334,49 @@ __STYLES__
     </div>
   </section>
 
+  <section class="exams" id="exams" aria-labelledby="examsTitle">
+    <div class="section-head exams-head">
+      <div>
+        <span class="eyebrow-2">The exam hall</span>
+        <h2 id="examsTitle">31 papers. One clear path.</h2>
+      </div>
+      <p>Start lesson by lesson, sit the two midterms, then take the final. Every paper scores itself and saves your best result on this device.</p>
+    </div>
+
+    <div class="exam-dash">
+      <div class="exam-dash-copy">
+        <span class="edash-kicker"><i aria-hidden="true"></i> Progress ledger</span>
+        <h3>Your exam journey</h3>
+        <p>Seven skill papers per lesson follow the book exactly — Conversation, Words &amp; Expressions, Reading, Grammar, Listening &amp; Speaking, Pronunciation and Writing. Written answers are kept for self-review against a model answer.</p>
+        <div class="exam-dash-facts">
+          <span><b>31</b> papers</span>
+          <span><b>7</b> skills</span>
+          <span><b>4</b> lessons</span>
+          <span><b>EN + فا</b> support</span>
+        </div>
+        <button type="button" class="exam-reset" id="examResetHistory">Reset exam history</button>
+      </div>
+
+      <div class="exam-dash-ring">
+        <div class="exam-ring-wrap">
+          <svg class="exam-ring" viewBox="0 0 64 64" role="img" aria-label="Exam hall completion">
+            <circle class="er-track" cx="32" cy="32" r="26" fill="none" stroke-width="5"></circle>
+            <circle class="er-value" id="examRing" cx="32" cy="32" r="26" fill="none" stroke-width="5" stroke-linecap="round" transform="rotate(-90 32 32)"></circle>
+          </svg>
+          <span class="exam-ring-label"><b id="examDashPct">0%</b><small>complete</small></span>
+        </div>
+        <b class="exam-dash-main" id="examDashMain">0 of 31</b>
+        <p id="examDashSub">Your best scores are saved on this device.</p>
+      </div>
+    </div>
+
+    <div class="exam-type-tabs" id="examTypeTabs" role="tablist" aria-label="Choose an exam type"></div>
+
+    <div class="exam-crumbs" id="examCrumbs" aria-label="Exam location"></div>
+
+    <div class="exam-stage" id="examStage" aria-live="polite"></div>
+  </section>
+
   <section class="features" id="why">
     <div class="section-head">
       <div>
@@ -361,7 +405,7 @@ __STYLES__
       <article class="feature-card reveal">
         <span class="feature-icon">✦</span>
         <h3>Practice that counts</h3>
-        <p>Flashcards, quick quizzes, and a 20-question final exam keep score for you.</p>
+        <p>Seven skill papers per lesson, two midterms, and a final exam — all scored and saved for you.</p>
       </article>
     </div>
   </section>
@@ -390,6 +434,8 @@ __STYLES__
     <button type="button" id="footerOpen">Open the book</button>
     <span>·</span>
     <button type="button" data-scroll="#roadmap">Roadmap</button>
+    <span>·</span>
+    <button type="button" data-scroll="#exams">Exam hall</button>
     <span>·</span>
     <button type="button" data-scroll="#top">Back to top</button>
   </div>
@@ -520,6 +566,69 @@ __STYLES__
   </aside>
 
   <button type="button" class="scrim" id="tocScrim" tabindex="-1" aria-label="Close table of contents"></button>
+</div>
+
+<!-- ============================================================
+     Exam runner
+     ============================================================ -->
+<div class="exam-runner" id="examRunner" role="dialog" aria-modal="true" aria-labelledby="examRunnerTitle" aria-hidden="true">
+  <header class="er-bar">
+    <button type="button" class="er-icon" id="examClose" aria-label="Close exam">←</button>
+    <div class="er-heading">
+      <span class="er-kicker" id="examRunnerKicker">Lesson 01 · Saving Nature</span>
+      <strong id="examRunnerTitle">Conversation paper</strong>
+    </div>
+    <div class="er-counter" aria-label="Answered questions">
+      <b id="examAnswered">0</b><span>/</span><span id="examTotalQ">5</span>
+      <small>answered</small>
+    </div>
+    <div class="er-timer" id="examTimer"><span aria-hidden="true">⏱</span> 06:00 <small>left</small></div>
+    <button type="button" class="er-quit" id="examQuit">Exit</button>
+  </header>
+
+  <div class="er-progress" aria-hidden="true"><i id="examBar"></i></div>
+
+  <main class="er-body">
+    <div class="er-paper-wrap">
+      <div class="er-paper" id="examPaper"></div>
+    </div>
+
+    <aside class="er-side" aria-label="Question navigator">
+      <div class="er-side-head">
+        <b>Question map</b>
+        <small id="examNavHint">Tap a number to jump</small>
+      </div>
+      <div class="er-dots" id="examDots"></div>
+      <div class="er-legend" aria-hidden="true">
+        <span><i class="dot-current"></i> Current</span>
+        <span><i class="dot-answered"></i> Answered</span>
+        <span><i class="dot-flagged"></i> Flagged</span>
+      </div>
+      <div class="er-side-note">
+        <b>Tip</b>
+        <p>Use <kbd>←</kbd><kbd>→</kbd> to move. Flag a question if you want to come back to it.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="er-dock">
+    <button type="button" class="er-nav" id="examPrev" aria-label="Previous question">‹ <span>Prev</span></button>
+    <button type="button" class="er-flag" id="examFlag" aria-pressed="false">⚑ Flag for review</button>
+    <button type="button" class="er-finish" id="examFinish">Finish &amp; score <span aria-hidden="true">✓</span></button>
+    <button type="button" class="er-nav" id="examNext" aria-label="Next question"><span>Next</span> ›</button>
+  </footer>
+
+  <div class="exam-confirm" id="examConfirm" role="alertdialog" aria-modal="true" aria-labelledby="ecTitle" aria-describedby="ecMessage" aria-hidden="true">
+    <div class="ec-box">
+      <span class="ec-icon" aria-hidden="true">?</span>
+      <h3 id="ecTitle">Finish this paper?</h3>
+      <p id="ecMessage">Unanswered items score 0.</p>
+      <div class="ec-actions">
+        <button type="button" class="ec-ghost" id="ecNo">Keep working</button>
+        <button type="button" class="ec-primary" id="ecYes">Finish paper</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

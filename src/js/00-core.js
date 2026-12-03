@@ -452,9 +452,7 @@
 
     var statExams = $('#statExams');
     if (statExams) {
-      var exams = 0;
-      OPEN_LESSONS.forEach(function (id) { exams += LESSONS[id].examTotal; });
-      statExams.textContent = exams;
+      statExams.textContent = (window.VisionExamBank && window.VisionExamBank.count) || 31;
     }
 
     var tocPct = $('#tocPct');
@@ -506,9 +504,8 @@
 
     var examText = $('#examText');
     if (examText) {
-      examText.textContent = state.exam
-        ? 'Lesson ' + pad(state.lesson) + ' exam · ' + state.exam.score + ' / ' + state.exam.total + ' · retake'
-        : 'Lesson ' + pad(state.lesson) + ' final exam · ' + meta.examTotal + ' questions';
+      examText.textContent = (window.VisionExamSummary && window.VisionExamSummary()) ||
+        'Exam hall · 31 papers';
     }
 
     var openLesson = $('#openLesson');

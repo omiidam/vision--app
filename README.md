@@ -7,7 +7,7 @@ A bilingual (English / فارسی) interactive reader for **Book Vision 1**, Les
 3. The Value of Knowledge
 4. Travel in the Earth
 
-The app includes a glassmorphism landing page, a lesson roadmap, a page-turning reader, bilingual text, tap-to-hear vocabulary, flashcards, glossaries, quizzes, and a 20-question final exam for every lesson.
+The app includes a glassmorphism landing page, a lesson roadmap, a page-turning reader, bilingual text, tap-to-hear vocabulary, flashcards, glossaries, quizzes, and a 31-paper exam hall: seven skill papers per lesson, two midterms, and a final term.
 
 ## Repository layout
 
