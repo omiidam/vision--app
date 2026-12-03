@@ -36,7 +36,7 @@ __STYLES__
   <nav class="nav-links" aria-label="Main navigation">
     <button type="button" data-scroll="#library">Library</button>
     <button type="button" data-scroll="#roadmap">Roadmap</button>
-    <button type="button" data-scroll="#exams">Exams</button>
+    <button type="button" data-exam-open>Exams</button>
     <button type="button" data-scroll="#why">The reader</button>
     <button type="button" data-scroll="#quote">About</button>
   </nav>
@@ -173,7 +173,7 @@ __STYLES__
           <h3>Saving Nature</h3>
           <p class="fa">حفاظت از طبیعت</p>
           <p class="lock-desc">Meet the Iranian cheetah, discover the future tense, and practise the words that help us protect the wild.</p>
-          <div class="lesson-meta"><span>📖 15 sections</span><span>🎧 audio</span><span>🏆 final exam</span></div>
+          <div class="lesson-meta"><span>📖 15 sections</span><span>🎧 audio</span><span>🏆 7 skill papers</span></div>
           <div class="lesson-actions">
             <button type="button" class="btn btn-primary small" id="cardOpen">Open lesson <span>→</span></button>
             <span class="resume-note" id="resumeNote">Start from page 01</span>
@@ -196,7 +196,7 @@ __STYLES__
           <h3>Wonders of Creation</h3>
           <p class="fa">شگفتی‌های آفرینش</p>
           <p class="lock-desc">Follow a drop of water through the body, the ocean, and the sky — then learn the adjectives that make the world vivid.</p>
-          <div class="lesson-meta"><span>📖 15 sections</span><span>🎧 audio</span><span>🏆 final exam</span></div>
+          <div class="lesson-meta"><span>📖 15 sections</span><span>🎧 audio</span><span>🏆 7 skill papers</span></div>
           <div class="lesson-actions">
             <button type="button" class="btn btn-primary small" id="lessonTwoOpen">Open lesson <span>→</span></button>
             <span class="resume-note" id="resumeNote2">Start from page 01</span>
@@ -219,7 +219,7 @@ __STYLES__
           <h3>The Value of Knowledge</h3>
           <p class="fa">ارزش دانش</p>
           <p class="lock-desc">Meet Razi, Toosi, and Edison — scientists who changed the world — then master the past progressive and reflexive pronouns.</p>
-          <div class="lesson-meta"><span>📖 15 sections</span><span>🎧 audio</span><span>🏆 final exam</span></div>
+          <div class="lesson-meta"><span>📖 15 sections</span><span>🎧 audio</span><span>🏆 7 skill papers</span></div>
           <div class="lesson-actions">
             <button type="button" class="btn btn-primary small" id="lessonThreeOpen">Open lesson <span>→</span></button>
             <span class="resume-note" id="resumeNote3">Start from page 01</span>
@@ -242,7 +242,7 @@ __STYLES__
           <h3>Travel in the Earth</h3>
           <p class="fa">سفر در زمین</p>
           <p class="lock-desc">Travel from Madrid to Mashhad, discover the modals that guide a journey, and learn the prepositions and adverbs that describe the way.</p>
-          <div class="lesson-meta"><span>📖 15 sections</span><span>🎧 audio</span><span>🏆 final exam</span></div>
+          <div class="lesson-meta"><span>📖 15 sections</span><span>🎧 audio</span><span>🏆 7 skill papers</span></div>
           <div class="lesson-actions">
             <button type="button" class="btn btn-primary small" id="lessonFourOpen">Open lesson <span>→</span></button>
             <span class="resume-note" id="resumeNote4">Start from page 01</span>
@@ -329,7 +329,7 @@ __STYLES__
     </div>
 
     <div class="rb-foot">
-      <span>9 milestones per lesson · 15 reader sections · 1 final exam</span>
+      <span>9 milestones per lesson · 15 reader sections · 31-paper exam hall</span>
       <button type="button" data-scroll="#library">Explore the library →</button>
     </div>
   </section>
@@ -340,21 +340,20 @@ __STYLES__
         <span class="eyebrow-2">The exam hall</span>
         <h2 id="examsTitle">31 papers. One clear path.</h2>
       </div>
-      <p>Start lesson by lesson, sit the two midterms, then take the final. Every paper scores itself and saves your best result on this device.</p>
     </div>
 
     <div class="exam-dash">
       <div class="exam-dash-copy">
         <span class="edash-kicker"><i aria-hidden="true"></i> Progress ledger</span>
         <h3>Your exam journey</h3>
-        <p>Seven skill papers per lesson follow the book exactly — Conversation, Words &amp; Expressions, Reading, Grammar, Listening &amp; Speaking, Pronunciation and Writing. Written answers are kept for self-review against a model answer.</p>
         <div class="exam-dash-facts">
           <span><b>31</b> papers</span>
           <span><b>7</b> skills</span>
           <span><b>4</b> lessons</span>
           <span><b>EN + فا</b> support</span>
         </div>
-        <button type="button" class="exam-reset" id="examResetHistory">Reset exam history</button>
+        <p class="exam-save-note"><span aria-hidden="true">◈</span> Best scores and unfinished papers are saved on this device.</p>
+        <button type="button" class="exam-enter" id="openExamHall" data-exam-open>Enter the exam hall <span aria-hidden="true">→</span></button>
       </div>
 
       <div class="exam-dash-ring">
@@ -369,12 +368,6 @@ __STYLES__
         <p id="examDashSub">Your best scores are saved on this device.</p>
       </div>
     </div>
-
-    <div class="exam-type-tabs" id="examTypeTabs" role="tablist" aria-label="Choose an exam type"></div>
-
-    <div class="exam-crumbs" id="examCrumbs" aria-label="Exam location"></div>
-
-    <div class="exam-stage" id="examStage" aria-live="polite"></div>
   </section>
 
   <section class="features" id="why">
@@ -435,7 +428,7 @@ __STYLES__
     <span>·</span>
     <button type="button" data-scroll="#roadmap">Roadmap</button>
     <span>·</span>
-    <button type="button" data-scroll="#exams">Exam hall</button>
+    <button type="button" data-exam-open>Exam hall</button>
     <span>·</span>
     <button type="button" data-scroll="#top">Back to top</button>
   </div>
@@ -566,6 +559,42 @@ __STYLES__
   </aside>
 
   <button type="button" class="scrim" id="tocScrim" tabindex="-1" aria-label="Close table of contents"></button>
+</div>
+
+<!-- ============================================================
+     Exam hall
+     ============================================================ -->
+<div class="exam-hall" id="examHall" role="dialog" aria-modal="true" aria-labelledby="examHallTitle" aria-hidden="true">
+  <header class="eh-bar">
+    <button type="button" class="er-icon" id="closeExamHall" aria-label="Back to the home page">←</button>
+    <div class="eh-heading">
+      <span class="er-kicker">Book Vision 1 · Exam desk</span>
+      <strong id="examHallTitle">The exam hall</strong>
+    </div>
+    <div class="eh-progress" aria-label="Exam hall completion">
+      <b id="hallPct">0%</b>
+      <small id="hallMain">0 of 31 papers</small>
+    </div>
+    <button type="button" class="exam-reset" id="examResetHistory">Reset exam history</button>
+  </header>
+
+  <div class="eh-scroll" id="examHallScroll">
+    <div class="eh-inner">
+      <div class="eh-intro">
+        <div>
+          <span class="eyebrow-2">Choose your paper</span>
+          <h2>31 papers. One clear path.</h2>
+        </div>
+        <p>Lesson by lesson, midterms, and the final. Everything is saved as you go.</p>
+      </div>
+
+      <div class="exam-type-tabs" id="examTypeTabs" role="tablist" aria-label="Choose an exam type"></div>
+
+      <div class="exam-crumbs" id="examCrumbs" aria-label="Exam location"></div>
+
+      <div class="exam-stage" id="examStage" aria-live="polite"></div>
+    </div>
+  </div>
 </div>
 
 <!-- ============================================================

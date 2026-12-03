@@ -15,6 +15,7 @@
   var EXAMS = DATA.exams;
   var BY_ID = {};
   var STORE_KEY = 'vision.exams.v1';
+  var DRAFT_KEY = 'vision.exam.drafts.v1';
 
   EXAMS.forEach(function (exam) {
     BY_ID[exam.id] = exam;
@@ -42,6 +43,7 @@
   };
 
   var state = {
+    hallOpen: false,
     type: 'lesson',
     lesson: 1,
     exam: null,
@@ -56,6 +58,7 @@
   };
 
   var records = loadRecords();
+  var drafts = loadDrafts();
   var confirmCallback = null;
   var resetArmed = false;
   var resetTimer = 0;
@@ -125,6 +128,74 @@
     } catch (error) {}
   }
 
+  function loadDrafts() {
+    try {
+      var raw = localStorage.getItem(DRAFT_KEY);
+      var parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function saveDrafts() {
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts));
+    } catch (error) {}
+  }
+
+  function draftFor(id) {
+    var draft = drafts[id];
+    if (!draft || typeof draft !== 'object') return null;
+    if (!Array.isArray(draft.answers) && typeof draft.answers !== 'object') return null;
+    return draft;
+  }
+
+  function persistDraft() {
+    if (!state.exam || state.mode !== 'exam') return;
+    if (!hasDraftContent()) return;
+
+    drafts[state.exam.id] = {
+      answers: state.answers,
+      flags: state.flags,
+      index: state.index,
+      startedAt: state.startedAt,
+      deadline: state.deadline,
+      savedAt: Date.now()
+    };
+    saveDrafts();
+  }
+
+  function clearDraft(id) {
+    if (drafts[id]) {
+      delete drafts[id];
+      saveDrafts();
+    }
+  }
+
+  function hasDraftContent() {
+    if (!state.exam) return false;
+    if (state.index > 0) return true;
+    if (Object.keys(state.flags).some(function (key) { return state.flags[key]; })) return true;
+    return state.exam.items.some(function (item, index) {
+      var value = state.answers[index];
+      if (item.type === 'fill') {
+        return Array.isArray(value) && value.some(function (part) {
+          return String(part === undefined || part === null ? '' : part).trim().length > 0;
+        });
+      }
+      if (item.type === 'desc') return String(value || '').trim().length > 0;
+      if (item.type === 'tf') return typeof value === 'boolean';
+      return typeof value === 'number';
+    });
+  }
+
+  function draftCount() {
+    return Object.keys(drafts).filter(function (id) {
+      return !!BY_ID[id];
+    }).length;
+  }
+
   function recordFor(id) {
     var record = records[id];
     return record && typeof record === 'object' ? record : null;
@@ -149,7 +220,10 @@
 
   function summary() {
     var attempted = attemptedCount();
-    return 'Exam hall · ' + EXAMS.length + ' papers' + (attempted ? ' · ' + attempted + ' done' : '');
+    var pending = draftCount();
+    return 'Exam hall · ' + EXAMS.length + ' papers' +
+      (attempted ? ' · ' + attempted + ' done' : '') +
+      (pending ? ' · ' + pending + ' in progress' : '');
   }
 
   /* ============================================================
@@ -218,6 +292,7 @@
   function render() {
     renderTabs();
     renderDash();
+    renderHallChrome();
     renderCrumbs();
     renderStage();
     updateChip();
@@ -263,7 +338,22 @@
     if (sub) {
       sub.textContent = attempted
         ? 'Average best score ' + averageBest() + '% · saved on this device'
-        : 'Your best scores are saved on this device.';
+        : 'Your best scores and drafts are saved on this device.';
+    }
+  }
+
+  function renderHallChrome() {
+    var attempted = attemptedCount();
+    var pending = draftCount();
+    var pct = Math.round(attempted / EXAMS.length * 100);
+
+    var pctEl = $('#hallPct');
+    if (pctEl) pctEl.textContent = pct + '%';
+
+    var main = $('#hallMain');
+    if (main) {
+      main.textContent = attempted + ' of ' + EXAMS.length + ' papers' +
+        (pending ? ' · ' + pending + ' in progress' : '');
     }
   }
 
@@ -330,7 +420,8 @@
     var skill = SKILLS[exam.skill];
     var info = metrics(exam);
     var record = recordFor(exam.id);
-    var status = statusFor(record);
+    var draft = draftFor(exam.id);
+    var status = draft ? { text: 'In progress · saved', cls: 'is-draft' } : statusFor(record);
     var bestPct = record ? Number(record.bestPct) || 0 : 0;
     var paperNo = EXAMS.filter(function (item) {
       return item.type === 'lesson' && item.lesson === exam.lesson;
@@ -355,10 +446,10 @@
       '<div class="ep-types" aria-label="Question types">' + typeChips(info) + '</div>' +
       '<div class="ep-score">' +
         '<span class="ep-meter" aria-hidden="true"><i style="width:' + bestPct + '%"></i></span>' +
-        '<small>' + (record ? 'Best ' + bestPct + '%' : 'No attempt yet') + '</small>' +
+        '<small>' + (draft ? 'Answers kept on this device' : record ? 'Best ' + bestPct + '%' : 'No attempt yet') + '</small>' +
       '</div>' +
       '<button type="button" class="ep-start" data-exam-start="' + exam.id + '">' +
-        (record ? 'Retake paper' : 'Start paper') + ' <span aria-hidden="true">→</span>' +
+        (draft ? 'Resume paper' : record ? 'Retake paper' : 'Start paper') + ' <span aria-hidden="true">→</span>' +
       '</button>' +
     '</article>';
   }
@@ -383,7 +474,8 @@
   function dossierCard(exam, wide) {
     var info = metrics(exam);
     var record = recordFor(exam.id);
-    var status = statusFor(record);
+    var draft = draftFor(exam.id);
+    var status = draft ? { text: 'In progress · saved', cls: 'is-draft' } : statusFor(record);
     var lessons = coveredLessons(exam.lesson);
     var accent = exam.type === 'final' ? '#ffd166' : (exam.id === 'mid-b' ? '#36f1cd' : '#8b5cff');
     var sealTop = exam.type === 'final' ? 'FINAL' : 'MIDTERM';
@@ -420,10 +512,10 @@
         '</div>' +
         '<div class="ed-foot">' +
           '<button type="button" class="ed-start" data-exam-start="' + exam.id + '">' +
-            (record ? 'Retake ' + (exam.type === 'final' ? 'final' : 'midterm') : 'Start ' + (exam.type === 'final' ? 'final' : 'midterm')) +
+            (draft ? 'Resume ' + (exam.type === 'final' ? 'final' : 'midterm') : record ? 'Retake ' + (exam.type === 'final' ? 'final' : 'midterm') : 'Start ' + (exam.type === 'final' ? 'final' : 'midterm')) +
             ' <span aria-hidden="true">→</span>' +
           '</button>' +
-          '<span class="ed-best">' + (record ? 'Best ' + (Number(record.bestPct) || 0) + '%' : 'No attempt yet') + '</span>' +
+          '<span class="ed-best">' + (draft ? 'Answers kept on this device' : record ? 'Best ' + (Number(record.bestPct) || 0) + '%' : 'No attempt yet') + '</span>' +
         '</div>' +
       '</div>' +
     '</article>';
@@ -447,15 +539,25 @@
     var exam = BY_ID[id];
     if (!exam) return;
 
+    var draft = draftFor(id);
     stopTimer();
     state.exam = exam;
-    state.index = 0;
-    state.answers = {};
-    state.flags = {};
     state.mode = 'exam';
     state.result = null;
-    state.startedAt = Date.now();
-    state.deadline = Date.now() + exam.minutes * 60 * 1000;
+
+    if (draft) {
+      state.answers = draft.answers && typeof draft.answers === 'object' ? draft.answers : {};
+      state.flags = draft.flags && typeof draft.flags === 'object' ? draft.flags : {};
+      state.index = Math.max(0, Math.min(exam.items.length - 1, Number(draft.index) || 0));
+      state.startedAt = Number(draft.startedAt) || Date.now();
+      state.deadline = Number(draft.deadline) || (Date.now() + exam.minutes * 60 * 1000);
+    } else {
+      state.index = 0;
+      state.answers = {};
+      state.flags = {};
+      state.startedAt = Date.now();
+      state.deadline = Date.now() + exam.minutes * 60 * 1000;
+    }
 
     var runner = $('#examRunner');
     if (!runner) return;
@@ -468,14 +570,19 @@
     $('#examRunnerKicker').textContent = examKicker(exam);
     $('#examRunnerTitle').textContent = examTitle(exam);
     $('#examTotalQ').textContent = exam.items.length;
-    $('#examNavHint').textContent = 'Tap a number to jump';
+    $('#examNavHint').textContent = draft ? 'Draft restored · answers saved' : 'Tap a number to jump';
     $('#examTimer').classList.remove('is-low');
     $('#examConfirm').classList.remove('on');
     $('#examConfirm').setAttribute('aria-hidden', 'true');
 
     renderQuestion();
     updateTimerLabel();
-    startTimer();
+
+    if (state.remaining <= 0) {
+      finalizeExam(true);
+    } else {
+      startTimer();
+    }
 
     window.setTimeout(function () {
       var close = $('#examClose');
@@ -545,6 +652,7 @@
 
     renderDots();
     updateRunnerChrome();
+    persistDraft();
   }
 
   function pointsLabel(item) {
@@ -850,6 +958,7 @@
       lastAt: Date.now()
     };
     saveRecords();
+    clearDraft(exam.id);
 
     state.result = result;
     state.mode = 'result';
@@ -859,6 +968,7 @@
 
     renderResults(result);
     renderDash();
+    renderHallChrome();
     updateChip();
     updateTimerLabel();
     renderDots();
@@ -1007,19 +1117,53 @@
     });
   }
 
+  function openHall() {
+    var hall = $('#examHall');
+    if (!hall) return;
+
+    state.hallOpen = true;
+    render();
+    hall.classList.add('open');
+    hall.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('exam-hall-open');
+
+    var scroll = $('#examHallScroll');
+    if (scroll) scroll.scrollTop = 0;
+
+    window.setTimeout(function () {
+      var back = $('#closeExamHall');
+      if (back) back.focus();
+    }, 60);
+  }
+
+  function closeHall() {
+    var hall = $('#examHall');
+    if (!hall || !state.hallOpen) return;
+
+    state.hallOpen = false;
+    hall.classList.remove('open');
+    hall.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('exam-hall-open');
+  }
+
   function closeRunner(force) {
     if (!state.exam) return;
 
     if (!force && state.mode === 'exam' && hasAnyAnswer()) {
       askConfirm(
         'Leave this exam?',
-        'Your answers for this attempt will not be saved. Finished papers are saved automatically.',
+        'Your answers are saved as a draft on this device, so you can resume this paper later.',
         'Leave exam',
         'Keep working',
-        function () { closeRunner(true); }
+        function () {
+          persistDraft();
+          closeRunner(true);
+        }
       );
       return;
     }
+
+    if (state.mode === 'exam') persistDraft();
 
     stopTimer();
     var runner = $('#examRunner');
@@ -1056,6 +1200,17 @@
      Events
      ============================================================ */
   function bind() {
+    document.addEventListener('click', function (event) {
+      if (event.target.closest('[data-exam-open]')) {
+        event.preventDefault();
+        openHall();
+        return;
+      }
+      if (event.target.closest('#closeExamHall')) {
+        closeHall();
+      }
+    });
+
     var tabs = $('#examTypeTabs');
     if (tabs) {
       tabs.addEventListener('click', function (event) {
@@ -1181,6 +1336,7 @@
           state.answers[state.index] = values;
           renderDots();
           updateRunnerChrome();
+          persistDraft();
           return;
         }
 
@@ -1189,6 +1345,7 @@
           state.answers[state.index] = area.value;
           renderDots();
           updateRunnerChrome();
+          persistDraft();
         }
       });
     }
@@ -1249,14 +1406,20 @@
         reset.classList.remove('armed');
         reset.textContent = 'Reset exam history';
         records = {};
+        drafts = {};
         saveRecords();
+        saveDrafts();
         render();
         notify('Exam history cleared · تاریخ آزمون‌ها پاک شد');
       });
     }
 
     document.addEventListener('keydown', function (event) {
-      if (!state.exam || state.mode !== 'exam') return;
+      if (!state.exam) {
+        if (event.key === 'Escape' && state.hallOpen) closeHall();
+        return;
+      }
+      if (state.mode !== 'exam') return;
       if (event.key === 'ArrowRight' && !event.target.closest('input, textarea')) {
         event.preventDefault();
         goTo(state.index + 1);
@@ -1264,6 +1427,11 @@
         event.preventDefault();
         goTo(state.index - 1);
       }
+    });
+
+    window.addEventListener('pagehide', persistDraft);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') persistDraft();
     });
   }
 

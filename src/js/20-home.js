@@ -531,7 +531,7 @@
           '</div>' +
           '<p class="rd-theme">' + data.theme + '</p>' +
           '<ul class="rd-stages">' + data.rows.map(roadmapRow).join('') + '</ul>' +
-          '<p class="rd-foot-note">9 milestones · 15 reader sections · 20-question final exam</p>' +
+          '<p class="rd-foot-note">9 milestones · 15 reader sections · 31 exam papers</p>' +
           '<button type="button" class="rd-open" data-roadmap-open="' + id + '">' +
             'Open Lesson ' + pad(id) + ' <span>→</span></button>' +
         '</div>';

@@ -4134,6 +4134,52 @@ body.reading .toast {
   line-height: 1.75;
 }
 
+.exam-save-note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 600px;
+  margin: 14px 0 0;
+  color: var(--ink-dim);
+  font-size: .7rem;
+  line-height: 1.6;
+}
+
+.exam-save-note span {
+  color: var(--a3);
+}
+
+.exam-enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 12px 19px;
+  border: 1px solid color-mix(in srgb, var(--a3) 46%, transparent);
+  border-radius: 12px;
+  background:
+    linear-gradient(120deg, color-mix(in srgb, var(--a3) 19%, transparent), color-mix(in srgb, var(--a2) 17%, transparent));
+  color: var(--ink);
+  font: 800 .82rem/1 var(--font);
+  cursor: pointer;
+  transition: filter .2s, transform .2s;
+}
+
+.exam-enter span {
+  transition: transform .2s;
+}
+
+.exam-enter:hover,
+.exam-enter:focus-visible {
+  filter: brightness(1.14);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.exam-enter:hover span {
+  transform: translateX(3px);
+}
+
 .exam-dash-facts {
   display: flex;
   flex-wrap: wrap;
@@ -4583,6 +4629,13 @@ body.reading .toast {
   color: var(--a1);
 }
 
+.ep-stamp.is-draft,
+.ed-stamp.is-draft {
+  border-color: color-mix(in srgb, var(--a2) 50%, transparent);
+  background: color-mix(in srgb, var(--a2) 14%, transparent);
+  color: var(--a2);
+}
+
 .exam-paper h3 {
   position: relative;
   margin: 0;
@@ -4976,6 +5029,141 @@ body.reading .toast {
 
 .exam-final h3 {
   font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+}
+
+/* ============================================================
+   The exam hall page
+   ============================================================ */
+
+.exam-hall {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(42% 42% at 6% 0%, color-mix(in srgb, var(--a2) 22%, transparent), transparent 70%),
+    radial-gradient(36% 36% at 98% 100%, color-mix(in srgb, var(--a3) 14%, transparent), transparent 70%),
+    linear-gradient(165deg, var(--bg1), var(--bg0) 68%);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(.995);
+  transition: opacity .3s ease, transform .35s cubic-bezier(.22, .8, .2, 1), visibility .3s;
+}
+
+.exam-hall.open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+body.exam-hall-open {
+  overflow: hidden;
+}
+
+.eh-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 0 0 auto;
+  padding: 12px clamp(14px, 3vw, 28px);
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--glass-strong) 76%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.eh-heading {
+  display: grid;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.eh-heading strong {
+  overflow: hidden;
+  font: 800 clamp(.95rem, 1.6vw, 1.18rem)/1.2 var(--display);
+  letter-spacing: -.025em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eh-progress {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 7px 12px;
+  border: 1px solid color-mix(in srgb, var(--a3) 28%, transparent);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--a3) 7%, transparent);
+}
+
+.eh-progress b {
+  color: var(--a3);
+  font: 800 .9rem/1 var(--display);
+  letter-spacing: -.03em;
+}
+
+.eh-progress small {
+  color: var(--ink-dim);
+  font-size: .62rem;
+}
+
+.eh-bar .exam-reset {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.eh-bar .exam-reset:hover,
+.eh-bar .exam-reset:focus-visible,
+.eh-bar .exam-reset.armed {
+  border-color: var(--a1);
+}
+
+.eh-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--a3) 40%, transparent) transparent;
+}
+
+.eh-scroll::-webkit-scrollbar {
+  width: 9px;
+}
+
+.eh-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--a3) 28%, transparent);
+}
+
+.eh-inner {
+  width: min(1240px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: clamp(20px, 3.6vw, 40px) 0 clamp(40px, 6vw, 70px);
+}
+
+.eh-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.eh-intro h2 {
+  margin: 9px 0 0;
+  font: 800 clamp(1.5rem, 2.6vw, 2.1rem)/1.06 var(--display);
+  letter-spacing: -.04em;
+}
+
+.eh-intro p {
+  max-width: 320px;
+  padding-bottom: 3px;
+  color: var(--ink-dim);
+  font-size: .78rem;
+  line-height: 1.65;
 }
 
 /* ============================================================
@@ -6153,6 +6341,16 @@ kbd {
     display: none;
   }
 
+  .eh-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .eh-intro p {
+    max-width: 520px;
+  }
+
   .exam-lesson-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -6166,6 +6364,30 @@ kbd {
   .exams {
     width: calc(100% - 24px);
     padding-top: 40px;
+  }
+
+  .eh-inner {
+    width: calc(100% - 24px);
+    padding-top: 22px;
+  }
+
+  .eh-bar {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    padding: 10px 12px;
+  }
+
+  .eh-heading {
+    flex: 1 1 55%;
+  }
+
+  .eh-progress {
+    order: 4;
+    margin-left: auto;
+  }
+
+  .eh-bar .exam-reset {
+    order: 5;
   }
 
   .exam-type-tabs {
@@ -6307,6 +6529,19 @@ kbd {
 
   .exam-dash-facts span:nth-child(4) {
     display: none;
+  }
+
+  .eh-progress small {
+    display: none;
+  }
+
+  .eh-heading strong {
+    font-size: .86rem;
+  }
+
+  .eh-bar .exam-reset {
+    font-size: .64rem;
+    padding: 7px 9px;
   }
 
   .ex-opt {
@@ -7012,7 +7247,7 @@ kbd {
   <nav class="nav-links" aria-label="Main navigation">
     <button type="button" data-scroll="#library">Library</button>
     <button type="button" data-scroll="#roadmap">Roadmap</button>
-    <button type="button" data-scroll="#exams">Exams</button>
+    <button type="button" data-exam-open>Exams</button>
     <button type="button" data-scroll="#why">The reader</button>
     <button type="button" data-scroll="#quote">About</button>
   </nav>
@@ -7149,7 +7384,7 @@ kbd {
           <h3>Saving Nature</h3>
           <p class="fa">حفاظت از طبیعت</p>
           <p class="lock-desc">Meet the Iranian cheetah, discover the future tense, and practise the words that help us protect the wild.</p>
-          <div class="lesson-meta"><span>📖 15 sections</span><span>🎧 audio</span><span>🏆 final exam</span></div>
+          <div class="lesson-meta"><span>📖 15 sections</span><span>🎧 audio</span><span>🏆 7 skill papers</span></div>
           <div class="lesson-actions">
             <button type="button" class="btn btn-primary small" id="cardOpen">Open lesson <span>→</span></button>
             <span class="resume-note" id="resumeNote">Start from page 01</span>
@@ -7172,7 +7407,7 @@ kbd {
           <h3>Wonders of Creation</h3>
           <p class="fa">شگفتی‌های آفرینش</p>
           <p class="lock-desc">Follow a drop of water through the body, the ocean, and the sky — then learn the adjectives that make the world vivid.</p>
-          <div class="lesson-meta"><span>📖 15 sections</span><span>🎧 audio</span><span>🏆 final exam</span></div>
+          <div class="lesson-meta"><span>📖 15 sections</span><span>🎧 audio</span><span>🏆 7 skill papers</span></div>
           <div class="lesson-actions">
             <button type="button" class="btn btn-primary small" id="lessonTwoOpen">Open lesson <span>→</span></button>
             <span class="resume-note" id="resumeNote2">Start from page 01</span>
@@ -7195,7 +7430,7 @@ kbd {
           <h3>The Value of Knowledge</h3>
           <p class="fa">ارزش دانش</p>
           <p class="lock-desc">Meet Razi, Toosi, and Edison — scientists who changed the world — then master the past progressive and reflexive pronouns.</p>
-          <div class="lesson-meta"><span>📖 15 sections</span><span>🎧 audio</span><span>🏆 final exam</span></div>
+          <div class="lesson-meta"><span>📖 15 sections</span><span>🎧 audio</span><span>🏆 7 skill papers</span></div>
           <div class="lesson-actions">
             <button type="button" class="btn btn-primary small" id="lessonThreeOpen">Open lesson <span>→</span></button>
             <span class="resume-note" id="resumeNote3">Start from page 01</span>
@@ -7218,7 +7453,7 @@ kbd {
           <h3>Travel in the Earth</h3>
           <p class="fa">سفر در زمین</p>
           <p class="lock-desc">Travel from Madrid to Mashhad, discover the modals that guide a journey, and learn the prepositions and adverbs that describe the way.</p>
-          <div class="lesson-meta"><span>📖 15 sections</span><span>🎧 audio</span><span>🏆 final exam</span></div>
+          <div class="lesson-meta"><span>📖 15 sections</span><span>🎧 audio</span><span>🏆 7 skill papers</span></div>
           <div class="lesson-actions">
             <button type="button" class="btn btn-primary small" id="lessonFourOpen">Open lesson <span>→</span></button>
             <span class="resume-note" id="resumeNote4">Start from page 01</span>
@@ -7305,7 +7540,7 @@ kbd {
     </div>
 
     <div class="rb-foot">
-      <span>9 milestones per lesson · 15 reader sections · 1 final exam</span>
+      <span>9 milestones per lesson · 15 reader sections · 31-paper exam hall</span>
       <button type="button" data-scroll="#library">Explore the library →</button>
     </div>
   </section>
@@ -7316,21 +7551,20 @@ kbd {
         <span class="eyebrow-2">The exam hall</span>
         <h2 id="examsTitle">31 papers. One clear path.</h2>
       </div>
-      <p>Start lesson by lesson, sit the two midterms, then take the final. Every paper scores itself and saves your best result on this device.</p>
     </div>
 
     <div class="exam-dash">
       <div class="exam-dash-copy">
         <span class="edash-kicker"><i aria-hidden="true"></i> Progress ledger</span>
         <h3>Your exam journey</h3>
-        <p>Seven skill papers per lesson follow the book exactly — Conversation, Words &amp; Expressions, Reading, Grammar, Listening &amp; Speaking, Pronunciation and Writing. Written answers are kept for self-review against a model answer.</p>
         <div class="exam-dash-facts">
           <span><b>31</b> papers</span>
           <span><b>7</b> skills</span>
           <span><b>4</b> lessons</span>
           <span><b>EN + فا</b> support</span>
         </div>
-        <button type="button" class="exam-reset" id="examResetHistory">Reset exam history</button>
+        <p class="exam-save-note"><span aria-hidden="true">◈</span> Best scores and unfinished papers are saved on this device.</p>
+        <button type="button" class="exam-enter" id="openExamHall" data-exam-open>Enter the exam hall <span aria-hidden="true">→</span></button>
       </div>
 
       <div class="exam-dash-ring">
@@ -7345,12 +7579,6 @@ kbd {
         <p id="examDashSub">Your best scores are saved on this device.</p>
       </div>
     </div>
-
-    <div class="exam-type-tabs" id="examTypeTabs" role="tablist" aria-label="Choose an exam type"></div>
-
-    <div class="exam-crumbs" id="examCrumbs" aria-label="Exam location"></div>
-
-    <div class="exam-stage" id="examStage" aria-live="polite"></div>
   </section>
 
   <section class="features" id="why">
@@ -7411,7 +7639,7 @@ kbd {
     <span>·</span>
     <button type="button" data-scroll="#roadmap">Roadmap</button>
     <span>·</span>
-    <button type="button" data-scroll="#exams">Exam hall</button>
+    <button type="button" data-exam-open>Exam hall</button>
     <span>·</span>
     <button type="button" data-scroll="#top">Back to top</button>
   </div>
@@ -7542,6 +7770,42 @@ kbd {
   </aside>
 
   <button type="button" class="scrim" id="tocScrim" tabindex="-1" aria-label="Close table of contents"></button>
+</div>
+
+<!-- ============================================================
+     Exam hall
+     ============================================================ -->
+<div class="exam-hall" id="examHall" role="dialog" aria-modal="true" aria-labelledby="examHallTitle" aria-hidden="true">
+  <header class="eh-bar">
+    <button type="button" class="er-icon" id="closeExamHall" aria-label="Back to the home page">←</button>
+    <div class="eh-heading">
+      <span class="er-kicker">Book Vision 1 · Exam desk</span>
+      <strong id="examHallTitle">The exam hall</strong>
+    </div>
+    <div class="eh-progress" aria-label="Exam hall completion">
+      <b id="hallPct">0%</b>
+      <small id="hallMain">0 of 31 papers</small>
+    </div>
+    <button type="button" class="exam-reset" id="examResetHistory">Reset exam history</button>
+  </header>
+
+  <div class="eh-scroll" id="examHallScroll">
+    <div class="eh-inner">
+      <div class="eh-intro">
+        <div>
+          <span class="eyebrow-2">Choose your paper</span>
+          <h2>31 papers. One clear path.</h2>
+        </div>
+        <p>Lesson by lesson, midterms, and the final. Everything is saved as you go.</p>
+      </div>
+
+      <div class="exam-type-tabs" id="examTypeTabs" role="tablist" aria-label="Choose an exam type"></div>
+
+      <div class="exam-crumbs" id="examCrumbs" aria-label="Exam location"></div>
+
+      <div class="exam-stage" id="examStage" aria-live="polite"></div>
+    </div>
+  </div>
 </div>
 
 <!-- ============================================================
@@ -9252,7 +9516,7 @@ kbd {
           '</div>' +
           '<p class="rd-theme">' + data.theme + '</p>' +
           '<ul class="rd-stages">' + data.rows.map(roadmapRow).join('') + '</ul>' +
-          '<p class="rd-foot-note">9 milestones · 15 reader sections · 20-question final exam</p>' +
+          '<p class="rd-foot-note">9 milestones · 15 reader sections · 31 exam papers</p>' +
           '<button type="button" class="rd-open" data-roadmap-open="' + id + '">' +
             'Open Lesson ' + pad(id) + ' <span>→</span></button>' +
         '</div>';
@@ -10289,6 +10553,7 @@ kbd {
   var EXAMS = DATA.exams;
   var BY_ID = {};
   var STORE_KEY = 'vision.exams.v1';
+  var DRAFT_KEY = 'vision.exam.drafts.v1';
 
   EXAMS.forEach(function (exam) {
     BY_ID[exam.id] = exam;
@@ -10316,6 +10581,7 @@ kbd {
   };
 
   var state = {
+    hallOpen: false,
     type: 'lesson',
     lesson: 1,
     exam: null,
@@ -10330,6 +10596,7 @@ kbd {
   };
 
   var records = loadRecords();
+  var drafts = loadDrafts();
   var confirmCallback = null;
   var resetArmed = false;
   var resetTimer = 0;
@@ -10399,6 +10666,74 @@ kbd {
     } catch (error) {}
   }
 
+  function loadDrafts() {
+    try {
+      var raw = localStorage.getItem(DRAFT_KEY);
+      var parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function saveDrafts() {
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts));
+    } catch (error) {}
+  }
+
+  function draftFor(id) {
+    var draft = drafts[id];
+    if (!draft || typeof draft !== 'object') return null;
+    if (!Array.isArray(draft.answers) && typeof draft.answers !== 'object') return null;
+    return draft;
+  }
+
+  function persistDraft() {
+    if (!state.exam || state.mode !== 'exam') return;
+    if (!hasDraftContent()) return;
+
+    drafts[state.exam.id] = {
+      answers: state.answers,
+      flags: state.flags,
+      index: state.index,
+      startedAt: state.startedAt,
+      deadline: state.deadline,
+      savedAt: Date.now()
+    };
+    saveDrafts();
+  }
+
+  function clearDraft(id) {
+    if (drafts[id]) {
+      delete drafts[id];
+      saveDrafts();
+    }
+  }
+
+  function hasDraftContent() {
+    if (!state.exam) return false;
+    if (state.index > 0) return true;
+    if (Object.keys(state.flags).some(function (key) { return state.flags[key]; })) return true;
+    return state.exam.items.some(function (item, index) {
+      var value = state.answers[index];
+      if (item.type === 'fill') {
+        return Array.isArray(value) && value.some(function (part) {
+          return String(part === undefined || part === null ? '' : part).trim().length > 0;
+        });
+      }
+      if (item.type === 'desc') return String(value || '').trim().length > 0;
+      if (item.type === 'tf') return typeof value === 'boolean';
+      return typeof value === 'number';
+    });
+  }
+
+  function draftCount() {
+    return Object.keys(drafts).filter(function (id) {
+      return !!BY_ID[id];
+    }).length;
+  }
+
   function recordFor(id) {
     var record = records[id];
     return record && typeof record === 'object' ? record : null;
@@ -10423,7 +10758,10 @@ kbd {
 
   function summary() {
     var attempted = attemptedCount();
-    return 'Exam hall · ' + EXAMS.length + ' papers' + (attempted ? ' · ' + attempted + ' done' : '');
+    var pending = draftCount();
+    return 'Exam hall · ' + EXAMS.length + ' papers' +
+      (attempted ? ' · ' + attempted + ' done' : '') +
+      (pending ? ' · ' + pending + ' in progress' : '');
   }
 
   /* ============================================================
@@ -10492,6 +10830,7 @@ kbd {
   function render() {
     renderTabs();
     renderDash();
+    renderHallChrome();
     renderCrumbs();
     renderStage();
     updateChip();
@@ -10537,7 +10876,22 @@ kbd {
     if (sub) {
       sub.textContent = attempted
         ? 'Average best score ' + averageBest() + '% · saved on this device'
-        : 'Your best scores are saved on this device.';
+        : 'Your best scores and drafts are saved on this device.';
+    }
+  }
+
+  function renderHallChrome() {
+    var attempted = attemptedCount();
+    var pending = draftCount();
+    var pct = Math.round(attempted / EXAMS.length * 100);
+
+    var pctEl = $('#hallPct');
+    if (pctEl) pctEl.textContent = pct + '%';
+
+    var main = $('#hallMain');
+    if (main) {
+      main.textContent = attempted + ' of ' + EXAMS.length + ' papers' +
+        (pending ? ' · ' + pending + ' in progress' : '');
     }
   }
 
@@ -10604,7 +10958,8 @@ kbd {
     var skill = SKILLS[exam.skill];
     var info = metrics(exam);
     var record = recordFor(exam.id);
-    var status = statusFor(record);
+    var draft = draftFor(exam.id);
+    var status = draft ? { text: 'In progress · saved', cls: 'is-draft' } : statusFor(record);
     var bestPct = record ? Number(record.bestPct) || 0 : 0;
     var paperNo = EXAMS.filter(function (item) {
       return item.type === 'lesson' && item.lesson === exam.lesson;
@@ -10629,10 +10984,10 @@ kbd {
       '<div class="ep-types" aria-label="Question types">' + typeChips(info) + '</div>' +
       '<div class="ep-score">' +
         '<span class="ep-meter" aria-hidden="true"><i style="width:' + bestPct + '%"></i></span>' +
-        '<small>' + (record ? 'Best ' + bestPct + '%' : 'No attempt yet') + '</small>' +
+        '<small>' + (draft ? 'Answers kept on this device' : record ? 'Best ' + bestPct + '%' : 'No attempt yet') + '</small>' +
       '</div>' +
       '<button type="button" class="ep-start" data-exam-start="' + exam.id + '">' +
-        (record ? 'Retake paper' : 'Start paper') + ' <span aria-hidden="true">→</span>' +
+        (draft ? 'Resume paper' : record ? 'Retake paper' : 'Start paper') + ' <span aria-hidden="true">→</span>' +
       '</button>' +
     '</article>';
   }
@@ -10657,7 +11012,8 @@ kbd {
   function dossierCard(exam, wide) {
     var info = metrics(exam);
     var record = recordFor(exam.id);
-    var status = statusFor(record);
+    var draft = draftFor(exam.id);
+    var status = draft ? { text: 'In progress · saved', cls: 'is-draft' } : statusFor(record);
     var lessons = coveredLessons(exam.lesson);
     var accent = exam.type === 'final' ? '#ffd166' : (exam.id === 'mid-b' ? '#36f1cd' : '#8b5cff');
     var sealTop = exam.type === 'final' ? 'FINAL' : 'MIDTERM';
@@ -10694,10 +11050,10 @@ kbd {
         '</div>' +
         '<div class="ed-foot">' +
           '<button type="button" class="ed-start" data-exam-start="' + exam.id + '">' +
-            (record ? 'Retake ' + (exam.type === 'final' ? 'final' : 'midterm') : 'Start ' + (exam.type === 'final' ? 'final' : 'midterm')) +
+            (draft ? 'Resume ' + (exam.type === 'final' ? 'final' : 'midterm') : record ? 'Retake ' + (exam.type === 'final' ? 'final' : 'midterm') : 'Start ' + (exam.type === 'final' ? 'final' : 'midterm')) +
             ' <span aria-hidden="true">→</span>' +
           '</button>' +
-          '<span class="ed-best">' + (record ? 'Best ' + (Number(record.bestPct) || 0) + '%' : 'No attempt yet') + '</span>' +
+          '<span class="ed-best">' + (draft ? 'Answers kept on this device' : record ? 'Best ' + (Number(record.bestPct) || 0) + '%' : 'No attempt yet') + '</span>' +
         '</div>' +
       '</div>' +
     '</article>';
@@ -10721,15 +11077,25 @@ kbd {
     var exam = BY_ID[id];
     if (!exam) return;
 
+    var draft = draftFor(id);
     stopTimer();
     state.exam = exam;
-    state.index = 0;
-    state.answers = {};
-    state.flags = {};
     state.mode = 'exam';
     state.result = null;
-    state.startedAt = Date.now();
-    state.deadline = Date.now() + exam.minutes * 60 * 1000;
+
+    if (draft) {
+      state.answers = draft.answers && typeof draft.answers === 'object' ? draft.answers : {};
+      state.flags = draft.flags && typeof draft.flags === 'object' ? draft.flags : {};
+      state.index = Math.max(0, Math.min(exam.items.length - 1, Number(draft.index) || 0));
+      state.startedAt = Number(draft.startedAt) || Date.now();
+      state.deadline = Number(draft.deadline) || (Date.now() + exam.minutes * 60 * 1000);
+    } else {
+      state.index = 0;
+      state.answers = {};
+      state.flags = {};
+      state.startedAt = Date.now();
+      state.deadline = Date.now() + exam.minutes * 60 * 1000;
+    }
 
     var runner = $('#examRunner');
     if (!runner) return;
@@ -10742,14 +11108,19 @@ kbd {
     $('#examRunnerKicker').textContent = examKicker(exam);
     $('#examRunnerTitle').textContent = examTitle(exam);
     $('#examTotalQ').textContent = exam.items.length;
-    $('#examNavHint').textContent = 'Tap a number to jump';
+    $('#examNavHint').textContent = draft ? 'Draft restored · answers saved' : 'Tap a number to jump';
     $('#examTimer').classList.remove('is-low');
     $('#examConfirm').classList.remove('on');
     $('#examConfirm').setAttribute('aria-hidden', 'true');
 
     renderQuestion();
     updateTimerLabel();
-    startTimer();
+
+    if (state.remaining <= 0) {
+      finalizeExam(true);
+    } else {
+      startTimer();
+    }
 
     window.setTimeout(function () {
       var close = $('#examClose');
@@ -10819,6 +11190,7 @@ kbd {
 
     renderDots();
     updateRunnerChrome();
+    persistDraft();
   }
 
   function pointsLabel(item) {
@@ -11124,6 +11496,7 @@ kbd {
       lastAt: Date.now()
     };
     saveRecords();
+    clearDraft(exam.id);
 
     state.result = result;
     state.mode = 'result';
@@ -11133,6 +11506,7 @@ kbd {
 
     renderResults(result);
     renderDash();
+    renderHallChrome();
     updateChip();
     updateTimerLabel();
     renderDots();
@@ -11281,19 +11655,53 @@ kbd {
     });
   }
 
+  function openHall() {
+    var hall = $('#examHall');
+    if (!hall) return;
+
+    state.hallOpen = true;
+    render();
+    hall.classList.add('open');
+    hall.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('exam-hall-open');
+
+    var scroll = $('#examHallScroll');
+    if (scroll) scroll.scrollTop = 0;
+
+    window.setTimeout(function () {
+      var back = $('#closeExamHall');
+      if (back) back.focus();
+    }, 60);
+  }
+
+  function closeHall() {
+    var hall = $('#examHall');
+    if (!hall || !state.hallOpen) return;
+
+    state.hallOpen = false;
+    hall.classList.remove('open');
+    hall.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('exam-hall-open');
+  }
+
   function closeRunner(force) {
     if (!state.exam) return;
 
     if (!force && state.mode === 'exam' && hasAnyAnswer()) {
       askConfirm(
         'Leave this exam?',
-        'Your answers for this attempt will not be saved. Finished papers are saved automatically.',
+        'Your answers are saved as a draft on this device, so you can resume this paper later.',
         'Leave exam',
         'Keep working',
-        function () { closeRunner(true); }
+        function () {
+          persistDraft();
+          closeRunner(true);
+        }
       );
       return;
     }
+
+    if (state.mode === 'exam') persistDraft();
 
     stopTimer();
     var runner = $('#examRunner');
@@ -11330,6 +11738,17 @@ kbd {
      Events
      ============================================================ */
   function bind() {
+    document.addEventListener('click', function (event) {
+      if (event.target.closest('[data-exam-open]')) {
+        event.preventDefault();
+        openHall();
+        return;
+      }
+      if (event.target.closest('#closeExamHall')) {
+        closeHall();
+      }
+    });
+
     var tabs = $('#examTypeTabs');
     if (tabs) {
       tabs.addEventListener('click', function (event) {
@@ -11455,6 +11874,7 @@ kbd {
           state.answers[state.index] = values;
           renderDots();
           updateRunnerChrome();
+          persistDraft();
           return;
         }
 
@@ -11463,6 +11883,7 @@ kbd {
           state.answers[state.index] = area.value;
           renderDots();
           updateRunnerChrome();
+          persistDraft();
         }
       });
     }
@@ -11523,14 +11944,20 @@ kbd {
         reset.classList.remove('armed');
         reset.textContent = 'Reset exam history';
         records = {};
+        drafts = {};
         saveRecords();
+        saveDrafts();
         render();
         notify('Exam history cleared · تاریخ آزمون‌ها پاک شد');
       });
     }
 
     document.addEventListener('keydown', function (event) {
-      if (!state.exam || state.mode !== 'exam') return;
+      if (!state.exam) {
+        if (event.key === 'Escape' && state.hallOpen) closeHall();
+        return;
+      }
+      if (state.mode !== 'exam') return;
       if (event.key === 'ArrowRight' && !event.target.closest('input, textarea')) {
         event.preventDefault();
         goTo(state.index + 1);
@@ -11538,6 +11965,11 @@ kbd {
         event.preventDefault();
         goTo(state.index - 1);
       }
+    });
+
+    window.addEventListener('pagehide', persistDraft);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') persistDraft();
     });
   }
 

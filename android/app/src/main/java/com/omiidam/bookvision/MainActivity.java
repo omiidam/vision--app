@@ -72,9 +72,17 @@ public class MainActivity extends Activity {
             return;
         }
 
-        // Let the web app close its TOC/reader before leaving the activity.
+        // Let the web app close its overlays before leaving the activity.
         webView.evaluateJavascript(
                 "(function(){" +
+                "var er=document.getElementById('examRunner');" +
+                "if(er&&er.classList.contains('open')){" +
+                "  var cf=document.getElementById('examConfirm');" +
+                "  if(cf&&cf.classList.contains('on')){var y=document.getElementById('ecYes');if(y){y.click();return 'handled';}}" +
+                "  var ec=document.getElementById('examClose');if(ec){ec.click();return 'handled';}" +
+                "}" +
+                "var eh=document.getElementById('examHall');" +
+                "if(eh&&eh.classList.contains('open')){var ch=document.getElementById('closeExamHall');if(ch){ch.click();return 'handled';}}" +
                 "var r=document.getElementById('reader');" +
                 "if(!r){return 'exit';}" +
                 "if(r.classList.contains('toc-open')){" +

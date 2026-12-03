@@ -91,6 +91,52 @@
   line-height: 1.75;
 }
 
+.exam-save-note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 600px;
+  margin: 14px 0 0;
+  color: var(--ink-dim);
+  font-size: .7rem;
+  line-height: 1.6;
+}
+
+.exam-save-note span {
+  color: var(--a3);
+}
+
+.exam-enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 12px 19px;
+  border: 1px solid color-mix(in srgb, var(--a3) 46%, transparent);
+  border-radius: 12px;
+  background:
+    linear-gradient(120deg, color-mix(in srgb, var(--a3) 19%, transparent), color-mix(in srgb, var(--a2) 17%, transparent));
+  color: var(--ink);
+  font: 800 .82rem/1 var(--font);
+  cursor: pointer;
+  transition: filter .2s, transform .2s;
+}
+
+.exam-enter span {
+  transition: transform .2s;
+}
+
+.exam-enter:hover,
+.exam-enter:focus-visible {
+  filter: brightness(1.14);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.exam-enter:hover span {
+  transform: translateX(3px);
+}
+
 .exam-dash-facts {
   display: flex;
   flex-wrap: wrap;
@@ -540,6 +586,13 @@
   color: var(--a1);
 }
 
+.ep-stamp.is-draft,
+.ed-stamp.is-draft {
+  border-color: color-mix(in srgb, var(--a2) 50%, transparent);
+  background: color-mix(in srgb, var(--a2) 14%, transparent);
+  color: var(--a2);
+}
+
 .exam-paper h3 {
   position: relative;
   margin: 0;
@@ -933,6 +986,141 @@
 
 .exam-final h3 {
   font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+}
+
+/* ============================================================
+   The exam hall page
+   ============================================================ */
+
+.exam-hall {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(42% 42% at 6% 0%, color-mix(in srgb, var(--a2) 22%, transparent), transparent 70%),
+    radial-gradient(36% 36% at 98% 100%, color-mix(in srgb, var(--a3) 14%, transparent), transparent 70%),
+    linear-gradient(165deg, var(--bg1), var(--bg0) 68%);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(.995);
+  transition: opacity .3s ease, transform .35s cubic-bezier(.22, .8, .2, 1), visibility .3s;
+}
+
+.exam-hall.open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+body.exam-hall-open {
+  overflow: hidden;
+}
+
+.eh-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 0 0 auto;
+  padding: 12px clamp(14px, 3vw, 28px);
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--glass-strong) 76%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.eh-heading {
+  display: grid;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.eh-heading strong {
+  overflow: hidden;
+  font: 800 clamp(.95rem, 1.6vw, 1.18rem)/1.2 var(--display);
+  letter-spacing: -.025em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eh-progress {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 7px 12px;
+  border: 1px solid color-mix(in srgb, var(--a3) 28%, transparent);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--a3) 7%, transparent);
+}
+
+.eh-progress b {
+  color: var(--a3);
+  font: 800 .9rem/1 var(--display);
+  letter-spacing: -.03em;
+}
+
+.eh-progress small {
+  color: var(--ink-dim);
+  font-size: .62rem;
+}
+
+.eh-bar .exam-reset {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.eh-bar .exam-reset:hover,
+.eh-bar .exam-reset:focus-visible,
+.eh-bar .exam-reset.armed {
+  border-color: var(--a1);
+}
+
+.eh-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--a3) 40%, transparent) transparent;
+}
+
+.eh-scroll::-webkit-scrollbar {
+  width: 9px;
+}
+
+.eh-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--a3) 28%, transparent);
+}
+
+.eh-inner {
+  width: min(1240px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: clamp(20px, 3.6vw, 40px) 0 clamp(40px, 6vw, 70px);
+}
+
+.eh-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.eh-intro h2 {
+  margin: 9px 0 0;
+  font: 800 clamp(1.5rem, 2.6vw, 2.1rem)/1.06 var(--display);
+  letter-spacing: -.04em;
+}
+
+.eh-intro p {
+  max-width: 320px;
+  padding-bottom: 3px;
+  color: var(--ink-dim);
+  font-size: .78rem;
+  line-height: 1.65;
 }
 
 /* ============================================================
@@ -2110,6 +2298,16 @@ kbd {
     display: none;
   }
 
+  .eh-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .eh-intro p {
+    max-width: 520px;
+  }
+
   .exam-lesson-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2123,6 +2321,30 @@ kbd {
   .exams {
     width: calc(100% - 24px);
     padding-top: 40px;
+  }
+
+  .eh-inner {
+    width: calc(100% - 24px);
+    padding-top: 22px;
+  }
+
+  .eh-bar {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    padding: 10px 12px;
+  }
+
+  .eh-heading {
+    flex: 1 1 55%;
+  }
+
+  .eh-progress {
+    order: 4;
+    margin-left: auto;
+  }
+
+  .eh-bar .exam-reset {
+    order: 5;
   }
 
   .exam-type-tabs {
@@ -2264,6 +2486,19 @@ kbd {
 
   .exam-dash-facts span:nth-child(4) {
     display: none;
+  }
+
+  .eh-progress small {
+    display: none;
+  }
+
+  .eh-heading strong {
+    font-size: .86rem;
+  }
+
+  .eh-bar .exam-reset {
+    font-size: .64rem;
+    padding: 7px 9px;
   }
 
   .ex-opt {
