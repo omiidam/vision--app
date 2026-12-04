@@ -334,6 +334,45 @@ __STYLES__
     </div>
   </section>
 
+  <section class="study-plan" id="study-plan" aria-labelledby="studyPlanTitle">
+    <div class="sp-card" id="studyPlanCard">
+      <div class="sp-card-head">
+        <div class="sp-card-title">
+          <span class="sp-kicker"><i aria-hidden="true"></i> Study plan · برنامه مطالعه</span>
+          <h2 id="studyPlanTitle">The learning tree</h2>
+          <p><b>From first words to final mastery.</b> Mark a section when you finish it. Your place in the plan is saved on this device.</p>
+          <p class="sp-fa" dir="rtl">از نخستین واژه‌ها تا تسلط پایانی. هر بخش را که تمام کردید علامت بزنید؛ پیشرفت شما روی همین دستگاه ذخیره می‌شود.</p>
+        </div>
+
+        <div class="sp-progress">
+          <div class="sp-ring-wrap">
+            <svg class="sp-ring" viewBox="0 0 64 64" role="img" aria-label="Study plan completion">
+              <circle class="sp-track" cx="32" cy="32" r="26" fill="none" stroke-width="5"></circle>
+              <circle class="sp-value" id="spRing" cx="32" cy="32" r="26" fill="none" stroke-width="5" stroke-linecap="round" transform="rotate(-90 32 32)"></circle>
+            </svg>
+            <span class="sp-ring-label"><b id="spPct">0%</b><small>complete</small></span>
+          </div>
+          <div class="sp-progress-copy">
+            <b><span id="spDone">0</span> / <span id="spTotal">60</span> sections</b>
+            <small><span id="spLessons">0</span> of 4 lessons complete</small>
+            <div class="sp-actions">
+              <button type="button" class="sp-btn" id="spExpand">Expand all · باز کردن همه</button>
+              <button type="button" class="sp-btn sp-btn-ghost" id="spReset">Reset · بازنشانی</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sp-tree" id="studyPlanTree"></div>
+
+      <div class="sp-card-foot">
+        <span><i class="sp-legend-check" aria-hidden="true"></i> Done · انجام‌شده</span>
+        <span><i class="sp-legend-open" aria-hidden="true">→</i> Open section · باز کردن بخش</span>
+        <span class="sp-save"><span aria-hidden="true">◈</span> Saved on this device · ذخیره در دستگاه</span>
+      </div>
+    </div>
+  </section>
+
   <section class="exams" id="exams" aria-labelledby="examsTitle">
     <div class="section-head exams-head">
       <div>

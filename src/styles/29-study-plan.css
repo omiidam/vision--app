@@ -1,0 +1,951 @@
+/* ============================================================
+   29. The study plan — a tree of the whole learning path
+   ------------------------------------------------------------
+   One card holds the root, four lesson branches, six phases,
+   and all sixty reader sections. Progress is saved locally.
+   ============================================================ */
+
+.study-plan {
+  width: min(1240px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: clamp(46px, 6vw, 88px) 0 clamp(24px, 4vw, 48px);
+  scroll-margin-top: 86px;
+}
+
+/* ---------- The one card ---------- */
+
+.sp-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  background:
+    radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--a2) 20%, transparent), transparent 58%),
+    radial-gradient(100% 120% at 0% 100%, color-mix(in srgb, var(--a3) 13%, transparent), transparent 62%),
+    linear-gradient(150deg, var(--glass), var(--glass-2));
+  box-shadow: var(--shadow), inset 0 1px rgba(190, 255, 240, .08);
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+}
+
+.sp-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(190, 255, 240, .032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(190, 255, 240, .032) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(85% 80% at 50% 0%, #000, transparent 78%);
+  -webkit-mask-image: radial-gradient(85% 80% at 50% 0%, #000, transparent 78%);
+}
+
+.sp-card-head {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+  padding: clamp(22px, 3.4vw, 38px);
+  border-bottom: 1px solid var(--line);
+}
+
+.sp-card-title {
+  min-width: 0;
+}
+
+.sp-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--a3);
+  font: 800 .62rem/1 var(--display);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.sp-kicker i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--a3);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--a3) 14%, transparent);
+}
+
+.sp-card-title h2 {
+  margin: 10px 0 0;
+  background: linear-gradient(110deg, var(--ink), var(--a3) 48%, var(--a2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font: 800 clamp(1.5rem, 2.6vw, 2.2rem)/1.05 var(--display);
+  letter-spacing: -.04em;
+}
+
+.sp-card-title > p {
+  max-width: 560px;
+  margin: 11px 0 0;
+  color: var(--ink-dim);
+  font-size: .82rem;
+  line-height: 1.7;
+}
+
+.sp-card-title > p b {
+  color: var(--ink-soft);
+}
+
+.sp-card-title .sp-fa {
+  margin-top: 5px;
+  font: 600 .74rem/1.85 var(--fa);
+  direction: rtl;
+  text-align: left;
+}
+
+/* ---------- Progress dial ---------- */
+
+.sp-progress {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 18px;
+  border: 1px solid color-mix(in srgb, var(--a3) 24%, transparent);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--a3) 5%, transparent);
+}
+
+.sp-ring-wrap {
+  position: relative;
+  flex: 0 0 auto;
+  width: 82px;
+  height: 82px;
+}
+
+.sp-ring {
+  width: 100%;
+  height: 100%;
+}
+
+.sp-ring .sp-track {
+  stroke: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.sp-ring .sp-value {
+  stroke: var(--a3);
+  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--a3) 42%, transparent));
+  transition: stroke-dashoffset .55s cubic-bezier(.22, .8, .2, 1);
+}
+
+.sp-ring-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+.sp-ring-label b {
+  color: var(--ink);
+  font: 800 1.12rem/1 var(--display);
+  letter-spacing: -.04em;
+}
+
+.sp-ring-label small {
+  margin-top: 3px;
+  color: var(--ink-dim);
+  font-size: .52rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.sp-progress-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sp-progress-copy > b {
+  font: 800 .82rem/1.3 var(--display);
+  letter-spacing: -.02em;
+}
+
+.sp-progress-copy > small {
+  color: var(--ink-dim);
+  font-size: .62rem;
+}
+
+.sp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.sp-btn {
+  padding: 7px 10px;
+  border: 1px solid color-mix(in srgb, var(--a3) 36%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--a3) 10%, transparent);
+  color: var(--ink);
+  font: 800 .6rem/1 var(--font);
+  cursor: pointer;
+  transition: filter .2s, border-color .2s, background .2s;
+}
+
+.sp-btn:hover,
+.sp-btn:focus-visible {
+  filter: brightness(1.15);
+  outline: none;
+}
+
+.sp-btn-ghost {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--ink-dim);
+}
+
+.sp-btn-ghost:hover,
+.sp-btn-ghost:focus-visible,
+.sp-btn-ghost.armed {
+  border-color: var(--a1);
+  color: var(--a1);
+}
+
+/* ---------- The tree ---------- */
+
+.sp-tree {
+  position: relative;
+  z-index: 1;
+  padding: clamp(16px, 2.6vw, 28px) clamp(14px, 2.6vw, 30px) 10px;
+}
+
+.sp-root {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0 0 20px;
+  padding: 13px 18px;
+  border: 1px solid color-mix(in srgb, var(--a3) 30%, transparent);
+  border-radius: 16px;
+  background:
+    linear-gradient(110deg, color-mix(in srgb, var(--a3) 11%, transparent), color-mix(in srgb, var(--a2) 9%, transparent));
+  box-shadow: inset 0 1px rgba(190, 255, 240, .08);
+}
+
+.sp-root::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 100%;
+  width: 1px;
+  height: 20px;
+  background: linear-gradient(var(--a3), color-mix(in srgb, var(--a3) 20%, transparent));
+}
+
+.sp-root-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid color-mix(in srgb, var(--a3) 35%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--a3) 10%, transparent);
+  font-size: 1.15rem;
+}
+
+.sp-root-copy {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.sp-root-copy b {
+  font: 800 .9rem/1.3 var(--display);
+  letter-spacing: -.02em;
+}
+
+.sp-root-copy small {
+  color: var(--ink-dim);
+  font: 600 .68rem/1.6 var(--fa);
+}
+
+.sp-root-meta {
+  margin-left: auto;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-dim);
+  font-size: .58rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sp-branches {
+  position: relative;
+  padding-left: 22px;
+}
+
+.sp-branches::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 0;
+  bottom: 18px;
+  width: 1px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--a3) 55%, transparent), var(--line) 18%, var(--line) 88%, transparent);
+}
+
+/* ---------- A lesson branch ---------- */
+
+.sp-branch {
+  position: relative;
+}
+
+.sp-branch + .sp-branch {
+  margin-top: 2px;
+}
+
+.sp-branch-head {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(64px, 120px) auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 14px 13px 44px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bg1) 34%, transparent);
+  cursor: pointer;
+  list-style: none;
+  transition: border-color .2s, background .2s;
+}
+
+.sp-branch-head::-webkit-details-marker {
+  display: none;
+}
+
+.sp-branch-head:hover,
+.sp-branch-head:focus-visible {
+  border-color: color-mix(in srgb, var(--a3) 38%, transparent);
+  background: color-mix(in srgb, var(--a3) 7%, transparent);
+  outline: none;
+}
+
+.sp-branch-head::before {
+  content: "";
+  position: absolute;
+  left: -11px;
+  top: 50%;
+  width: 11px;
+  height: 1px;
+  background: var(--line);
+}
+
+.sp-branch-node {
+  position: absolute;
+  left: -23px;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  transform: translateY(-50%);
+  border: 1px solid color-mix(in srgb, var(--a3) 38%, transparent);
+  border-radius: 50%;
+  background: var(--bg1);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--bg0) 72%, transparent);
+  font-size: .76rem;
+}
+
+.sp-branch-copy {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.sp-branch-kicker {
+  color: var(--ink-dim);
+  font-size: .55rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.sp-branch-copy b {
+  overflow: hidden;
+  font: 800 .88rem/1.35 var(--display);
+  letter-spacing: -.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sp-branch-copy small {
+  color: var(--ink-dim);
+  font: 600 .66rem/1.5 var(--fa);
+}
+
+.sp-branch-meter {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+.sp-branch-meter i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--a3), var(--a2));
+  transition: width .45s ease;
+}
+
+.sp-branch-count {
+  color: var(--ink-dim);
+  font: 800 .62rem/1 var(--display);
+  white-space: nowrap;
+}
+
+.sp-branch-chevron {
+  color: var(--a3);
+  font-size: .8rem;
+  transition: transform .25s ease;
+}
+
+.sp-branch[open] > .sp-branch-head {
+  border-color: color-mix(in srgb, var(--a3) 30%, transparent);
+  background: color-mix(in srgb, var(--a3) 7%, transparent);
+}
+
+.sp-branch[open] > .sp-branch-head .sp-branch-chevron {
+  transform: rotate(180deg);
+}
+
+.sp-branch.is-complete > .sp-branch-head {
+  border-color: color-mix(in srgb, var(--a3) 45%, transparent);
+}
+
+.sp-branch.is-complete .sp-branch-count {
+  color: var(--a3);
+}
+
+.sp-branch-body {
+  position: relative;
+  margin: 8px 0 12px -22px;
+  padding: 2px 0 2px 46px;
+}
+
+.sp-branch-body::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 0;
+  bottom: 8px;
+  width: 1px;
+  background: var(--line);
+}
+
+/* ---------- A phase ---------- */
+
+.sp-phase {
+  position: relative;
+  padding: 4px 0 6px;
+}
+
+.sp-phase::before {
+  content: "";
+  position: absolute;
+  left: -35px;
+  top: 25px;
+  width: 35px;
+  height: 1px;
+  background: var(--line);
+}
+
+.sp-phase + .sp-phase {
+  margin-top: 2px;
+}
+
+.sp-phase-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  transition: border-color .2s, background .2s;
+}
+
+.sp-phase-head:hover {
+  border-color: var(--line);
+  background: color-mix(in srgb, var(--a2) 7%, transparent);
+}
+
+.sp-phase-node {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid color-mix(in srgb, var(--a2) 35%, transparent);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--a2) 10%, transparent);
+  font-size: .8rem;
+}
+
+.sp-phase-copy {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+}
+
+.sp-phase-no {
+  color: var(--a2);
+  font-size: .5rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.sp-phase-copy b {
+  font: 800 .76rem/1.35 var(--display);
+  letter-spacing: -.01em;
+}
+
+.sp-phase-copy small {
+  color: var(--ink-dim);
+  font: 600 .62rem/1.55 var(--fa);
+}
+
+.sp-phase-count {
+  color: var(--ink-dim);
+  font: 800 .58rem/1 var(--display);
+  white-space: nowrap;
+}
+
+.sp-phase.is-complete .sp-phase-count {
+  color: var(--a3);
+}
+
+.sp-phase.is-complete .sp-phase-node {
+  border-color: color-mix(in srgb, var(--a3) 42%, transparent);
+  background: color-mix(in srgb, var(--a3) 12%, transparent);
+}
+
+/* ---------- Section leaves ---------- */
+
+.sp-leaves {
+  position: relative;
+  margin: 3px 0 0;
+  padding: 0 0 0 20px;
+  list-style: none;
+}
+
+.sp-leaves::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 0;
+  bottom: 8px;
+  width: 1px;
+  background: color-mix(in srgb, var(--line) 85%, transparent);
+}
+
+.sp-leaf {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 1px 0 1px 12px;
+}
+
+.sp-leaf::before {
+  content: "";
+  position: absolute;
+  left: -15px;
+  top: 18px;
+  width: 15px;
+  height: 1px;
+  background: color-mix(in srgb, var(--line) 85%, transparent);
+}
+
+.sp-check {
+  position: relative;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-top: 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--bg1) 46%, transparent);
+  cursor: pointer;
+  transition: border-color .18s, background .18s, transform .18s;
+}
+
+.sp-check::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--bg0);
+  font-size: .66rem;
+  font-weight: 900;
+  opacity: 0;
+  transform: scale(.6);
+  transition: opacity .18s, transform .18s;
+}
+
+.sp-check:hover,
+.sp-check:focus-visible {
+  border-color: var(--a3);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.sp-leaf.is-done .sp-check {
+  border-color: var(--a3);
+  background: var(--a3);
+}
+
+.sp-leaf.is-done .sp-check::after {
+  opacity: 1;
+  transform: none;
+}
+
+.sp-leaf-main {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 6px 9px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background .18s, border-color .18s;
+}
+
+.sp-leaf-main:hover,
+.sp-leaf-main:focus-visible {
+  border-color: var(--line);
+  background: color-mix(in srgb, var(--a3) 7%, transparent);
+  outline: none;
+}
+
+.sp-leaf-icon {
+  flex: 0 0 auto;
+  width: 1.15rem;
+  font-size: .8rem;
+  text-align: center;
+}
+
+.sp-leaf-copy {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+}
+
+.sp-leaf-copy b {
+  color: var(--ink-soft);
+  font: 700 .74rem/1.4 var(--font);
+}
+
+.sp-leaf-copy small {
+  color: var(--ink-dim);
+  font: 600 .6rem/1.55 var(--fa);
+}
+
+.sp-leaf.is-done .sp-leaf-copy b {
+  color: var(--ink-dim);
+}
+
+.sp-leaf.is-done .sp-leaf-icon {
+  opacity: .55;
+}
+
+.sp-leaf-go {
+  margin-left: auto;
+  color: var(--a3);
+  font-size: .78rem;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity .18s, transform .18s;
+}
+
+.sp-leaf-main:hover .sp-leaf-go,
+.sp-leaf-main:focus-visible .sp-leaf-go {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Card footer ---------- */
+
+.sp-card-foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 14px clamp(18px, 3vw, 32px) 16px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-dim);
+  font-size: .62rem;
+}
+
+.sp-card-foot > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sp-legend-check {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--a3);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--a3) 22%, transparent);
+}
+
+.sp-legend-open {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  color: var(--a3);
+  font-size: .55rem;
+}
+
+.sp-save {
+  margin-left: auto;
+}
+
+.sp-save span {
+  color: var(--a3);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (min-width: 1000px) {
+  .sp-leaves {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px 14px;
+    padding-left: 10px;
+  }
+
+  .sp-leaves::before,
+  .sp-leaf::before {
+    display: none;
+  }
+
+  .sp-leaf {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .sp-card-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .sp-progress {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .study-plan {
+    width: calc(100% - 24px);
+    padding-top: 40px;
+  }
+
+  .sp-card {
+    border-radius: 22px;
+  }
+
+  .sp-card-head {
+    padding: 18px 15px;
+  }
+
+  .sp-card-title h2 {
+    font-size: 1.42rem;
+  }
+
+  .sp-progress {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .sp-ring-wrap {
+    width: 68px;
+    height: 68px;
+  }
+
+  .sp-ring-label b {
+    font-size: .95rem;
+  }
+
+  .sp-tree {
+    padding: 14px 12px 6px;
+  }
+
+  .sp-root {
+    align-items: flex-start;
+    padding: 11px 12px;
+  }
+
+  .sp-root-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .sp-root-copy b {
+    font-size: .8rem;
+  }
+
+  .sp-root-meta {
+    display: none;
+  }
+
+  .sp-root::after {
+    left: 9px;
+  }
+
+  .sp-branches {
+    padding-left: 18px;
+  }
+
+  .sp-branches::before {
+    left: 9px;
+  }
+
+  .sp-branch-head {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px;
+    padding: 11px 11px 11px 38px;
+  }
+
+  .sp-branch-head::before {
+    left: -9px;
+    width: 9px;
+  }
+
+  .sp-branch-node {
+    left: -20px;
+    width: 22px;
+    height: 22px;
+  }
+
+  .sp-branch-meter {
+    display: none;
+  }
+
+  .sp-branch-copy b {
+    white-space: normal;
+  }
+
+  .sp-branch-body {
+    margin-left: -18px;
+    padding-left: 38px;
+  }
+
+  .sp-branch-body::before {
+    left: 9px;
+  }
+
+  .sp-phase::before {
+    left: -29px;
+    width: 29px;
+  }
+
+  .sp-phase-head {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 6px 7px;
+  }
+
+  .sp-phase-node {
+    width: 25px;
+    height: 25px;
+  }
+
+  .sp-leaves {
+    padding-left: 16px;
+  }
+
+  .sp-leaf {
+    padding-left: 9px;
+  }
+
+  .sp-leaf::before {
+    left: -12px;
+    width: 12px;
+  }
+
+  .sp-leaf-main {
+    padding: 6px 7px;
+    gap: 7px;
+  }
+
+  .sp-leaf-copy b {
+    font-size: .7rem;
+  }
+
+  .sp-card-foot {
+    gap: 8px 14px;
+    padding: 12px 15px 14px;
+  }
+
+  .sp-save {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .sp-progress {
+    align-items: flex-start;
+  }
+
+  .sp-actions {
+    gap: 5px;
+  }
+
+  .sp-btn {
+    padding: 6px 8px;
+    font-size: .56rem;
+  }
+
+  .sp-branch-count {
+    font-size: .56rem;
+  }
+
+  .sp-leaf-icon {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-ring .sp-value,
+  .sp-branch-meter i,
+  .sp-branch-chevron,
+  .sp-check,
+  .sp-check::after,
+  .sp-leaf-main,
+  .sp-leaf-go {
+    transition: none;
+  }
+}
