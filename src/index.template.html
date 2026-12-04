@@ -335,13 +335,23 @@ __STYLES__
   </section>
 
   <section class="study-plan" id="study-plan" aria-labelledby="studyPlanTitle">
-    <div class="sp-card" id="studyPlanCard">
+    <div class="sp-card sp-card-summary" id="studyPlanCard">
       <div class="sp-card-head">
         <div class="sp-card-title">
           <span class="sp-kicker"><i aria-hidden="true"></i> Study plan · برنامه مطالعه</span>
           <h2 id="studyPlanTitle">The learning tree</h2>
-          <p><b>From first words to final mastery.</b> Mark a section when you finish it. Your place in the plan is saved on this device.</p>
-          <p class="sp-fa" dir="rtl">از نخستین واژه‌ها تا تسلط پایانی. هر بخش را که تمام کردید علامت بزنید؛ پیشرفت شما روی همین دستگاه ذخیره می‌شود.</p>
+          <p><b>From first words to final mastery.</b> A complete bilingual path through all four lessons — open the study tree to see every phase and section in order.</p>
+          <p class="sp-fa" dir="rtl">مسیر کامل و دوزبانه برای هر چهار درس — درخت مطالعه را باز کنید تا هر مرحله و بخش را به ترتیب ببینید.</p>
+
+          <div class="sp-facts">
+            <span><b>4</b> lessons</span>
+            <span><b>6</b> phases</span>
+            <span><b>60</b> sections</span>
+            <span><b>EN + فا</b></span>
+          </div>
+
+          <button type="button" class="sp-enter" id="openStudyPlan" data-study-open>Enter the study tree <span aria-hidden="true">→</span></button>
+          <p class="sp-save-note"><span aria-hidden="true">◈</span> Your place in the tree is saved on this device.</p>
         </div>
 
         <div class="sp-progress">
@@ -355,20 +365,8 @@ __STYLES__
           <div class="sp-progress-copy">
             <b><span id="spDone">0</span> / <span id="spTotal">60</span> sections</b>
             <small><span id="spLessons">0</span> of 4 lessons complete</small>
-            <div class="sp-actions">
-              <button type="button" class="sp-btn" id="spExpand">Expand all · باز کردن همه</button>
-              <button type="button" class="sp-btn sp-btn-ghost" id="spReset">Reset · بازنشانی</button>
-            </div>
           </div>
         </div>
-      </div>
-
-      <div class="sp-tree" id="studyPlanTree"></div>
-
-      <div class="sp-card-foot">
-        <span><i class="sp-legend-check" aria-hidden="true"></i> Done · انجام‌شده</span>
-        <span><i class="sp-legend-open" aria-hidden="true">→</i> Open section · باز کردن بخش</span>
-        <span class="sp-save"><span aria-hidden="true">◈</span> Saved on this device · ذخیره در دستگاه</span>
       </div>
     </div>
   </section>
@@ -594,6 +592,51 @@ __STYLES__
   </aside>
 
   <button type="button" class="scrim" id="tocScrim" tabindex="-1" aria-label="Close table of contents"></button>
+</div>
+
+<!-- ============================================================
+     Study tree page
+     ============================================================ -->
+<div class="study-page" id="studyPlanPage" role="dialog" aria-modal="true" aria-labelledby="studyPageTitle" aria-hidden="true">
+  <header class="sp-page-bar">
+    <button type="button" class="sp-page-icon" id="closeStudyPage" aria-label="Back to the home page">←</button>
+    <div class="sp-page-heading">
+      <span class="sp-page-kicker">Book Vision 1 · Study plan · برنامه مطالعه</span>
+      <strong id="studyPageTitle">The learning tree</strong>
+    </div>
+    <div class="sp-page-progress" aria-label="Study plan completion">
+      <b id="spPagePct">0%</b>
+      <small id="spPageMain">0 of 60 sections</small>
+    </div>
+    <span class="sp-page-barline" aria-hidden="true"><i id="spPageBar"></i></span>
+  </header>
+
+  <div class="sp-page-scroll" id="studyPageScroll">
+    <div class="sp-page-inner">
+      <div class="sp-page-intro">
+        <div>
+          <span class="sp-page-eyebrow">4 lessons · 6 phases · 60 sections · bilingual</span>
+          <h2>Follow the branches, one section at a time</h2>
+          <p>Mark a section when you finish it. Tap a section title to read it in the book.</p>
+          <p class="sp-page-fa" dir="rtl">هر بخش را که تمام کردید علامت بزنید. برای مطالعه، روی عنوان بخش بزنید.</p>
+        </div>
+        <div class="sp-page-actions">
+          <button type="button" class="sp-btn" id="spExpand">Expand all · باز کردن همه</button>
+          <button type="button" class="sp-btn sp-btn-ghost" id="spReset">Reset · بازنشانی</button>
+        </div>
+      </div>
+
+      <div class="sp-card sp-page-card">
+        <div class="sp-tree" id="studyPlanTree"></div>
+
+        <div class="sp-card-foot">
+          <span><i class="sp-legend-check" aria-hidden="true"></i> Done · انجام‌شده</span>
+          <span><i class="sp-legend-open" aria-hidden="true">→</i> Open section · باز کردن بخش</span>
+          <span class="sp-save"><span aria-hidden="true">◈</span> Saved on this device · ذخیره در دستگاه</span>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- ============================================================

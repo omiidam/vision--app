@@ -6657,6 +6657,10 @@ kbd {
   -webkit-mask-image: radial-gradient(85% 80% at 50% 0%, #000, transparent 78%);
 }
 
+.sp-card-summary .sp-card-head {
+  border-bottom: 0;
+}
+
 .sp-card-head {
   position: relative;
   z-index: 1;
@@ -6717,6 +6721,72 @@ kbd {
   font: 600 .74rem/1.85 var(--fa);
   direction: rtl;
   text-align: left;
+}
+
+.sp-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 15px;
+}
+
+.sp-facts span {
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg1) 34%, transparent);
+  color: var(--ink-dim);
+  font-size: .62rem;
+  font-weight: 700;
+}
+
+.sp-facts b {
+  color: var(--ink-soft);
+  font: 800 .68rem/1 var(--display);
+}
+
+.sp-enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 16px;
+  padding: 11px 18px;
+  border: 1px solid color-mix(in srgb, var(--a3) 46%, transparent);
+  border-radius: 11px;
+  background:
+    linear-gradient(120deg, color-mix(in srgb, var(--a3) 19%, transparent), color-mix(in srgb, var(--a2) 17%, transparent));
+  color: var(--ink);
+  font: 800 .78rem/1 var(--font);
+  cursor: pointer;
+  transition: filter .2s, transform .2s;
+}
+
+.sp-enter span {
+  transition: transform .2s;
+}
+
+.sp-enter:hover,
+.sp-enter:focus-visible {
+  filter: brightness(1.14);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.sp-enter:hover span {
+  transform: translateX(3px);
+}
+
+.sp-save-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  color: var(--ink-dim);
+  font-size: .62rem;
+}
+
+.sp-save-note span {
+  color: var(--a3);
 }
 
 /* ---------- Progress dial ---------- */
@@ -7350,6 +7420,203 @@ kbd {
   color: var(--a3);
 }
 
+/* ============================================================
+   The study tree page
+   ============================================================ */
+
+.study-page {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(42% 42% at 6% 0%, color-mix(in srgb, var(--a2) 22%, transparent), transparent 70%),
+    radial-gradient(36% 36% at 98% 100%, color-mix(in srgb, var(--a3) 14%, transparent), transparent 70%),
+    linear-gradient(165deg, var(--bg1), var(--bg0) 68%);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(.995);
+  transition: opacity .3s ease, transform .35s cubic-bezier(.22, .8, .2, 1), visibility .3s;
+}
+
+.study-page.open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+body.study-plan-open {
+  overflow: hidden;
+}
+
+.sp-page-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 0 0 auto;
+  padding: 12px clamp(14px, 3vw, 28px);
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--glass-strong) 76%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.sp-page-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--bg1) 42%, transparent);
+  color: var(--ink);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+
+.sp-page-icon:hover,
+.sp-page-icon:focus-visible {
+  border-color: var(--a3);
+  background: color-mix(in srgb, var(--a3) 9%, transparent);
+  outline: none;
+}
+
+.sp-page-heading {
+  display: grid;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sp-page-kicker {
+  color: var(--a3);
+  font: 800 .54rem/1 var(--display);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.sp-page-heading strong {
+  overflow: hidden;
+  font: 800 clamp(.95rem, 1.6vw, 1.18rem)/1.2 var(--display);
+  letter-spacing: -.025em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sp-page-progress {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 7px 12px;
+  border: 1px solid color-mix(in srgb, var(--a3) 28%, transparent);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--a3) 7%, transparent);
+}
+
+.sp-page-progress b {
+  color: var(--a3);
+  font: 800 .9rem/1 var(--display);
+  letter-spacing: -.03em;
+}
+
+.sp-page-progress small {
+  color: var(--ink-dim);
+  font-size: .62rem;
+  white-space: nowrap;
+}
+
+.sp-page-barline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.sp-page-barline i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--a3), var(--a2));
+  transition: width .4s ease;
+}
+
+.sp-page-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--a3) 40%, transparent) transparent;
+}
+
+.sp-page-scroll::-webkit-scrollbar {
+  width: 9px;
+}
+
+.sp-page-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--a3) 28%, transparent);
+}
+
+.sp-page-inner {
+  width: min(1240px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: clamp(20px, 3.6vw, 40px) 0 clamp(40px, 6vw, 70px);
+}
+
+.sp-page-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+
+.sp-page-eyebrow {
+  color: var(--a3);
+  font: 800 .58rem/1 var(--display);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.sp-page-intro h2 {
+  margin: 8px 0 0;
+  font: 800 clamp(1.45rem, 2.5vw, 2rem)/1.06 var(--display);
+  letter-spacing: -.04em;
+}
+
+.sp-page-intro p {
+  max-width: 540px;
+  margin: 8px 0 0;
+  color: var(--ink-dim);
+  font-size: .78rem;
+  line-height: 1.7;
+}
+
+.sp-page-intro .sp-page-fa {
+  margin-top: 3px;
+  font: 600 .72rem/1.8 var(--fa);
+  direction: rtl;
+  text-align: left;
+}
+
+.sp-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-bottom: 3px;
+}
+
+.sp-page-card {
+  margin-top: 4px;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (min-width: 1000px) {
@@ -7378,6 +7645,16 @@ kbd {
 
   .sp-progress {
     justify-self: start;
+  }
+
+  .sp-page-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .sp-page-actions {
+    padding-bottom: 0;
   }
 }
 
@@ -7411,6 +7688,46 @@ kbd {
 
   .sp-ring-label b {
     font-size: .95rem;
+  }
+
+  .sp-page-bar {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    padding: 10px 12px;
+  }
+
+  .sp-page-heading {
+    flex: 1 1 55%;
+  }
+
+  .sp-page-kicker {
+    display: none;
+  }
+
+  .sp-page-progress {
+    order: 4;
+    margin-left: auto;
+  }
+
+  .sp-page-progress small {
+    display: none;
+  }
+
+  .sp-page-inner {
+    width: calc(100% - 24px);
+    padding-top: 20px;
+  }
+
+  .sp-page-intro h2 {
+    font-size: 1.35rem;
+  }
+
+  .sp-page-actions {
+    width: 100%;
+  }
+
+  .sp-page-actions .sp-btn {
+    flex: 1 1 auto;
   }
 
   .sp-tree {
@@ -8499,13 +8816,23 @@ kbd {
   </section>
 
   <section class="study-plan" id="study-plan" aria-labelledby="studyPlanTitle">
-    <div class="sp-card" id="studyPlanCard">
+    <div class="sp-card sp-card-summary" id="studyPlanCard">
       <div class="sp-card-head">
         <div class="sp-card-title">
           <span class="sp-kicker"><i aria-hidden="true"></i> Study plan · برنامه مطالعه</span>
           <h2 id="studyPlanTitle">The learning tree</h2>
-          <p><b>From first words to final mastery.</b> Mark a section when you finish it. Your place in the plan is saved on this device.</p>
-          <p class="sp-fa" dir="rtl">از نخستین واژه‌ها تا تسلط پایانی. هر بخش را که تمام کردید علامت بزنید؛ پیشرفت شما روی همین دستگاه ذخیره می‌شود.</p>
+          <p><b>From first words to final mastery.</b> A complete bilingual path through all four lessons — open the study tree to see every phase and section in order.</p>
+          <p class="sp-fa" dir="rtl">مسیر کامل و دوزبانه برای هر چهار درس — درخت مطالعه را باز کنید تا هر مرحله و بخش را به ترتیب ببینید.</p>
+
+          <div class="sp-facts">
+            <span><b>4</b> lessons</span>
+            <span><b>6</b> phases</span>
+            <span><b>60</b> sections</span>
+            <span><b>EN + فا</b></span>
+          </div>
+
+          <button type="button" class="sp-enter" id="openStudyPlan" data-study-open>Enter the study tree <span aria-hidden="true">→</span></button>
+          <p class="sp-save-note"><span aria-hidden="true">◈</span> Your place in the tree is saved on this device.</p>
         </div>
 
         <div class="sp-progress">
@@ -8519,20 +8846,8 @@ kbd {
           <div class="sp-progress-copy">
             <b><span id="spDone">0</span> / <span id="spTotal">60</span> sections</b>
             <small><span id="spLessons">0</span> of 4 lessons complete</small>
-            <div class="sp-actions">
-              <button type="button" class="sp-btn" id="spExpand">Expand all · باز کردن همه</button>
-              <button type="button" class="sp-btn sp-btn-ghost" id="spReset">Reset · بازنشانی</button>
-            </div>
           </div>
         </div>
-      </div>
-
-      <div class="sp-tree" id="studyPlanTree"></div>
-
-      <div class="sp-card-foot">
-        <span><i class="sp-legend-check" aria-hidden="true"></i> Done · انجام‌شده</span>
-        <span><i class="sp-legend-open" aria-hidden="true">→</i> Open section · باز کردن بخش</span>
-        <span class="sp-save"><span aria-hidden="true">◈</span> Saved on this device · ذخیره در دستگاه</span>
       </div>
     </div>
   </section>
@@ -8758,6 +9073,51 @@ kbd {
   </aside>
 
   <button type="button" class="scrim" id="tocScrim" tabindex="-1" aria-label="Close table of contents"></button>
+</div>
+
+<!-- ============================================================
+     Study tree page
+     ============================================================ -->
+<div class="study-page" id="studyPlanPage" role="dialog" aria-modal="true" aria-labelledby="studyPageTitle" aria-hidden="true">
+  <header class="sp-page-bar">
+    <button type="button" class="sp-page-icon" id="closeStudyPage" aria-label="Back to the home page">←</button>
+    <div class="sp-page-heading">
+      <span class="sp-page-kicker">Book Vision 1 · Study plan · برنامه مطالعه</span>
+      <strong id="studyPageTitle">The learning tree</strong>
+    </div>
+    <div class="sp-page-progress" aria-label="Study plan completion">
+      <b id="spPagePct">0%</b>
+      <small id="spPageMain">0 of 60 sections</small>
+    </div>
+    <span class="sp-page-barline" aria-hidden="true"><i id="spPageBar"></i></span>
+  </header>
+
+  <div class="sp-page-scroll" id="studyPageScroll">
+    <div class="sp-page-inner">
+      <div class="sp-page-intro">
+        <div>
+          <span class="sp-page-eyebrow">4 lessons · 6 phases · 60 sections · bilingual</span>
+          <h2>Follow the branches, one section at a time</h2>
+          <p>Mark a section when you finish it. Tap a section title to read it in the book.</p>
+          <p class="sp-page-fa" dir="rtl">هر بخش را که تمام کردید علامت بزنید. برای مطالعه، روی عنوان بخش بزنید.</p>
+        </div>
+        <div class="sp-page-actions">
+          <button type="button" class="sp-btn" id="spExpand">Expand all · باز کردن همه</button>
+          <button type="button" class="sp-btn sp-btn-ghost" id="spReset">Reset · بازنشانی</button>
+        </div>
+      </div>
+
+      <div class="sp-card sp-page-card">
+        <div class="sp-tree" id="studyPlanTree"></div>
+
+        <div class="sp-card-foot">
+          <span><i class="sp-legend-check" aria-hidden="true"></i> Done · انجام‌شده</span>
+          <span><i class="sp-legend-open" aria-hidden="true">→</i> Open section · باز کردن بخش</span>
+          <span class="sp-save"><span aria-hidden="true">◈</span> Saved on this device · ذخیره در دستگاه</span>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- ============================================================
@@ -13045,6 +13405,7 @@ kbd {
   var resetArmed = false;
   var resetTimer = 0;
   var tree = null;
+  var state = { pageOpen: false };
 
   /* ============================================================
      Render
@@ -13101,6 +13462,7 @@ kbd {
 
     return '<li class="sp-leaf' + (isDone ? ' is-done' : '') + '" data-sp-leaf="' + key + '">' +
       '<button type="button" class="sp-check" data-sp-check="' + key + '"' +
+        ' data-sp-name="' + esc(section.en) + ' / ' + esc(section.fa) + '"' +
         ' aria-pressed="' + (isDone ? 'true' : 'false') + '"' +
         ' aria-label="' + action + ': ' + esc(section.en) + ' / ' + esc(section.fa) + '"></button>' +
       '<button type="button" class="sp-leaf-main" data-sp-open="' + lesson + '" data-sp-page="' + index + '">' +
@@ -13182,6 +13544,26 @@ kbd {
       ring.style.strokeDashoffset = (circumference * (1 - pct / 100)).toFixed(2);
     }
 
+    var pagePct = $('#spPagePct');
+    if (pagePct) pagePct.textContent = pct + '%';
+
+    var pageBar = $('#spPageBar');
+    if (pageBar) pageBar.style.width = pct + '%';
+
+    var completeLessons = LESSON_IDS.filter(function (id) {
+      var meta = books[id];
+      if (!meta) return false;
+      return meta.sections.every(function (section, index) {
+        return !!done[sectionKey(id, index)];
+      });
+    }).length;
+
+    var pageMain = $('#spPageMain');
+    if (pageMain) {
+      pageMain.textContent = complete + ' of ' + total + ' sections · ' +
+        completeLessons + ' of 4 lessons';
+    }
+
     LESSON_IDS.forEach(function (id) {
       var meta = books[id];
       if (!meta) return;
@@ -13213,16 +13595,7 @@ kbd {
     });
 
     var lessonEl = $('#spLessons');
-    if (lessonEl) {
-      var completeLessons = LESSON_IDS.filter(function (id) {
-        var meta = books[id];
-        if (!meta) return false;
-        return meta.sections.every(function (section, index) {
-          return !!done[sectionKey(id, index)];
-        });
-      }).length;
-      lessonEl.textContent = completeLessons;
-    }
+    if (lessonEl) lessonEl.textContent = completeLessons;
   }
 
   function updateExpandButton() {
@@ -13234,13 +13607,69 @@ kbd {
   }
 
   /* ============================================================
+     The study tree page
+     ============================================================ */
+  function openPage() {
+    var page = $('#studyPlanPage');
+    if (!page) return;
+
+    if (!tree || !tree.children.length) render();
+    state.pageOpen = true;
+    page.classList.add('open');
+    page.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('study-plan-open');
+
+    var scroll = $('#studyPageScroll');
+    if (scroll) scroll.scrollTop = 0;
+
+    window.setTimeout(function () {
+      var back = $('#closeStudyPage');
+      if (back) back.focus();
+    }, 60);
+  }
+
+  function closePage() {
+    var page = $('#studyPlanPage');
+    if (!page || !state.pageOpen) return;
+
+    state.pageOpen = false;
+    page.classList.remove('open');
+    page.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('study-plan-open');
+
+    var opener = $('#openStudyPlan');
+    if (opener) {
+      try { opener.focus({ preventScroll: true }); } catch (error) {}
+    }
+  }
+
+  /* ============================================================
      Events
      ============================================================ */
   function bind() {
-    var card = $('#studyPlanCard');
-    if (!card || !tree) return;
+    var page = $('#studyPlanPage');
+    if (!page || !tree) return;
 
-    card.addEventListener('click', function (event) {
+    document.addEventListener('click', function (event) {
+      if (event.target.closest('[data-study-open]')) {
+        event.preventDefault();
+        openPage();
+        return;
+      }
+      if (event.target.closest('#closeStudyPage')) {
+        closePage();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || !state.pageOpen) return;
+      if (document.querySelector('#reader.open') ||
+          document.querySelector('#examRunner.open') ||
+          document.querySelector('#examHall.open')) return;
+      closePage();
+    }, true);
+
+    page.addEventListener('click', function (event) {
       var check = event.target.closest('[data-sp-check]');
       if (check) {
         var key = check.dataset.spCheck;
@@ -13250,7 +13679,7 @@ kbd {
         var leaf = check.closest('.sp-leaf');
         if (leaf) leaf.classList.toggle('is-done', !!done[key]);
         check.setAttribute('aria-pressed', done[key] ? 'true' : 'false');
-        check.setAttribute('aria-label', (done[key] ? 'Mark as not done' : 'Mark as done') + ': ' + check.getAttribute('aria-label').split(': ').slice(1).join(': '));
+        check.setAttribute('aria-label', (done[key] ? 'Mark as not done' : 'Mark as done') + ': ' + check.dataset.spName);
         refresh();
         return;
       }
@@ -13295,7 +13724,7 @@ kbd {
           var check = $('.sp-check', leaf);
           if (check) {
             check.setAttribute('aria-pressed', 'false');
-            check.setAttribute('aria-label', 'Mark as done: ' + check.getAttribute('aria-label').split(': ').slice(1).join(': '));
+            check.setAttribute('aria-label', 'Mark as done: ' + check.dataset.spName);
           }
         });
         refresh();
@@ -13303,7 +13732,7 @@ kbd {
       }
     });
 
-    card.addEventListener('toggle', function (event) {
+    page.addEventListener('toggle', function (event) {
       if (event.target.classList && event.target.classList.contains('sp-branch')) updateExpandButton();
     }, true);
 
@@ -13311,7 +13740,7 @@ kbd {
   }
 
   function init() {
-    if (!$('#studyPlanCard')) return;
+    if (!$('#studyPlanCard') || !$('#studyPlanPage')) return;
     render();
     bind();
   }
@@ -13325,7 +13754,9 @@ kbd {
   window.VisionStudyPlan = {
     refresh: refresh,
     total: totalSections,
-    done: function () { return validDoneCount(); }
+    done: function () { return validDoneCount(); },
+    open: openPage,
+    close: closePage
   };
 })();
 

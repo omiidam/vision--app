@@ -65,6 +65,7 @@
   var resetArmed = false;
   var resetTimer = 0;
   var tree = null;
+  var state = { pageOpen: false };
 
   /* ============================================================
      Render
@@ -121,6 +122,7 @@
 
     return '<li class="sp-leaf' + (isDone ? ' is-done' : '') + '" data-sp-leaf="' + key + '">' +
       '<button type="button" class="sp-check" data-sp-check="' + key + '"' +
+        ' data-sp-name="' + esc(section.en) + ' / ' + esc(section.fa) + '"' +
         ' aria-pressed="' + (isDone ? 'true' : 'false') + '"' +
         ' aria-label="' + action + ': ' + esc(section.en) + ' / ' + esc(section.fa) + '"></button>' +
       '<button type="button" class="sp-leaf-main" data-sp-open="' + lesson + '" data-sp-page="' + index + '">' +
@@ -202,6 +204,26 @@
       ring.style.strokeDashoffset = (circumference * (1 - pct / 100)).toFixed(2);
     }
 
+    var pagePct = $('#spPagePct');
+    if (pagePct) pagePct.textContent = pct + '%';
+
+    var pageBar = $('#spPageBar');
+    if (pageBar) pageBar.style.width = pct + '%';
+
+    var completeLessons = LESSON_IDS.filter(function (id) {
+      var meta = books[id];
+      if (!meta) return false;
+      return meta.sections.every(function (section, index) {
+        return !!done[sectionKey(id, index)];
+      });
+    }).length;
+
+    var pageMain = $('#spPageMain');
+    if (pageMain) {
+      pageMain.textContent = complete + ' of ' + total + ' sections · ' +
+        completeLessons + ' of 4 lessons';
+    }
+
     LESSON_IDS.forEach(function (id) {
       var meta = books[id];
       if (!meta) return;
@@ -233,16 +255,7 @@
     });
 
     var lessonEl = $('#spLessons');
-    if (lessonEl) {
-      var completeLessons = LESSON_IDS.filter(function (id) {
-        var meta = books[id];
-        if (!meta) return false;
-        return meta.sections.every(function (section, index) {
-          return !!done[sectionKey(id, index)];
-        });
-      }).length;
-      lessonEl.textContent = completeLessons;
-    }
+    if (lessonEl) lessonEl.textContent = completeLessons;
   }
 
   function updateExpandButton() {
@@ -254,13 +267,69 @@
   }
 
   /* ============================================================
+     The study tree page
+     ============================================================ */
+  function openPage() {
+    var page = $('#studyPlanPage');
+    if (!page) return;
+
+    if (!tree || !tree.children.length) render();
+    state.pageOpen = true;
+    page.classList.add('open');
+    page.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('study-plan-open');
+
+    var scroll = $('#studyPageScroll');
+    if (scroll) scroll.scrollTop = 0;
+
+    window.setTimeout(function () {
+      var back = $('#closeStudyPage');
+      if (back) back.focus();
+    }, 60);
+  }
+
+  function closePage() {
+    var page = $('#studyPlanPage');
+    if (!page || !state.pageOpen) return;
+
+    state.pageOpen = false;
+    page.classList.remove('open');
+    page.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('study-plan-open');
+
+    var opener = $('#openStudyPlan');
+    if (opener) {
+      try { opener.focus({ preventScroll: true }); } catch (error) {}
+    }
+  }
+
+  /* ============================================================
      Events
      ============================================================ */
   function bind() {
-    var card = $('#studyPlanCard');
-    if (!card || !tree) return;
+    var page = $('#studyPlanPage');
+    if (!page || !tree) return;
 
-    card.addEventListener('click', function (event) {
+    document.addEventListener('click', function (event) {
+      if (event.target.closest('[data-study-open]')) {
+        event.preventDefault();
+        openPage();
+        return;
+      }
+      if (event.target.closest('#closeStudyPage')) {
+        closePage();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || !state.pageOpen) return;
+      if (document.querySelector('#reader.open') ||
+          document.querySelector('#examRunner.open') ||
+          document.querySelector('#examHall.open')) return;
+      closePage();
+    }, true);
+
+    page.addEventListener('click', function (event) {
       var check = event.target.closest('[data-sp-check]');
       if (check) {
         var key = check.dataset.spCheck;
@@ -270,7 +339,7 @@
         var leaf = check.closest('.sp-leaf');
         if (leaf) leaf.classList.toggle('is-done', !!done[key]);
         check.setAttribute('aria-pressed', done[key] ? 'true' : 'false');
-        check.setAttribute('aria-label', (done[key] ? 'Mark as not done' : 'Mark as done') + ': ' + check.getAttribute('aria-label').split(': ').slice(1).join(': '));
+        check.setAttribute('aria-label', (done[key] ? 'Mark as not done' : 'Mark as done') + ': ' + check.dataset.spName);
         refresh();
         return;
       }
@@ -315,7 +384,7 @@
           var check = $('.sp-check', leaf);
           if (check) {
             check.setAttribute('aria-pressed', 'false');
-            check.setAttribute('aria-label', 'Mark as done: ' + check.getAttribute('aria-label').split(': ').slice(1).join(': '));
+            check.setAttribute('aria-label', 'Mark as done: ' + check.dataset.spName);
           }
         });
         refresh();
@@ -323,7 +392,7 @@
       }
     });
 
-    card.addEventListener('toggle', function (event) {
+    page.addEventListener('toggle', function (event) {
       if (event.target.classList && event.target.classList.contains('sp-branch')) updateExpandButton();
     }, true);
 
@@ -331,7 +400,7 @@
   }
 
   function init() {
-    if (!$('#studyPlanCard')) return;
+    if (!$('#studyPlanCard') || !$('#studyPlanPage')) return;
     render();
     bind();
   }
@@ -345,6 +414,8 @@
   window.VisionStudyPlan = {
     refresh: refresh,
     total: totalSections,
-    done: function () { return validDoneCount(); }
+    done: function () { return validDoneCount(); },
+    open: openPage,
+    close: closePage
   };
 })();

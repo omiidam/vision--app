@@ -84,15 +84,16 @@ public class MainActivity extends Activity {
                 "var eh=document.getElementById('examHall');" +
                 "if(eh&&eh.classList.contains('open')){var ch=document.getElementById('closeExamHall');if(ch){ch.click();return 'handled';}}" +
                 "var r=document.getElementById('reader');" +
-                "if(!r){return 'exit';}" +
-                "if(r.classList.contains('toc-open')){" +
+                "if(r&&r.classList.contains('toc-open')){" +
                 "  var t=document.getElementById('closeToc');" +
                 "  if(t){t.click();return 'handled';}" +
                 "}" +
-                "if(r.classList.contains('open')){" +
+                "if(r&&r.classList.contains('open')){" +
                 "  var c=document.getElementById('closeReader');" +
                 "  if(c){c.click();return 'handled';}" +
                 "}" +
+                "var sp=document.getElementById('studyPlanPage');" +
+                "if(sp&&sp.classList.contains('open')){var sc=document.getElementById('closeStudyPage');if(sc){sc.click();return 'handled';}}" +
                 "return 'exit';" +
                 "})()",
                 new ValueCallback<String>() {

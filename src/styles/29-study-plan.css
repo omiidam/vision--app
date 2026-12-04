@@ -42,6 +42,10 @@
   -webkit-mask-image: radial-gradient(85% 80% at 50% 0%, #000, transparent 78%);
 }
 
+.sp-card-summary .sp-card-head {
+  border-bottom: 0;
+}
+
 .sp-card-head {
   position: relative;
   z-index: 1;
@@ -102,6 +106,72 @@
   font: 600 .74rem/1.85 var(--fa);
   direction: rtl;
   text-align: left;
+}
+
+.sp-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 15px;
+}
+
+.sp-facts span {
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg1) 34%, transparent);
+  color: var(--ink-dim);
+  font-size: .62rem;
+  font-weight: 700;
+}
+
+.sp-facts b {
+  color: var(--ink-soft);
+  font: 800 .68rem/1 var(--display);
+}
+
+.sp-enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 16px;
+  padding: 11px 18px;
+  border: 1px solid color-mix(in srgb, var(--a3) 46%, transparent);
+  border-radius: 11px;
+  background:
+    linear-gradient(120deg, color-mix(in srgb, var(--a3) 19%, transparent), color-mix(in srgb, var(--a2) 17%, transparent));
+  color: var(--ink);
+  font: 800 .78rem/1 var(--font);
+  cursor: pointer;
+  transition: filter .2s, transform .2s;
+}
+
+.sp-enter span {
+  transition: transform .2s;
+}
+
+.sp-enter:hover,
+.sp-enter:focus-visible {
+  filter: brightness(1.14);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.sp-enter:hover span {
+  transform: translateX(3px);
+}
+
+.sp-save-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  color: var(--ink-dim);
+  font-size: .62rem;
+}
+
+.sp-save-note span {
+  color: var(--a3);
 }
 
 /* ---------- Progress dial ---------- */
@@ -735,6 +805,203 @@
   color: var(--a3);
 }
 
+/* ============================================================
+   The study tree page
+   ============================================================ */
+
+.study-page {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(42% 42% at 6% 0%, color-mix(in srgb, var(--a2) 22%, transparent), transparent 70%),
+    radial-gradient(36% 36% at 98% 100%, color-mix(in srgb, var(--a3) 14%, transparent), transparent 70%),
+    linear-gradient(165deg, var(--bg1), var(--bg0) 68%);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(.995);
+  transition: opacity .3s ease, transform .35s cubic-bezier(.22, .8, .2, 1), visibility .3s;
+}
+
+.study-page.open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+body.study-plan-open {
+  overflow: hidden;
+}
+
+.sp-page-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 0 0 auto;
+  padding: 12px clamp(14px, 3vw, 28px);
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--glass-strong) 76%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.sp-page-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--bg1) 42%, transparent);
+  color: var(--ink);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+
+.sp-page-icon:hover,
+.sp-page-icon:focus-visible {
+  border-color: var(--a3);
+  background: color-mix(in srgb, var(--a3) 9%, transparent);
+  outline: none;
+}
+
+.sp-page-heading {
+  display: grid;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sp-page-kicker {
+  color: var(--a3);
+  font: 800 .54rem/1 var(--display);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.sp-page-heading strong {
+  overflow: hidden;
+  font: 800 clamp(.95rem, 1.6vw, 1.18rem)/1.2 var(--display);
+  letter-spacing: -.025em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sp-page-progress {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 7px 12px;
+  border: 1px solid color-mix(in srgb, var(--a3) 28%, transparent);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--a3) 7%, transparent);
+}
+
+.sp-page-progress b {
+  color: var(--a3);
+  font: 800 .9rem/1 var(--display);
+  letter-spacing: -.03em;
+}
+
+.sp-page-progress small {
+  color: var(--ink-dim);
+  font-size: .62rem;
+  white-space: nowrap;
+}
+
+.sp-page-barline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.sp-page-barline i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--a3), var(--a2));
+  transition: width .4s ease;
+}
+
+.sp-page-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--a3) 40%, transparent) transparent;
+}
+
+.sp-page-scroll::-webkit-scrollbar {
+  width: 9px;
+}
+
+.sp-page-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--a3) 28%, transparent);
+}
+
+.sp-page-inner {
+  width: min(1240px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: clamp(20px, 3.6vw, 40px) 0 clamp(40px, 6vw, 70px);
+}
+
+.sp-page-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+
+.sp-page-eyebrow {
+  color: var(--a3);
+  font: 800 .58rem/1 var(--display);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.sp-page-intro h2 {
+  margin: 8px 0 0;
+  font: 800 clamp(1.45rem, 2.5vw, 2rem)/1.06 var(--display);
+  letter-spacing: -.04em;
+}
+
+.sp-page-intro p {
+  max-width: 540px;
+  margin: 8px 0 0;
+  color: var(--ink-dim);
+  font-size: .78rem;
+  line-height: 1.7;
+}
+
+.sp-page-intro .sp-page-fa {
+  margin-top: 3px;
+  font: 600 .72rem/1.8 var(--fa);
+  direction: rtl;
+  text-align: left;
+}
+
+.sp-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-bottom: 3px;
+}
+
+.sp-page-card {
+  margin-top: 4px;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (min-width: 1000px) {
@@ -763,6 +1030,16 @@
 
   .sp-progress {
     justify-self: start;
+  }
+
+  .sp-page-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .sp-page-actions {
+    padding-bottom: 0;
   }
 }
 
@@ -796,6 +1073,46 @@
 
   .sp-ring-label b {
     font-size: .95rem;
+  }
+
+  .sp-page-bar {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    padding: 10px 12px;
+  }
+
+  .sp-page-heading {
+    flex: 1 1 55%;
+  }
+
+  .sp-page-kicker {
+    display: none;
+  }
+
+  .sp-page-progress {
+    order: 4;
+    margin-left: auto;
+  }
+
+  .sp-page-progress small {
+    display: none;
+  }
+
+  .sp-page-inner {
+    width: calc(100% - 24px);
+    padding-top: 20px;
+  }
+
+  .sp-page-intro h2 {
+    font-size: 1.35rem;
+  }
+
+  .sp-page-actions {
+    width: 100%;
+  }
+
+  .sp-page-actions .sp-btn {
+    flex: 1 1 auto;
   }
 
   .sp-tree {
