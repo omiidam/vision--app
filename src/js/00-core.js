@@ -406,7 +406,7 @@
   }
 
   function actionLabel(id, page) {
-    return (page > 0 ? 'Continue Lesson ' : 'Open Lesson ') + pad(id);
+    return (page > 0 ? 'ادامهٔ درس ' : 'باز کردن درس ') + pad(id);
   }
 
   function updateLessonRow(id) {
@@ -419,7 +419,7 @@
     if (pctEl) pctEl.textContent = pct + '%';
     if (barEl) barEl.style.width = pct + '%';
     if (row) {
-      row.setAttribute('aria-label', 'Open ' + meta.title + ' progress');
+      row.setAttribute('aria-label', 'پیشرفت درس ' + meta.fa);
       row.classList.toggle('is-active', state.lesson === id);
     }
   }
@@ -436,7 +436,7 @@
     if (pct) pct.textContent = overview.percent + '%';
 
     var pctSub = $('#homePctSub');
-    if (pctSub) pctSub.textContent = 'of ' + overview.total + ' pages';
+    if (pctSub) pctSub.textContent = 'از ' + overview.total + ' صفحه';
 
     var doneStat = $('#doneStat');
     if (doneStat) doneStat.textContent = overview.done;
@@ -462,19 +462,19 @@
     if (tocMeter) tocMeter.style.width = (done / state.total * 100) + '%';
 
     var tocDone = $('#tocDone');
-    if (tocDone) tocDone.textContent = done + ' of ' + state.total + ' sections complete';
+    if (tocDone) tocDone.textContent = done + ' از ' + state.total + ' بخش کامل';
 
     var resumeNote = $('#resumeNote');
     if (resumeNote) {
       var p1 = LESSON_STATE[1].page;
       resumeNote.textContent = p1 > 0
-        ? 'Resume at page ' + pad(p1 + 1) + ' · ' + LESSONS[1].sections[p1].en
-        : 'Start from page 01';
+        ? 'ادامه از صفحهٔ ' + pad(p1 + 1) + ' · ' + LESSONS[1].sections[p1].en
+        : 'از صفحهٔ ۰۱ شروع کنید';
     }
 
     var cardOpen = $('#cardOpen');
     if (cardOpen) {
-      var p1Label = LESSON_STATE[1].page > 0 ? 'Continue lesson' : 'Open lesson';
+      var p1Label = LESSON_STATE[1].page > 0 ? 'ادامهٔ درس' : 'باز کردن درس';
       cardOpen.innerHTML = p1Label + ' <span>→</span>';
     }
 
@@ -482,30 +482,30 @@
     if (resumeNote2) {
       var p2 = LESSON_STATE[2].page;
       resumeNote2.textContent = p2 > 0
-        ? 'Resume at page ' + pad(p2 + 1) + ' · ' + LESSONS[2].sections[p2].en
-        : 'Start from page 01';
+        ? 'ادامه از صفحهٔ ' + pad(p2 + 1) + ' · ' + LESSONS[2].sections[p2].en
+        : 'از صفحهٔ ۰۱ شروع کنید';
     }
 
     var resumeNote3 = $('#resumeNote3');
     if (resumeNote3) {
       var p3 = LESSON_STATE[3].page;
       resumeNote3.textContent = p3 > 0
-        ? 'Resume at page ' + pad(p3 + 1) + ' · ' + LESSONS[3].sections[p3].en
-        : 'Start from page 01';
+        ? 'ادامه از صفحهٔ ' + pad(p3 + 1) + ' · ' + LESSONS[3].sections[p3].en
+        : 'از صفحهٔ ۰۱ شروع کنید';
     }
 
     var resumeNote4 = $('#resumeNote4');
     if (resumeNote4) {
       var p4 = LESSON_STATE[4].page;
       resumeNote4.textContent = p4 > 0
-        ? 'Resume at page ' + pad(p4 + 1) + ' · ' + LESSONS[4].sections[p4].en
-        : 'Start from page 01';
+        ? 'ادامه از صفحهٔ ' + pad(p4 + 1) + ' · ' + LESSONS[4].sections[p4].en
+        : 'از صفحهٔ ۰۱ شروع کنید';
     }
 
     var examText = $('#examText');
     if (examText) {
       examText.textContent = (window.VisionExamSummary && window.VisionExamSummary()) ||
-        'Exam hall · 31 papers';
+        'سالن آزمون · ۳۱ برگه';
     }
 
     var openLesson = $('#openLesson');
@@ -520,25 +520,25 @@
 
     var resumeOpen = $('#resumeOpen');
     if (resumeOpen) {
-      var resumeLabel = state.page > 0 ? 'Continue Lesson ' + pad(state.lesson) : 'Start Lesson ' + pad(state.lesson);
+      var resumeLabel = state.page > 0 ? 'ادامهٔ درس ' + pad(state.lesson) : 'شروع درس ' + pad(state.lesson);
       resumeOpen.innerHTML = resumeLabel + ' <span>→</span>';
     }
 
     var lessonTwoOpen = $('#lessonTwoOpen');
     if (lessonTwoOpen) {
-      var p2Label = LESSON_STATE[2].page > 0 ? 'Continue lesson' : 'Open lesson';
+      var p2Label = LESSON_STATE[2].page > 0 ? 'ادامهٔ درس' : 'باز کردن درس';
       lessonTwoOpen.innerHTML = p2Label + ' <span>→</span>';
     }
 
     var lessonThreeOpen = $('#lessonThreeOpen');
     if (lessonThreeOpen) {
-      var p3Label = LESSON_STATE[3].page > 0 ? 'Continue lesson' : 'Open lesson';
+      var p3Label = LESSON_STATE[3].page > 0 ? 'ادامهٔ درس' : 'باز کردن درس';
       lessonThreeOpen.innerHTML = p3Label + ' <span>→</span>';
     }
 
     var lessonFourOpen = $('#lessonFourOpen');
     if (lessonFourOpen) {
-      var p4Label = LESSON_STATE[4].page > 0 ? 'Continue lesson' : 'Open lesson';
+      var p4Label = LESSON_STATE[4].page > 0 ? 'ادامهٔ درس' : 'باز کردن درس';
       lessonFourOpen.innerHTML = p4Label + ' <span>→</span>';
     }
 

@@ -78,7 +78,7 @@
 
   $$('[data-soon]').forEach(function (card) {
     var notice = function () {
-      showToast('Lesson ' + card.dataset.soon + ' is still being bound. · به‌زودی');
+      showToast('درس ' + card.dataset.soon + ' به‌زودی آماده می‌شود.');
     };
 
     card.addEventListener('click', notice);
@@ -213,7 +213,7 @@
 
     updateProgressUI();
     updateToc();
-    showToast('Lesson ' + pad(state.lesson) + ' progress cleared · پیشرفت پاک شد');
+    showToast('پیشرفت درس ' + pad(state.lesson) + ' پاک شد');
   }
 
   if (resetButton) {
@@ -221,7 +221,7 @@
       if (!resetArmed) {
         resetArmed = true;
         resetButton.classList.add('armed');
-        resetButton.textContent = 'Tap again to reset';
+        resetButton.textContent = 'برای بازنشانی دوباره بزنید';
         window.clearTimeout(resetTimer);
         resetTimer = window.setTimeout(disarmReset, 3200);
         return;
@@ -310,26 +310,26 @@
       {
         en: 'We made from water<br>every living thing.',
         fa: '«و هر چیز زنده‌ای را از آب پدید آوردیم»',
-        credit: 'Al-Anbia · 30',
-        lesson: 'Lesson 01 · Saving Nature'
+        credit: 'انبیا · ۳۰',
+        lesson: 'درس ۰۱ · حفاظت از طبیعت'
       },
       {
         en: 'And of Allah’s Signs of Power is<br>the creation of the heavens and the Earth.',
         fa: '«و از نشانه‌های او آفرینش آسمان‌ها و زمین است»',
-        credit: 'Al-Rum · 22',
-        lesson: 'Lesson 02 · Wonders of Creation'
+        credit: 'روم · ۲۲',
+        lesson: 'درس ۰۲ · شگفتی‌های آفرینش'
       },
       {
         en: 'Seek knowledge from<br>the cradle to the grave.',
         fa: '«از گهواره تا گور دانش بجویید»',
-        credit: 'Holy Prophet · PBUH',
-        lesson: 'Lesson 03 · The Value of Knowledge'
+        credit: 'پیامبر اکرم (ص)',
+        lesson: 'درس ۰۳ · ارزش دانش'
       },
       {
         en: 'And see how He makes<br>the first creation.',
         fa: '«و به آفرینش نخستین بنگرید»',
-        credit: 'Al-Ankabut · 20',
-        lesson: 'Lesson 04 · Travel in the Earth'
+        credit: 'عنکبوت · ۲۰',
+        lesson: 'درس ۰۴ · سفر در زمین'
       }
     ];
 
@@ -413,74 +413,74 @@
   var ROADMAP = [
     {
       id: 1,
-      pages: 'pp. 15–41',
-      theme: 'Future tense (will) · See also: be going to',
+      pages: 'صص. ۱۵–۴۱',
+      theme: 'آیندهٔ ساده (will) · همچنین: be going to',
       rows: [
-        ['Get Ready', 'Introduction to the Lesson'],
-        ['Conversation', 'Visiting the Museum of Nature and Wildlife'],
-        ['New Words', 'Learning Vocabulary of Reading &amp; Expressions'],
-        ['Reading', 'Endangered Animals', ['Reading Comprehension']],
-        ['Grammar', 'Future tense (will)', ['See also: be going to']],
-        ['Listening &amp; Speaking', 'Talking about Schedules / Plans'],
-        ['Pronunciation', 'Falling Intonation'],
-        ['Writing', 'Noun', ['Singular &amp; Plural Types of Nouns', 'Noun Markers']],
-        ['What You Learned', 'Reviewing Lesson 1']
+        ['آماده شویم', 'مقدمهٔ درس'],
+        ['گفتگو', 'بازدید از موزهٔ طبیعت و حیات وحش'],
+        ['واژه‌های تازه', 'یادگیری واژه‌های خواندن و عبارت‌ها'],
+        ['خواندن', 'حیوانات در معرض خطر', ['درک مطلب']],
+        ['دستور', 'آیندهٔ ساده (will)', ['همچنین: be going to']],
+        ['شنیدن و صحبت کردن', 'گفت‌وگو دربارهٔ برنامه‌ها'],
+        ['تلفظ', 'آهنگ نزولی'],
+        ['نوشتن', 'اسم', ['اسم مفرد و جمع', 'نشانه‌های اسم']],
+        ['آنچه آموختید', 'مرور درس ۱']
       ]
     },
     {
       id: 2,
-      pages: 'pp. 43–69',
-      theme: 'Adjectives · See also: comparative &amp; superlative adjectives',
+      pages: 'صص. ۴۳–۶۹',
+      theme: 'صفت‌ها · همچنین: صفت‌های برتر و برترین',
       rows: [
-        ['Get Ready', 'Introduction to the Lesson'],
-        ['Conversation', 'Visiting Iranian National Observatory'],
-        ['New Words', 'Learning Vocabulary of Reading &amp; Expressions'],
-        ['Reading', 'A Wonderful Liquid', ['Reading Comprehension']],
-        ['Grammar', 'Adjectives', ['See also: comparative &amp; superlative adjectives']],
-        ['Listening &amp; Speaking', 'Asking about Details'],
-        ['Pronunciation', 'Rising Intonation'],
-        ['Writing', 'Adjective', ['Kinds of Adjectives', 'Place of Adjectives', 'Spelling Hints']],
-        ['What You Learned', 'Reviewing Lesson 2']
+        ['آماده شویم', 'مقدمهٔ درس'],
+        ['گفتگو', 'بازدید از رصدخانهٔ ملی ایران'],
+        ['واژه‌های تازه', 'یادگیری واژه‌های خواندن و عبارت‌ها'],
+        ['خواندن', 'یک مایع شگفت‌انگیز', ['درک مطلب']],
+        ['دستور', 'صفت‌ها', ['همچنین: صفت‌های برتر و برترین']],
+        ['شنیدن و صحبت کردن', 'پرسیدن دربارهٔ جزئیات'],
+        ['تلفظ', 'آهنگ صعودی'],
+        ['نوشتن', 'صفت', ['انواع صفت', 'جای صفت', 'نکته‌های املایی']],
+        ['آنچه آموختید', 'مرور درس ۲']
       ]
     },
     {
       id: 3,
-      pages: 'pp. 71–95',
-      theme: 'Past progressive · See also: self pronouns',
+      pages: 'صص. ۷۱–۹۵',
+      theme: 'گذشتهٔ استمراری · همچنین: ضمایر تأکیدی',
       rows: [
-        ['Get Ready', 'Introduction to the Lesson'],
-        ['Conversation', 'Talking about Famous Iranian Scientists'],
-        ['New Words', 'Learning Vocabulary of Reading &amp; Expressions'],
-        ['Reading', 'No Pain No Gain', ['Reading Comprehension']],
-        ['Grammar', 'Past Progressive', ['See also: self pronouns']],
-        ['Listening &amp; Speaking', 'Narrating a Story'],
-        ['Pronunciation', 'Emphatic Stress'],
-        ['Writing', 'Verb', ['Action &amp; State Verbs', 'Simple &amp; Continuous Verbs']],
-        ['What You Learned', 'Reviewing Lesson 3']
+        ['آماده شویم', 'مقدمهٔ درس'],
+        ['گفتگو', 'گفت‌وگو دربارهٔ دانشمندان نامدار ایرانی'],
+        ['واژه‌های تازه', 'یادگیری واژه‌های خواندن و عبارت‌ها'],
+        ['خواندن', 'نابرده رنج گنج میسر نمی‌شود', ['درک مطلب']],
+        ['دستور', 'گذشتهٔ استمراری', ['همچنین: ضمایر تأکیدی']],
+        ['شنیدن و صحبت کردن', 'روایت یک داستان'],
+        ['تلفظ', 'تکیهٔ تأکیدی'],
+        ['نوشتن', 'فعل', ['فعل کنشی و حالتی', 'فعل ساده و استمراری']],
+        ['آنچه آموختید', 'مرور درس ۳']
       ]
     },
     {
       id: 4,
-      pages: 'pp. 97–119',
-      theme: 'Modals · See also: prepositions',
+      pages: 'صص. ۹۷–۱۱۹',
+      theme: 'افعال کمکی · همچنین: حروف اضافه',
       rows: [
-        ['Get Ready', 'Introduction to the Lesson'],
-        ['Conversation', 'Finding a Good Tourist Destination'],
-        ['New Words', 'Learning Vocabulary of Reading &amp; Expressions'],
-        ['Reading', 'Iran: A True Paradise', ['Reading Comprehension']],
-        ['Grammar', 'Modals', ['See also: prepositions']],
-        ['Listening &amp; Speaking', 'Asking about Obligations &amp; Necessities'],
-        ['Pronunciation', 'Contrastive Stress'],
-        ['Writing', 'Adverb', ['How to Make -ly Adverbs', 'Irregular Adverbs']],
-        ['What You Learned', 'Reviewing Lesson 4']
+        ['آماده شویم', 'مقدمهٔ درس'],
+        ['گفتگو', 'یافتن مقصد گردشگری مناسب'],
+        ['واژه‌های تازه', 'یادگیری واژه‌های خواندن و عبارت‌ها'],
+        ['خواندن', 'ایران: بهشتی واقعی', ['درک مطلب']],
+        ['دستور', 'افعال کمکی', ['همچنین: حروف اضافه']],
+        ['شنیدن و صحبت کردن', 'پرسیدن دربارهٔ وظایف و ضرورت‌ها'],
+        ['تلفظ', 'تکیهٔ تقابلی'],
+        ['نوشتن', 'قید', ['ساخت قیدهای -ly', 'قیدهای بی‌قاعده']],
+        ['آنچه آموختید', 'مرور درس ۴']
       ]
     }
   ];
 
   function roadmapRow(row) {
     var tags = row[2] || [];
-    return '<li><span class="rd-stage">' + row[0] + '</span>' +
-      '<span class="rd-what">' + row[1] +
+    return '<li><span class="rd-stage" lang="fa">' + row[0] + '</span>' +
+      '<span class="rd-what" lang="fa">' + row[1] +
       (tags.length
         ? '<span class="rd-tags">' + tags.map(function (tag) {
             return '<span>' + tag + '</span>';
@@ -520,20 +520,20 @@
 
       detail.innerHTML =
         '<div class="rd">' +
-          '<div class="rd-top"><span>Stop ' + pad(id) + ' / 04</span>' +
+          '<div class="rd-top"><span>ایستگاه ' + pad(id) + ' / ۰۴</span>' +
             '<span class="rd-pages">' + data.pages + '</span></div>' +
           '<div class="rd-head">' +
             '<span class="rd-icon" aria-hidden="true">' + meta.animal + '</span>' +
             '<div class="rd-head-copy">' +
-              '<h3 class="rd-title">' + meta.title + '</h3>' +
-              '<p class="rd-fa" dir="rtl">' + meta.fa + '</p>' +
+              '<h3 class="rd-title" lang="fa" dir="rtl">' + meta.fa + '</h3>' +
+              '<p class="rd-fa en-sub" lang="en" dir="ltr">' + meta.title + '</p>' +
             '</div>' +
           '</div>' +
           '<p class="rd-theme">' + data.theme + '</p>' +
           '<ul class="rd-stages">' + data.rows.map(roadmapRow).join('') + '</ul>' +
-          '<p class="rd-foot-note">9 milestones · 15 reader sections · 31 exam papers</p>' +
+          '<p class="rd-foot-note" lang="fa">۹ گام · ۱۵ بخش کتاب · ۳۱ برگهٔ آزمون</p>' +
           '<button type="button" class="rd-open" data-roadmap-open="' + id + '">' +
-            'Open Lesson ' + pad(id) + ' <span>→</span></button>' +
+            'باز کردن درس ' + pad(id) + ' <span>→</span></button>' +
         '</div>';
 
       if (moveFocus) stop.focus();

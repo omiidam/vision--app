@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Book Vision 1 · The Glass Reader</title>
-<meta name="description" content="A bilingual, glass-morphism reader for Book Vision 1, Lessons 1–4: Saving Nature, Wonders of Creation, The Value of Knowledge, and Travel in the Earth.">
+<title>ویژن ۱ · خوانندهٔ شیشه‌ای | کتاب انگلیسی برای فارسی‌زبانان</title>
+<meta name="description" content="خوانندهٔ دوزبانه و شیشه‌ای کتاب ویژن ۱ برای فارسی‌زبانان: چهار درس، شصت بخش تعاملی، صدای واژه‌ها و سی‌ویک برگهٔ آزمون.">
 <meta name="theme-color" content="#080211">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -8492,6 +8492,209 @@ body.study-plan-open {
   }
 }
 
+
+/* ============================================================
+   31. Persian-first interface
+   ------------------------------------------------------------
+   The app is built for Persian-speaking learners, so interface
+   titles, subtitles and controls lead in Persian. English stays
+   as a small secondary label only where it is the thing being
+   learned (lesson and section names).
+   ============================================================ */
+
+[lang="fa"] {
+  font-family: var(--fa) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+[lang="fa"][dir="rtl"] {
+  text-align: left;
+}
+
+/* English names kept under a Persian title as a quiet second line. */
+.en-sub {
+  display: inline-block;
+  margin-top: 3px;
+  color: var(--ink-dim);
+  font-family: var(--display) !important;
+  font-size: .62em;
+  font-weight: 600;
+  letter-spacing: .015em !important;
+  text-transform: none !important;
+  direction: ltr;
+  text-align: left;
+}
+
+/* A smaller Latin line inside a Persian heading. */
+h1 > .en-sub,
+h2 > .en-sub,
+h3 > .en-sub {
+  display: block;
+  margin-top: 7px;
+  color: var(--ink-dim);
+  font-size: .34em;
+  font-weight: 600;
+  letter-spacing: .02em !important;
+}
+
+/* Persian headlines need more breathing room than the Latin ones. */
+.hero h1[lang="fa"] {
+  font-size: clamp(2.35rem, 4.6vw, 4.4rem);
+  line-height: 1.35;
+}
+
+.hero h1[lang="fa"] .grad-text {
+  padding-bottom: .02em;
+}
+
+.section-head h2[lang="fa"],
+.study-plan h2[lang="fa"],
+.exams-head h2[lang="fa"] {
+  line-height: 1.4;
+}
+
+.lock-body h3[lang="fa"],
+.study-page h2[lang="fa"],
+.sp-card-title h2[lang="fa"] {
+  line-height: 1.4;
+}
+
+/* Keep mixed Persian/Latin labels from inheriting uppercase tracking. */
+.eyebrow[lang="fa"],
+.eyebrow-2[lang="fa"],
+.sp-kicker[lang="fa"],
+.sp-page-kicker[lang="fa"],
+.edash-kicker[lang="fa"],
+.er-kicker[lang="fa"],
+.ep-kind[lang="fa"],
+.sp-root-meta[lang="fa"],
+.rd-top[lang="fa"],
+.rd-foot-note[lang="fa"],
+.rb-kicker[lang="fa"] {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* Tiny English secondary labels inside Persian study/exam cards. */
+.sp-branch-copy small[lang="en"],
+.sp-phase-copy small[lang="en"],
+.sp-leaf-copy small[lang="en"],
+.sp-root-copy small[lang="en"] {
+  font-family: var(--font) !important;
+  direction: ltr;
+  text-align: left;
+}
+
+/* Persian buttons keep their icon order even though the text is RTL. */
+.btn[lang="fa"],
+.sp-btn[lang="fa"],
+.sp-enter[lang="fa"],
+.ep-start[lang="fa"],
+.ed-start[lang="fa"],
+.exr-primary[lang="fa"],
+.exr-ghost[lang="fa"],
+.nav-cta[lang="fa"] {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* ---------- Persian-primary labels in generated lists ---------- */
+.toc-copy b[lang="fa"],
+.el-copy b[lang="fa"],
+.et-copy b[lang="fa"],
+.sp-branch-copy b[lang="fa"],
+.sp-phase-copy b[lang="fa"],
+.sp-leaf-copy b[lang="fa"],
+.rd-title[lang="fa"] {
+  font-family: var(--fa);
+  direction: rtl;
+  text-align: left;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+/* English second lines under Persian labels stay Latin and quiet. */
+.toc-copy small[lang="en"],
+.el-copy small[lang="en"],
+.et-copy small[lang="en"],
+.sp-branch-copy small[lang="en"],
+.sp-phase-copy small[lang="en"],
+.sp-leaf-copy small[lang="en"],
+.rd-fa.en-sub {
+  font-family: var(--display);
+  direction: ltr;
+  text-align: left;
+  letter-spacing: .01em;
+}
+
+.rd-fa.en-sub {
+  margin-top: 4px;
+  font-size: .72rem;
+  color: var(--ink-dim);
+}
+
+/* Persian paragraphs in exam and road-map cards. */
+.ep-desc[lang="fa"],
+.ep-focus[lang="fa"],
+.ed-focus[lang="fa"],
+.exr-lead[lang="fa"],
+.exam-note p[lang="fa"],
+.exam-note b[lang="fa"] {
+  font-family: var(--fa);
+  direction: rtl;
+  text-align: left;
+  line-height: 1.9;
+  letter-spacing: 0;
+}
+
+.exr-lead[lang="fa"] b {
+  font-family: var(--fa);
+}
+
+/* Report card heading in Persian. */
+.exr-head-copy h2[lang="fa"] {
+  font-family: var(--fa);
+  line-height: 1.45;
+}
+
+/* Question prompts stay English, but their Persian metadata does not. */
+.ex-flagged[lang="fa"],
+.ex-qtype,
+.ex-qpts,
+.ep-kind[lang="fa"],
+.ed-kicker[lang="fa"],
+.exr-kicker[lang="fa"] {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Persian status stamps should not clip. */
+.ep-stamp,
+.ed-stamp,
+.exr-stamp {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Running notes mix a Persian sentence with an English section name. */
+.resume-note[lang="fa"],
+.lock-desc[lang="fa"],
+.pl-head span[lang="fa"],
+.toc-note[lang="fa"],
+.sp-save-note[lang="fa"],
+.sp-page-intro p[lang="fa"] {
+  direction: rtl;
+  text-align: left;
+}
+
+/* The table-of-contents English second line sits under a Persian title. */
+#tocFa[lang="en"] {
+  direction: ltr;
+  text-align: left;
+  font-family: var(--display);
+}
+
 </style>
 </head>
 <body>
@@ -8506,48 +8709,48 @@ body.study-plan-open {
 <div class="spotlight" id="spotlight" aria-hidden="true"></div>
 
 <header class="topbar" id="topbar">
-  <a class="brand" href="#top" aria-label="Book Vision 1 home">
+  <a class="brand" href="#top" aria-label="خانهٔ کتاب ویژن ۱">
     <span class="brand-mark">V<span>1</span></span>
     <span class="brand-copy">
       <b>BOOK VISION 1</b>
-      <small>Glass Reader</small>
+      <small lang="fa">خوانندهٔ شیشه‌ای</small>
     </span>
   </a>
 
-  <nav class="nav-links" aria-label="Main navigation">
-    <button type="button" data-scroll="#library">Library</button>
-    <button type="button" data-scroll="#roadmap">Roadmap</button>
-    <button type="button" data-exam-open>Exams</button>
-    <button type="button" data-scroll="#why">The reader</button>
-    <button type="button" data-scroll="#quote">About</button>
+  <nav class="nav-links" aria-label="ناوبری اصلی">
+    <button type="button" data-scroll="#library" lang="fa">کتابخانه</button>
+    <button type="button" data-scroll="#roadmap" lang="fa">مسیر یادگیری</button>
+    <button type="button" data-exam-open lang="fa">آزمون‌ها</button>
+    <button type="button" data-scroll="#why" lang="fa">خواننده</button>
+    <button type="button" data-scroll="#quote" lang="fa">درباره</button>
   </nav>
 
   <div class="nav-actions">
-    <div class="palette" id="homePalette" role="group" aria-label="Color palette">
-      <button type="button" data-palette="aurora" class="on" aria-label="Aurora palette" aria-pressed="true"></button>
-      <button type="button" data-palette="solar" aria-label="Solar palette" aria-pressed="false"></button>
-      <button type="button" data-palette="forest" aria-label="Forest palette" aria-pressed="false"></button>
+    <div class="palette" id="homePalette" role="group" aria-label="پالت رنگ">
+      <button type="button" data-palette="aurora" class="on" aria-label="پالت شفق" aria-pressed="true"></button>
+      <button type="button" data-palette="solar" aria-label="پالت خورشید" aria-pressed="false"></button>
+      <button type="button" data-palette="forest" aria-label="پالت جنگل" aria-pressed="false"></button>
     </div>
-    <button type="button" class="nav-cta" id="navOpen">Open lesson <span>→</span></button>
+    <button type="button" class="nav-cta" id="navOpen" lang="fa">باز کردن درس <span>→</span></button>
   </div>
 </header>
 
 <main id="top">
   <section class="hero">
     <div class="hero-copy">
-      <div class="eyebrow"><span class="pulse"></span> Book One · Lessons 01–04</div>
-      <h1>Read the world.<br><span class="grad-text">Discover its wonders.</span></h1>
+      <div class="eyebrow" lang="fa"><span class="pulse"></span> کتاب اول · درس‌های ۰۱ تا ۰۴</div>
+      <h1 lang="fa" dir="rtl">دنیا را بخوان.<br><span class="grad-text">شگفتی‌هایش را کشف کن.</span></h1>
       <div class="hero-cta">
         <button type="button" class="btn btn-primary" id="openLesson">
-          Begin Lesson 01 <span class="btn-arrow">↗</span>
+          <span lang="fa">شروع درس ۰۱</span> <span class="btn-arrow">↗</span>
         </button>
-        <button type="button" class="btn btn-ghost" id="browseToc">Explore 4 open lessons</button>
+        <button type="button" class="btn btn-ghost" id="browseToc" lang="fa">کاوش در چهار درس</button>
       </div>
       <div class="hero-stats">
-        <div><b id="statLessons">4</b><span>lessons open</span></div>
-        <div><b id="statPages">60</b><span>glass pages</span></div>
-        <div><b>EN + فا</b><span>bilingual</span></div>
-        <div><b id="statExams">31</b><span>exam papers</span></div>
+        <div><b id="statLessons">4</b><span lang="fa">درس باز</span></div>
+        <div><b id="statPages">60</b><span lang="fa">صفحهٔ شیشه‌ای</span></div>
+        <div><b>EN + فا</b><span lang="fa">دوزبانه</span></div>
+        <div><b id="statExams">31</b><span lang="fa">برگهٔ آزمون</span></div>
       </div>
     </div>
 
@@ -8556,7 +8759,7 @@ body.study-plan-open {
         <div class="cover">
           <span class="cover-spine"></span>
           <div class="cover-inner">
-            <div class="cover-kicker"><span>Book</span><b>VISION 1</b></div>
+            <div class="cover-kicker"><span lang="fa">کتاب</span><b>VISION 1</b></div>
             <div class="cover-art">
               <span class="ghost-num">1–4</span>
               <span class="sun"></span>
@@ -8567,9 +8770,9 @@ body.study-plan-open {
               <span class="leaf leaf-a">🍃</span>
               <span class="leaf leaf-b">🌿</span>
             </div>
-            <div class="cover-title">The Glass<br><em>Reader</em></div>
-            <div class="cover-fa">کتاب ۱ · درس ۱ تا ۴</div>
-            <div class="cover-foot"><span>60 interactive sections</span><span class="barcode"></span></div>
+            <div class="cover-title" lang="fa" dir="rtl">خوانندهٔ<br><em>شیشه‌ای</em></div>
+            <div class="cover-fa" lang="fa">کتاب ۱ · درس ۱ تا ۴</div>
+            <div class="cover-foot"><span lang="fa">۶۰ بخش تعاملی</span><span class="barcode"></span></div>
           </div>
         </div>
         <div class="book-pages"></div>
@@ -8577,22 +8780,22 @@ body.study-plan-open {
         <div class="book-shadow"></div>
       </div>
 
-      <span class="float-chip chip-a"><b>EN + فا</b> bilingual</span>
-      <span class="float-chip chip-b">🔊 tap to listen</span>
-      <span class="float-chip chip-c"><i>4</i> lessons open</span>
+      <span class="float-chip chip-a"><b>EN + فا</b> <span lang="fa">دوزبانه</span></span>
+      <span class="float-chip chip-b" lang="fa">🔊 برای شنیدن بزن</span>
+      <span class="float-chip chip-c"><i>4</i> <span lang="fa">درس باز</span></span>
     </div>
   </section>
 
   <section class="library" id="library">
     <div class="section-head">
       <div>
-        <span class="eyebrow-2">The library</span>
-        <h2>Your Vision 1 journey</h2>
+        <span class="eyebrow-2" lang="fa">کتابخانه</span>
+        <h2 lang="fa" dir="rtl">سفر شما در ویژن ۱</h2>
       </div>
     </div>
 
-    <aside class="progress-card reveal" aria-label="Learning progress">
-      <span class="eyebrow-2">Your journey</span>
+    <aside class="progress-card reveal" aria-label="پیشرفت یادگیری">
+      <span class="eyebrow-2" lang="fa">مسیر شما</span>
       <div class="ring-wrap">
         <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
           <defs>
@@ -8605,128 +8808,128 @@ body.study-plan-open {
           <circle class="ring-track" cx="60" cy="60" r="52"></circle>
           <circle class="ring-value" id="homeRing" cx="60" cy="60" r="52" stroke="url(#ringGrad)" stroke-dasharray="326.73" stroke-dashoffset="326.73"></circle>
         </svg>
-        <div class="ring-center"><b id="homePct">0%</b><span id="homePctSub">of 60 pages</span></div>
+        <div class="ring-center"><b id="homePct">0%</b><span id="homePctSub" lang="fa">از ۶۰ صفحه</span></div>
       </div>
 
       <div class="progress-lessons">
         <button type="button" class="progress-lesson" data-open-lesson="1">
-          <span class="pl-head"><b>01</b><span>Saving Nature</span><em id="plPct1">0%</em></span>
+          <span class="pl-head"><b>01</b><span lang="fa">حفاظت از طبیعت</span><em id="plPct1">0%</em></span>
           <span class="pl-meter"><i id="plBar1"></i></span>
         </button>
         <button type="button" class="progress-lesson" data-open-lesson="2">
-          <span class="pl-head"><b>02</b><span>Wonders of Creation</span><em id="plPct2">0%</em></span>
+          <span class="pl-head"><b>02</b><span lang="fa">شگفتی‌های آفرینش</span><em id="plPct2">0%</em></span>
           <span class="pl-meter"><i id="plBar2"></i></span>
         </button>
         <button type="button" class="progress-lesson" data-open-lesson="3">
-          <span class="pl-head"><b>03</b><span>The Value of Knowledge</span><em id="plPct3">0%</em></span>
+          <span class="pl-head"><b>03</b><span lang="fa">ارزش دانش</span><em id="plPct3">0%</em></span>
           <span class="pl-meter"><i id="plBar3"></i></span>
         </button>
         <button type="button" class="progress-lesson" data-open-lesson="4">
-          <span class="pl-head"><b>04</b><span>Travel in the Earth</span><em id="plPct4">0%</em></span>
+          <span class="pl-head"><b>04</b><span lang="fa">سفر در زمین</span><em id="plPct4">0%</em></span>
           <span class="pl-meter"><i id="plBar4"></i></span>
         </button>
       </div>
 
       <div class="progress-stats">
-        <div><b id="doneStat">0</b><span>sections done</span></div>
-        <div><b id="visitedStat">4</b><span>explored</span></div>
+        <div><b id="doneStat">0</b><span lang="fa">بخش انجام‌شده</span></div>
+        <div><b id="visitedStat">4</b><span lang="fa">کشف‌شده</span></div>
       </div>
       <button type="button" class="exam-chip" id="examChip">
         <span>🏆</span>
-        <span id="examText">Exam hall · 31 papers</span>
+        <span id="examText" lang="fa">سالن آزمون · ۳۱ برگه</span>
       </button>
-      <button type="button" class="btn btn-ghost wide" id="resumeOpen">Continue reading <span>→</span></button>
+      <button type="button" class="btn btn-ghost wide" id="resumeOpen" lang="fa">ادامهٔ خواندن <span>→</span></button>
     </aside>
 
     <div class="lesson-grid">
-      <article class="lesson-card course-card reveal" id="lessonOneCard" tabindex="0" role="button" aria-label="Open Lesson 1, Saving Nature">
+      <article class="lesson-card course-card reveal" id="lessonOneCard" tabindex="0" role="button" aria-label="باز کردن درس 1، حفاظت از طبیعت">
         <div class="lesson-art l1" aria-hidden="true">
           <span class="lock-num">01</span>
           <span class="lock-icon">🐆</span>
-          <span class="open-badge"><i></i> Open</span>
+          <span class="open-badge" lang="fa"><i></i> باز</span>
         </div>
         <div class="lock-body">
           <div class="pill-row">
-            <span class="pill live"><i></i> Available</span>
-            <span class="pill">Lesson 01</span>
+            <span class="pill live"><i></i> <span lang="fa">در دسترس</span></span>
+            <span class="pill" lang="fa">درس ۰1</span>
             <span class="pill">A1–A2</span>
           </div>
-          <h3>Saving Nature</h3>
-          <p class="fa">حفاظت از طبیعت</p>
-          <p class="lock-desc">Meet the Iranian cheetah, discover the future tense, and practise the words that help us protect the wild.</p>
-          <div class="lesson-meta"><span>📖 15 sections</span><span>🎧 audio</span><span>🏆 7 skill papers</span></div>
+          <h3 lang="fa" dir="rtl">حفاظت از طبیعت</h3>
+          <p class="en-sub" lang="en">Saving Nature</p>
+          <p class="lock-desc" lang="fa" dir="rtl">با یوزپلنگ ایرانی آشنا شوید، آیندهٔ ساده را کشف کنید و واژه‌هایی را تمرین کنید که به حفاظت از طبیعت کمک می‌کنند.</p>
+          <div class="lesson-meta"><span lang="fa">📖 ۱۵ بخش</span><span lang="fa">🎧 صدا</span><span lang="fa">🏆 ۷ برگهٔ مهارت</span></div>
           <div class="lesson-actions">
-            <button type="button" class="btn btn-primary small" id="cardOpen">Open lesson <span>→</span></button>
-            <span class="resume-note" id="resumeNote">Start from page 01</span>
+            <button type="button" class="btn btn-primary small" id="cardOpen" lang="fa">باز کردن درس <span>→</span></button>
+            <span class="resume-note" id="resumeNote" lang="fa">از صفحهٔ ۰۱ شروع کنید</span>
           </div>
         </div>
       </article>
 
-      <article class="lesson-card course-card reveal" id="lessonTwoCard" tabindex="0" role="button" aria-label="Open Lesson 2, Wonders of Creation">
+      <article class="lesson-card course-card reveal" id="lessonTwoCard" tabindex="0" role="button" aria-label="باز کردن درس 2، شگفتی‌های آفرینش">
         <div class="lesson-art l2" aria-hidden="true">
           <span class="lock-num">02</span>
           <span class="lock-icon">🌌</span>
-          <span class="open-badge"><i></i> Open</span>
+          <span class="open-badge" lang="fa"><i></i> باز</span>
         </div>
         <div class="lock-body">
           <div class="pill-row">
-            <span class="pill live"><i></i> Available</span>
-            <span class="pill">Lesson 02</span>
+            <span class="pill live"><i></i> <span lang="fa">در دسترس</span></span>
+            <span class="pill" lang="fa">درس ۰2</span>
             <span class="pill">A1–A2</span>
           </div>
-          <h3>Wonders of Creation</h3>
-          <p class="fa">شگفتی‌های آفرینش</p>
-          <p class="lock-desc">Follow a drop of water through the body, the ocean, and the sky — then learn the adjectives that make the world vivid.</p>
-          <div class="lesson-meta"><span>📖 15 sections</span><span>🎧 audio</span><span>🏆 7 skill papers</span></div>
+          <h3 lang="fa" dir="rtl">شگفتی‌های آفرینش</h3>
+          <p class="en-sub" lang="en">Wonders of Creation</p>
+          <p class="lock-desc" lang="fa" dir="rtl">سفری از یک قطره آب در بدن، اقیانوس و آسمان — و سپس یادگیری صفت‌هایی که جهان را زنده‌تر نشان می‌دهند.</p>
+          <div class="lesson-meta"><span lang="fa">📖 ۱۵ بخش</span><span lang="fa">🎧 صدا</span><span lang="fa">🏆 ۷ برگهٔ مهارت</span></div>
           <div class="lesson-actions">
-            <button type="button" class="btn btn-primary small" id="lessonTwoOpen">Open lesson <span>→</span></button>
-            <span class="resume-note" id="resumeNote2">Start from page 01</span>
+            <button type="button" class="btn btn-primary small" id="lessonTwoOpen" lang="fa">باز کردن درس <span>→</span></button>
+            <span class="resume-note" id="resumeNote2" lang="fa">از صفحهٔ ۰۱ شروع کنید</span>
           </div>
         </div>
       </article>
 
-      <article class="lesson-card course-card reveal" id="lessonThreeCard" tabindex="0" role="button" aria-label="Open Lesson 3, The Value of Knowledge">
+      <article class="lesson-card course-card reveal" id="lessonThreeCard" tabindex="0" role="button" aria-label="باز کردن درس 3، ارزش دانش">
         <div class="lesson-art l3" aria-hidden="true">
           <span class="lock-num">03</span>
           <span class="lock-icon">💡</span>
-          <span class="open-badge"><i></i> Open</span>
+          <span class="open-badge" lang="fa"><i></i> باز</span>
         </div>
         <div class="lock-body">
           <div class="pill-row">
-            <span class="pill live"><i></i> Available</span>
-            <span class="pill">Lesson 03</span>
+            <span class="pill live"><i></i> <span lang="fa">در دسترس</span></span>
+            <span class="pill" lang="fa">درس ۰3</span>
             <span class="pill">A1–A2</span>
           </div>
-          <h3>The Value of Knowledge</h3>
-          <p class="fa">ارزش دانش</p>
-          <p class="lock-desc">Meet Razi, Toosi, and Edison — scientists who changed the world — then master the past progressive and reflexive pronouns.</p>
-          <div class="lesson-meta"><span>📖 15 sections</span><span>🎧 audio</span><span>🏆 7 skill papers</span></div>
+          <h3 lang="fa" dir="rtl">ارزش دانش</h3>
+          <p class="en-sub" lang="en">The Value of Knowledge</p>
+          <p class="lock-desc" lang="fa" dir="rtl">با رازی، طوسی و ادیسون آشنا شوید — دانشمندانی که جهان را تغییر دادند — و گذشتهٔ استمراری و ضمایر تأکیدی را بیاموزید.</p>
+          <div class="lesson-meta"><span lang="fa">📖 ۱۵ بخش</span><span lang="fa">🎧 صدا</span><span lang="fa">🏆 ۷ برگهٔ مهارت</span></div>
           <div class="lesson-actions">
-            <button type="button" class="btn btn-primary small" id="lessonThreeOpen">Open lesson <span>→</span></button>
-            <span class="resume-note" id="resumeNote3">Start from page 01</span>
+            <button type="button" class="btn btn-primary small" id="lessonThreeOpen" lang="fa">باز کردن درس <span>→</span></button>
+            <span class="resume-note" id="resumeNote3" lang="fa">از صفحهٔ ۰۱ شروع کنید</span>
           </div>
         </div>
       </article>
 
-      <article class="lesson-card course-card reveal" id="lessonFourCard" tabindex="0" role="button" aria-label="Open Lesson 4, Travel in the Earth">
+      <article class="lesson-card course-card reveal" id="lessonFourCard" tabindex="0" role="button" aria-label="باز کردن درس 4، سفر در زمین">
         <div class="lesson-art l4" aria-hidden="true">
           <span class="lock-num">04</span>
           <span class="lock-icon">🧭</span>
-          <span class="open-badge"><i></i> Open</span>
+          <span class="open-badge" lang="fa"><i></i> باز</span>
         </div>
         <div class="lock-body">
           <div class="pill-row">
-            <span class="pill live"><i></i> Available</span>
-            <span class="pill">Lesson 04</span>
+            <span class="pill live"><i></i> <span lang="fa">در دسترس</span></span>
+            <span class="pill" lang="fa">درس ۰4</span>
             <span class="pill">A1–A2</span>
           </div>
-          <h3>Travel in the Earth</h3>
-          <p class="fa">سفر در زمین</p>
-          <p class="lock-desc">Travel from Madrid to Mashhad, discover the modals that guide a journey, and learn the prepositions and adverbs that describe the way.</p>
-          <div class="lesson-meta"><span>📖 15 sections</span><span>🎧 audio</span><span>🏆 7 skill papers</span></div>
+          <h3 lang="fa" dir="rtl">سفر در زمین</h3>
+          <p class="en-sub" lang="en">Travel in the Earth</p>
+          <p class="lock-desc" lang="fa" dir="rtl">از مادرید تا مشهد سفر کنید، افعال کمکی سفر را کشف کنید و حروف اضافه و قیدهایی را بیاموزید که مسیر را توصیف می‌کنند.</p>
+          <div class="lesson-meta"><span lang="fa">📖 ۱۵ بخش</span><span lang="fa">🎧 صدا</span><span lang="fa">🏆 ۷ برگهٔ مهارت</span></div>
           <div class="lesson-actions">
-            <button type="button" class="btn btn-primary small" id="lessonFourOpen">Open lesson <span>→</span></button>
-            <span class="resume-note" id="resumeNote4">Start from page 01</span>
+            <button type="button" class="btn btn-primary small" id="lessonFourOpen" lang="fa">باز کردن درس <span>→</span></button>
+            <span class="resume-note" id="resumeNote4" lang="fa">از صفحهٔ ۰۱ شروع کنید</span>
           </div>
         </div>
       </article>
@@ -8736,20 +8939,20 @@ body.study-plan-open {
   <section class="roadmap" id="roadmap" aria-labelledby="roadmapTitle">
     <div class="section-head">
       <div>
-        <span class="eyebrow-2">The roadmap</span>
-        <h2 id="roadmapTitle">One book, four journeys</h2>
+        <span class="eyebrow-2" lang="fa">نقشهٔ راه</span>
+        <h2 id="roadmapTitle" lang="fa" dir="rtl">یک کتاب، چهار سفر</h2>
       </div>
-      <p>Tap any stop on the map to open its nine milestones.</p>
+      <p lang="fa" dir="rtl">روی هر ایستگاه روی نقشه بزنید تا نه گام آن باز شود.</p>
     </div>
 
     <div class="roadmap-book reveal">
       <div class="rb-pages">
         <div class="rb-page rb-left">
-          <span class="rb-kicker">Book Vision 1 · Atlas of lessons</span>
-          <h3>The route</h3>
-          <p class="rb-sub">From saving the wild to travelling the Earth — every stop is a complete lesson.</p>
+          <span class="rb-kicker" lang="fa">کتاب ویژن ۱ · اطلس درس‌ها</span>
+          <h3 lang="fa" dir="rtl">مسیر</h3>
+          <p class="rb-sub" lang="fa" dir="rtl">از حفاظت از طبیعت تا سفر در زمین — هر ایستگاه یک درس کامل است.</p>
 
-          <div class="rb-map" id="roadmapMap" role="group" aria-label="Map of the four Book Vision 1 lessons">
+          <div class="rb-map" id="roadmapMap" role="group" aria-label="نقشهٔ چهار درس کتاب ویژن ۱">
             <svg class="map-svg" viewBox="0 0 600 380" preserveAspectRatio="none" aria-hidden="true" focusable="false">
               <g class="map-contours" fill="none" stroke="currentColor" stroke-width="1">
                 <path d="M-40 34C38 6 118 36 142 96c22 55-30 106-98 100C-22 190-62 108-40 34Z"/>
@@ -8763,27 +8966,27 @@ body.study-plan-open {
               <path class="map-road" d="M60 251C110 210 150 130 204 114s106 96 144 122 97-96 132-145" fill="none"/>
             </svg>
 
-            <span class="map-note map-start">Start here</span>
-            <span class="map-note map-finish">Finish</span>
+            <span class="map-note map-start" lang="fa">شروع</span>
+            <span class="map-note map-finish" lang="fa">پایان</span>
 
-            <button type="button" class="map-stop" data-roadmap-lesson="1" style="--x:10%;--y:66%" aria-controls="roadmapDetail" aria-label="Lesson 1, Saving Nature, pages 15 to 41">
+            <button type="button" class="map-stop" data-roadmap-lesson="1" style="--x:10%;--y:66%" aria-controls="roadmapDetail" aria-label="درس ۱، حفاظت از طبیعت">
               <span class="stop-dot"><span class="stop-emoji">🐆</span><span class="stop-no">01</span></span>
-              <span class="stop-label"><b>Saving Nature</b><small>pp. 15–41 · 15 sections</small></span>
+              <span class="stop-label"><b lang="fa">حفاظت از طبیعت</b><small lang="fa">صص. ۱۵–۴۱ · ۱۵ بخش</small></span>
             </button>
 
-            <button type="button" class="map-stop" data-roadmap-lesson="2" style="--x:34%;--y:30%" aria-controls="roadmapDetail" aria-label="Lesson 2, Wonders of Creation, pages 43 to 69">
+            <button type="button" class="map-stop" data-roadmap-lesson="2" style="--x:34%;--y:30%" aria-controls="roadmapDetail" aria-label="درس ۲، شگفتی‌های آفرینش">
               <span class="stop-dot"><span class="stop-emoji">🌌</span><span class="stop-no">02</span></span>
-              <span class="stop-label"><b>Wonders of Creation</b><small>pp. 43–69 · 15 sections</small></span>
+              <span class="stop-label"><b lang="fa">شگفتی‌های آفرینش</b><small lang="fa">صص. ۴۳–۶۹ · ۱۵ بخش</small></span>
             </button>
 
-            <button type="button" class="map-stop" data-roadmap-lesson="3" style="--x:58%;--y:62%" aria-controls="roadmapDetail" aria-label="Lesson 3, The Value of Knowledge, pages 71 to 95">
+            <button type="button" class="map-stop" data-roadmap-lesson="3" style="--x:58%;--y:62%" aria-controls="roadmapDetail" aria-label="درس ۳، ارزش دانش">
               <span class="stop-dot"><span class="stop-emoji">💡</span><span class="stop-no">03</span></span>
-              <span class="stop-label"><b>The Value of Knowledge</b><small>pp. 71–95 · 15 sections</small></span>
+              <span class="stop-label"><b lang="fa">ارزش دانش</b><small lang="fa">صص. ۷۱–۹۵ · ۱۵ بخش</small></span>
             </button>
 
-            <button type="button" class="map-stop map-stop-end" data-roadmap-lesson="4" style="--x:80%;--y:24%" aria-controls="roadmapDetail" aria-label="Lesson 4, Travel in the Earth, pages 97 to 119">
+            <button type="button" class="map-stop map-stop-end" data-roadmap-lesson="4" style="--x:80%;--y:24%" aria-controls="roadmapDetail" aria-label="درس ۴، سفر در زمین">
               <span class="stop-dot"><span class="stop-emoji">🧭</span><span class="stop-no">04</span></span>
-              <span class="stop-label"><b>Travel in the Earth</b><small>pp. 97–119 · 15 sections</small></span>
+              <span class="stop-label"><b lang="fa">سفر در زمین</b><small lang="fa">صص. ۹۷–۱۱۹ · ۱۵ بخش</small></span>
             </button>
 
             <svg class="map-compass" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
@@ -8795,9 +8998,9 @@ body.study-plan-open {
           </div>
 
           <div class="rb-legend" aria-hidden="true">
-            <span><i class="legend-stop"></i> Lesson stop</span>
-            <span><i class="legend-route"></i> Reading route</span>
-            <span class="rb-scale">BOOK PP. 15–119</span>
+            <span lang="fa"><i class="legend-stop"></i> ایستگاه درس</span>
+            <span lang="fa"><i class="legend-route"></i> مسیر خواندن</span>
+            <span class="rb-scale" lang="fa">صفحات ۱۵–۱۱۹</span>
           </div>
         </div>
 
@@ -8810,8 +9013,8 @@ body.study-plan-open {
     </div>
 
     <div class="rb-foot">
-      <span>9 milestones per lesson · 15 reader sections · 31-paper exam hall</span>
-      <button type="button" data-scroll="#library">Explore the library →</button>
+      <span lang="fa">۹ گام در هر درس · ۱۵ بخش کتاب · سالن آزمون با ۳۱ برگه</span>
+      <button type="button" data-scroll="#library" lang="fa">کاوش در کتابخانه ←</button>
     </div>
   </section>
 
@@ -8819,20 +9022,19 @@ body.study-plan-open {
     <div class="sp-card sp-card-summary" id="studyPlanCard">
       <div class="sp-card-head">
         <div class="sp-card-title">
-          <span class="sp-kicker"><i aria-hidden="true"></i> Study plan · برنامه مطالعه</span>
-          <h2 id="studyPlanTitle">The learning tree</h2>
-          <p><b>From first words to final mastery.</b> A complete bilingual path through all four lessons — open the study tree to see every phase and section in order.</p>
-          <p class="sp-fa" dir="rtl">مسیر کامل و دوزبانه برای هر چهار درس — درخت مطالعه را باز کنید تا هر مرحله و بخش را به ترتیب ببینید.</p>
+          <span class="sp-kicker" lang="fa"><i aria-hidden="true"></i> برنامهٔ مطالعه</span>
+          <h2 id="studyPlanTitle" lang="fa" dir="rtl">درخت یادگیری</h2>
+          <p lang="fa" dir="rtl"><b>از نخستین واژه‌ها تا تسلط پایانی.</b> مسیر کامل و دوزبانهٔ هر چهار درس — درخت مطالعه را باز کنید تا هر مرحله و بخش را به ترتیب ببینید.</p>
 
           <div class="sp-facts">
-            <span><b>4</b> lessons</span>
-            <span><b>6</b> phases</span>
-            <span><b>60</b> sections</span>
-            <span><b>EN + فا</b></span>
+            <span lang="fa"><b>۴</b> درس</span>
+            <span lang="fa"><b>۶</b> مرحله</span>
+            <span lang="fa"><b>۶۰</b> بخش</span>
+            <span lang="fa"><b>EN + فا</b> دوزبانه</span>
           </div>
 
-          <button type="button" class="sp-enter" id="openStudyPlan" data-study-open>Enter the study tree <span aria-hidden="true">→</span></button>
-          <p class="sp-save-note"><span aria-hidden="true">◈</span> Your place in the tree is saved on this device.</p>
+          <button type="button" class="sp-enter" id="openStudyPlan" data-study-open lang="fa"><span lang="fa">ورود به درخت مطالعه</span> <span aria-hidden="true">→</span></button>
+          <p class="sp-save-note" lang="fa"><span aria-hidden="true">◈</span> جای شما در درخت روی این دستگاه ذخیره می‌شود.</p>
         </div>
 
         <div class="sp-progress">
@@ -8841,11 +9043,11 @@ body.study-plan-open {
               <circle class="sp-track" cx="32" cy="32" r="26" fill="none" stroke-width="5"></circle>
               <circle class="sp-value" id="spRing" cx="32" cy="32" r="26" fill="none" stroke-width="5" stroke-linecap="round" transform="rotate(-90 32 32)"></circle>
             </svg>
-            <span class="sp-ring-label"><b id="spPct">0%</b><small>complete</small></span>
+            <span class="sp-ring-label"><b id="spPct">0%</b><small lang="fa">کامل‌شده</small></span>
           </div>
           <div class="sp-progress-copy">
-            <b><span id="spDone">0</span> / <span id="spTotal">60</span> sections</b>
-            <small><span id="spLessons">0</span> of 4 lessons complete</small>
+            <b lang="fa"><span id="spDone">0</span> / <span id="spTotal">60</span> بخش</b>
+            <small lang="fa"><span id="spLessons">0</span> از ۴ درس کامل</small>
           </div>
         </div>
       </div>
@@ -8855,23 +9057,23 @@ body.study-plan-open {
   <section class="exams" id="exams" aria-labelledby="examsTitle">
     <div class="section-head exams-head">
       <div>
-        <span class="eyebrow-2">The exam hall</span>
-        <h2 id="examsTitle">31 papers. One clear path.</h2>
+        <span class="eyebrow-2" lang="fa">سالن آزمون</span>
+        <h2 id="examsTitle" lang="fa" dir="rtl">۳۱ برگه. یک مسیر روشن.</h2>
       </div>
     </div>
 
     <div class="exam-dash">
       <div class="exam-dash-copy">
-        <span class="edash-kicker"><i aria-hidden="true"></i> Progress ledger</span>
-        <h3>Your exam journey</h3>
+        <span class="edash-kicker" lang="fa"><i aria-hidden="true"></i> دفتر پیشرفت</span>
+        <h3 lang="fa" dir="rtl">سفر آزمون شما</h3>
         <div class="exam-dash-facts">
-          <span><b>31</b> papers</span>
-          <span><b>7</b> skills</span>
-          <span><b>4</b> lessons</span>
-          <span><b>EN + فا</b> support</span>
+          <span lang="fa"><b>۳۱</b> برگه</span>
+          <span lang="fa"><b>۷</b> مهارت</span>
+          <span lang="fa"><b>۴</b> درس</span>
+          <span lang="fa"><b>EN + فا</b> پشتیبانی</span>
         </div>
-        <p class="exam-save-note"><span aria-hidden="true">◈</span> Best scores and unfinished papers are saved on this device.</p>
-        <button type="button" class="exam-enter" id="openExamHall" data-exam-open>Enter the exam hall <span aria-hidden="true">→</span></button>
+        <p class="exam-save-note" lang="fa"><span aria-hidden="true">◈</span> بهترین نمرات و برگه‌های نیمه‌تمام روی این دستگاه ذخیره می‌شوند.</p>
+        <button type="button" class="exam-enter" id="openExamHall" data-exam-open lang="fa"><span lang="fa">ورود به سالن آزمون</span> <span aria-hidden="true">→</span></button>
       </div>
 
       <div class="exam-dash-ring">
@@ -8880,10 +9082,10 @@ body.study-plan-open {
             <circle class="er-track" cx="32" cy="32" r="26" fill="none" stroke-width="5"></circle>
             <circle class="er-value" id="examRing" cx="32" cy="32" r="26" fill="none" stroke-width="5" stroke-linecap="round" transform="rotate(-90 32 32)"></circle>
           </svg>
-          <span class="exam-ring-label"><b id="examDashPct">0%</b><small>complete</small></span>
+          <span class="exam-ring-label"><b id="examDashPct">0%</b><small lang="fa">کامل‌شده</small></span>
         </div>
-        <b class="exam-dash-main" id="examDashMain">0 of 31</b>
-        <p id="examDashSub">Your best scores are saved on this device.</p>
+        <b class="exam-dash-main" id="examDashMain" lang="fa">۰ از ۳۱</b>
+        <p id="examDashSub" lang="fa">بهترین نمرات شما روی این دستگاه ذخیره می‌شوند.</p>
       </div>
     </div>
   </section>
@@ -8891,32 +9093,32 @@ body.study-plan-open {
   <section class="features" id="why">
     <div class="section-head">
       <div>
-        <span class="eyebrow-2">The experience</span>
-        <h2>A book that feels alive</h2>
+        <span class="eyebrow-2" lang="fa">تجربهٔ کتاب</span>
+        <h2 lang="fa" dir="rtl">کتابی که زنده است</h2>
       </div>
-      <p>Every detail is tuned for a bright screen, a dark room, or a phone on the bus.</p>
+      <p lang="fa" dir="rtl">هر جزئیات برای صفحهٔ روشن، اتاق تاریک یا گوشی در مسیر روزانه تنظیم شده است.</p>
     </div>
 
     <div class="feature-grid">
       <article class="feature-card reveal">
         <span class="feature-icon">◐</span>
-        <h3>Glass pages</h3>
-        <p>Layered translucency, a stitched spine, and a page that turns like paper — without the glare.</p>
+        <h3 lang="fa" dir="rtl">صفحه‌های شیشه‌ای</h3>
+        <p lang="fa" dir="rtl">لایه‌های نیمه‌شفاف، شیرازهٔ دوخته‌شده و صفحه‌ای که مثل کاغذ ورق می‌خورد — بدون خیرگی.</p>
       </article>
       <article class="feature-card reveal">
         <span class="feature-icon">⇄</span>
-        <h3>Bilingual by design</h3>
-        <p>Switch between English, Persian, or both while the layout follows you.</p>
+        <h3 lang="fa" dir="rtl">دوزبانه در طراحی</h3>
+        <p lang="fa" dir="rtl">میان انگلیسی، فارسی یا هر دو جابه‌جا شوید و چیدمان همراه شما تغییر کند.</p>
       </article>
       <article class="feature-card reveal">
         <span class="feature-icon">◉</span>
-        <h3>Listen on tap</h3>
-        <p>Tap any highlighted word or speaker to hear clear pronunciation at a learner-friendly speed.</p>
+        <h3 lang="fa" dir="rtl">با یک لمس بشنو</h3>
+        <p lang="fa" dir="rtl">روی هر واژهٔ برجسته یا نماد بلندگو بزنید تا تلفظ روشن و آهسته را بشنوید.</p>
       </article>
       <article class="feature-card reveal">
         <span class="feature-icon">✦</span>
-        <h3>Practice that counts</h3>
-        <p>Seven skill papers per lesson, two midterms, and a final exam — all scored and saved for you.</p>
+        <h3 lang="fa" dir="rtl">تمرینی که می‌ماند</h3>
+        <p lang="fa" dir="rtl">هفت برگهٔ مهارت برای هر درس، دو میان‌ترم و یک آزمون پایانی — همه نمره‌گذاری و ذخیره می‌شوند.</p>
       </article>
     </div>
   </section>
@@ -8924,60 +9126,60 @@ body.study-plan-open {
   <section class="quote reveal" id="quote">
     <span class="quote-mark" aria-hidden="true">“</span>
     <div class="quote-inner" id="quoteInner">
-      <span class="quote-lesson" id="quoteLesson">Lesson 01 · Saving Nature</span>
+      <span class="quote-lesson" id="quoteLesson" lang="fa">درس ۰۱ · حفاظت از طبیعت</span>
       <blockquote id="quoteEn">We made from water<br>every living thing.</blockquote>
       <p class="fa" id="quoteFa">«و هر چیز زنده‌ای را از آب پدید آوردیم»</p>
-      <span class="quote-credit" id="quoteCredit">Al-Anbia · 30</span>
+      <span class="quote-credit" id="quoteCredit">انبیا · ۳۰</span>
     </div>
-    <div class="quote-dots" id="quoteDots" aria-label="Quotes from lessons 1 to 4">
-      <button type="button" data-quote="0" class="on" aria-label="Lesson 1 quote" aria-current="true"></button>
-      <button type="button" data-quote="1" aria-label="Lesson 2 quote"></button>
-      <button type="button" data-quote="2" aria-label="Lesson 3 quote"></button>
-      <button type="button" data-quote="3" aria-label="Lesson 4 quote"></button>
+    <div class="quote-dots" id="quoteDots" aria-label="نقل‌قول‌هایی از درس‌های ۱ تا ۴">
+      <button type="button" data-quote="0" class="on" aria-label="نقل‌قول درس 1" aria-current="true"></button>
+      <button type="button" data-quote="1" aria-label="نقل‌قول درس 2"></button>
+      <button type="button" data-quote="2" aria-label="نقل‌قول درس 3"></button>
+      <button type="button" data-quote="3" aria-label="نقل‌قول درس 4"></button>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
-  <div class="footer-brand"><span class="brand-mark">V<span>1</span></span> BOOK VISION 1</div>
-  <p>Built for Book Vision 1 · Lessons 1–4 · Saving Nature, Wonders of Creation, The Value of Knowledge &amp; Travel in the Earth</p>
+  <div class="footer-brand" lang="fa"><span class="brand-mark">V<span>1</span></span> کتاب ویژن ۱</div>
+  <p lang="fa" dir="rtl">ساخته‌شده برای کتاب ویژن ۱ · درس‌های ۱ تا ۴ · حفاظت از طبیعت، شگفتی‌های آفرینش، ارزش دانش و سفر در زمین</p>
   <div class="footer-links">
-    <button type="button" id="footerOpen">Open the book</button>
+    <button type="button" id="footerOpen" lang="fa">باز کردن کتاب</button>
     <span>·</span>
-    <button type="button" data-scroll="#top">Back to top</button>
+    <button type="button" data-scroll="#top" lang="fa">بازگشت به بالا</button>
   </div>
 </footer>
 
 <!-- ============================================================
      Reader
      ============================================================ -->
-<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Lesson reader" aria-hidden="true">
-  <div class="turn-sheet" id="turnSheet" data-label="VISION 1 · LESSON 01" aria-hidden="true"></div>
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="خوانندهٔ درس" aria-hidden="true">
+  <div class="turn-sheet" id="turnSheet" data-label="ویژن ۱ · درس ۰۱" aria-hidden="true"></div>
 
   <header class="reader-bar">
-    <button type="button" class="icon-btn" id="closeReader" aria-label="Back to library">←</button>
+    <button type="button" class="icon-btn" id="closeReader" aria-label="بازگشت به کتابخانه">←</button>
     <div class="reader-heading">
-      <span class="reader-kicker"><i></i> <span id="readerKicker">Lesson 01 · Saving Nature</span></span>
-      <strong id="readerSection">Start</strong>
+      <span class="reader-kicker"><i></i> <span id="readerKicker" lang="fa">درس ۰۱ · حفاظت از طبیعت</span></span>
+      <strong id="readerSection" lang="fa">شروع</strong>
     </div>
-    <div class="lesson-switch reader-lesson-switch" id="readerLessonSwitch" role="group" aria-label="Switch lesson">
+    <div class="lesson-switch reader-lesson-switch" id="readerLessonSwitch" role="group" aria-label="تغییر درس">
       <button type="button" data-lesson-switch="1" class="on">01</button>
       <button type="button" data-lesson-switch="2">02</button>
       <button type="button" data-lesson-switch="3">03</button>
       <button type="button" data-lesson-switch="4">04</button>
     </div>
     <div class="reader-actions">
-      <div class="seg lang-seg" id="langSeg" role="group" aria-label="Reading language">
+      <div class="seg lang-seg" id="langSeg" role="group" aria-label="زبان خواندن">
         <button type="button" data-lang="en">EN</button>
         <button type="button" data-lang="mix" class="on">EN + فا</button>
         <button type="button" data-lang="fa">فا</button>
       </div>
-      <div class="palette reader-palette" id="readerPalette" role="group" aria-label="Color palette">
-        <button type="button" data-palette="aurora" class="on" aria-label="Aurora palette" aria-pressed="true"></button>
-        <button type="button" data-palette="solar" aria-label="Solar palette" aria-pressed="false"></button>
-        <button type="button" data-palette="forest" aria-label="Forest palette" aria-pressed="false"></button>
+      <div class="palette reader-palette" id="readerPalette" role="group" aria-label="پالت رنگ">
+        <button type="button" data-palette="aurora" class="on" aria-label="پالت شفق" aria-pressed="true"></button>
+        <button type="button" data-palette="solar" aria-label="پالت خورشید" aria-pressed="false"></button>
+        <button type="button" data-palette="forest" aria-label="پالت جنگل" aria-pressed="false"></button>
       </div>
-      <button type="button" class="icon-btn" id="openToc" aria-label="Open table of contents" title="Contents">☰</button>
+      <button type="button" class="icon-btn" id="openToc" aria-label="باز کردن فهرست مطالب" title="فهرست">☰</button>
     </div>
   </header>
 
@@ -8989,8 +9191,8 @@ body.study-plan-open {
         <div class="flip-wash" id="flipWash" aria-hidden="true"></div>
         <div class="reader-loader" id="readerLoader">
           <div class="loader-book" aria-hidden="true"><i></i><i></i><i></i></div>
-          <b id="loaderTitle">Opening Saving Nature</b>
-          <small id="loaderSub">Preparing the glass pages…</small>
+          <b id="loaderTitle" lang="fa">در حال باز کردن حفاظت از طبیعت</b>
+          <small id="loaderSub" lang="fa">آماده‌سازی صفحه‌های شیشه‌ای…</small>
         </div>
       </div>
       <div class="book-edge right" aria-hidden="true"></div>
@@ -8998,81 +9200,81 @@ body.study-plan-open {
   </main>
 
   <footer class="reader-dock">
-    <button type="button" class="dock-btn" id="prevPage" aria-label="Previous page">‹</button>
+    <button type="button" class="dock-btn" id="prevPage" aria-label="صفحهٔ قبل">‹</button>
     <div class="dock-mid">
       <div class="dock-top">
-        <span id="dockSection">Start</span>
+        <span id="dockSection" lang="fa">شروع</span>
         <span id="pageNow">01</span>
         <span class="dock-sep">/</span>
         <span id="pageTotal">15</span>
       </div>
       <div class="dock-progress"><i id="dockBar"></i></div>
     </div>
-    <button type="button" class="dock-btn" id="nextPage" aria-label="Next page">›</button>
+    <button type="button" class="dock-btn" id="nextPage" aria-label="صفحهٔ بعد">›</button>
   </footer>
 
-  <aside class="toc-panel" id="toc" aria-hidden="true" aria-label="Table of contents">
+  <aside class="toc-panel" id="toc" aria-hidden="true" aria-label="فهرست مطالب">
     <div class="toc-head">
       <div>
-        <span class="eyebrow-2">Table of contents</span>
-        <h3 id="tocTitle">Saving Nature</h3>
+        <span class="eyebrow-2" lang="fa">فهرست مطالب</span>
+        <h3 id="tocTitle" lang="fa" dir="rtl">حفاظت از طبیعت</h3>
         <p class="fa" id="tocFa">درس ۱ · حفاظت از طبیعت</p>
       </div>
-      <button type="button" class="icon-btn" id="closeToc" aria-label="Close table of contents">✕</button>
+      <button type="button" class="icon-btn" id="closeToc" aria-label="بستن فهرست مطالب">✕</button>
     </div>
 
     <div class="toc-lessons">
-      <span>Lesson · درس</span>
-      <div class="lesson-switch" id="tocLessonSwitch" role="group" aria-label="Switch lesson">
-        <button type="button" data-lesson-switch="1" class="on"><b>01</b><small>Saving Nature</small></button>
-        <button type="button" data-lesson-switch="2"><b>02</b><small>Wonders of Creation</small></button>
-        <button type="button" data-lesson-switch="3"><b>03</b><small>The Value of Knowledge</small></button>
-        <button type="button" data-lesson-switch="4"><b>04</b><small>Travel in the Earth</small></button>
+      <span lang="fa">درس · Lesson</span>
+      <div class="lesson-switch" id="tocLessonSwitch" role="group" aria-label="تغییر درس">
+        <button type="button" data-lesson-switch="1" class="on"><b>01</b><small lang="fa">حفاظت از طبیعت</small></button>
+        <button type="button" data-lesson-switch="2"><b>02</b><small lang="fa">شگفتی‌های آفرینش</small></button>
+        <button type="button" data-lesson-switch="3"><b>03</b><small lang="fa">ارزش دانش</small></button>
+        <button type="button" data-lesson-switch="4"><b>04</b><small lang="fa">سفر در زمین</small></button>
       </div>
     </div>
 
     <div class="toc-progress">
       <div class="toc-pct" id="tocPct">0%</div>
       <div class="toc-progress-copy">
-        <b id="tocDone">0 of 15 sections complete</b>
+        <b id="tocDone" lang="fa">۰ از ۱۵ بخش کامل</b>
         <div class="toc-meter"><i id="tocMeter"></i></div>
       </div>
     </div>
 
-    <nav class="toc-list" id="tocList" aria-label="Lesson sections"></nav>
+    <nav class="toc-list" id="tocList" aria-label="بخش‌های درس"></nav>
 
     <div class="toc-footer">
       <div class="toc-setting">
-        <span>Language · زبان</span>
-        <div class="seg lang-seg" id="langSeg2" role="group" aria-label="Reading language">
+        <span lang="fa">زبان · Language</span>
+        <div class="seg lang-seg" id="langSeg2" role="group" aria-label="زبان خواندن">
           <button type="button" data-lang="en">EN</button>
           <button type="button" data-lang="mix" class="on">EN + فا</button>
           <button type="button" data-lang="fa">فا</button>
         </div>
       </div>
       <div class="toc-setting">
-        <span>Ink · رنگ</span>
-        <div class="palette" id="tocPalette" role="group" aria-label="Color palette">
-          <button type="button" data-palette="aurora" class="on" aria-label="Aurora palette" aria-pressed="true"></button>
-          <button type="button" data-palette="solar" aria-label="Solar palette" aria-pressed="false"></button>
-          <button type="button" data-palette="forest" aria-label="Forest palette" aria-pressed="false"></button>
+        <span lang="fa">رنگ · Ink</span>
+        <div class="palette" id="tocPalette" role="group" aria-label="پالت رنگ">
+          <button type="button" data-palette="aurora" class="on" aria-label="پالت شفق" aria-pressed="true"></button>
+          <button type="button" data-palette="solar" aria-label="پالت خورشید" aria-pressed="false"></button>
+          <button type="button" data-palette="forest" aria-label="پالت جنگل" aria-pressed="false"></button>
         </div>
       </div>
       <button type="button" class="toc-next" id="tocNextLesson">
-        <span>Next lesson</span>
-        <b>Wonders of Creation</b>
+        <span lang="fa">درس بعد</span>
+        <b lang="fa">شگفتی‌های آفرینش</b>
         <i>→</i>
       </button>
-      <button type="button" class="reset-link" id="resetProgress">Reset lesson progress</button>
-      <p class="toc-note">Tip: golden-underlined words open a meaning card and can be spoken aloud.</p>
+      <button type="button" class="reset-link" id="resetProgress" lang="fa">بازنشانی پیشرفت درس</button>
+      <p class="toc-note" lang="fa">نکته: واژه‌های زیرخط طلایی کارت معنی را باز می‌کنند و می‌توانند بلند خوانده شوند.</p>
       <div class="toc-shortcuts">
-        <span><kbd>←</kbd><kbd>→</kbd> flip pages</span>
-        <span><kbd>Esc</kbd> close</span>
+        <span lang="fa"><kbd>←</kbd><kbd>→</kbd> ورق زدن</span>
+        <span lang="fa"><kbd>Esc</kbd> بستن</span>
       </div>
     </div>
   </aside>
 
-  <button type="button" class="scrim" id="tocScrim" tabindex="-1" aria-label="Close table of contents"></button>
+  <button type="button" class="scrim" id="tocScrim" tabindex="-1" aria-label="بستن فهرست مطالب"></button>
 </div>
 
 <!-- ============================================================
@@ -9080,14 +9282,14 @@ body.study-plan-open {
      ============================================================ -->
 <div class="study-page" id="studyPlanPage" role="dialog" aria-modal="true" aria-labelledby="studyPageTitle" aria-hidden="true">
   <header class="sp-page-bar">
-    <button type="button" class="sp-page-icon" id="closeStudyPage" aria-label="Back to the home page">←</button>
+    <button type="button" class="sp-page-icon" id="closeStudyPage" aria-label="بازگشت به صفحهٔ خانه">←</button>
     <div class="sp-page-heading">
-      <span class="sp-page-kicker">Book Vision 1 · Study plan · برنامه مطالعه</span>
-      <strong id="studyPageTitle">The learning tree</strong>
+      <span class="sp-page-kicker" lang="fa">کتاب ویژن ۱ · برنامهٔ مطالعه</span>
+      <strong id="studyPageTitle" lang="fa">درخت یادگیری</strong>
     </div>
-    <div class="sp-page-progress" aria-label="Study plan completion">
+    <div class="sp-page-progress" aria-label="پیشرفت برنامهٔ مطالعه">
       <b id="spPagePct">0%</b>
-      <small id="spPageMain">0 of 60 sections</small>
+      <small id="spPageMain" lang="fa">۰ از ۶۰ بخش</small>
     </div>
     <span class="sp-page-barline" aria-hidden="true"><i id="spPageBar"></i></span>
   </header>
@@ -9096,14 +9298,13 @@ body.study-plan-open {
     <div class="sp-page-inner">
       <div class="sp-page-intro">
         <div>
-          <span class="sp-page-eyebrow">4 lessons · 6 phases · 60 sections · bilingual</span>
-          <h2>Follow the branches, one section at a time</h2>
-          <p>Mark a section when you finish it. Tap a section title to read it in the book.</p>
-          <p class="sp-page-fa" dir="rtl">هر بخش را که تمام کردید علامت بزنید. برای مطالعه، روی عنوان بخش بزنید.</p>
+          <span class="sp-page-eyebrow" lang="fa">۴ درس · ۶ مرحله · ۶۰ بخش · دوزبانه</span>
+          <h2 lang="fa" dir="rtl">شاخه‌ها را یکی‌یکی دنبال کنید</h2>
+          <p lang="fa" dir="rtl">هر بخش را که تمام کردید علامت بزنید. برای مطالعه، روی عنوان بخش بزنید.</p>
         </div>
         <div class="sp-page-actions">
-          <button type="button" class="sp-btn" id="spExpand">Expand all · باز کردن همه</button>
-          <button type="button" class="sp-btn sp-btn-ghost" id="spReset">Reset · بازنشانی</button>
+          <button type="button" class="sp-btn" id="spExpand" lang="fa">باز کردن همه</button>
+          <button type="button" class="sp-btn sp-btn-ghost" id="spReset" lang="fa">بازنشانی</button>
         </div>
       </div>
 
@@ -9111,9 +9312,9 @@ body.study-plan-open {
         <div class="sp-tree" id="studyPlanTree"></div>
 
         <div class="sp-card-foot">
-          <span><i class="sp-legend-check" aria-hidden="true"></i> Done · انجام‌شده</span>
-          <span><i class="sp-legend-open" aria-hidden="true">→</i> Open section · باز کردن بخش</span>
-          <span class="sp-save"><span aria-hidden="true">◈</span> Saved on this device · ذخیره در دستگاه</span>
+          <span lang="fa"><i class="sp-legend-check" aria-hidden="true"></i> انجام‌شده</span>
+          <span lang="fa"><i class="sp-legend-open" aria-hidden="true">→</i> باز کردن بخش</span>
+          <span class="sp-save" lang="fa"><span aria-hidden="true">◈</span> ذخیره‌شده روی این دستگاه</span>
         </div>
       </div>
     </div>
@@ -9125,31 +9326,31 @@ body.study-plan-open {
      ============================================================ -->
 <div class="exam-hall" id="examHall" role="dialog" aria-modal="true" aria-labelledby="examHallTitle" aria-hidden="true">
   <header class="eh-bar">
-    <button type="button" class="er-icon" id="closeExamHall" aria-label="Back to the home page">←</button>
+    <button type="button" class="er-icon" id="closeExamHall" aria-label="بازگشت به صفحهٔ خانه">←</button>
     <div class="eh-heading">
-      <span class="er-kicker">Book Vision 1 · Exam desk</span>
-      <strong id="examHallTitle">The exam hall</strong>
+      <span class="er-kicker" lang="fa">کتاب ویژن ۱ · میز آزمون</span>
+      <strong id="examHallTitle" lang="fa">سالن آزمون</strong>
     </div>
-    <div class="eh-progress" aria-label="Exam hall completion">
+    <div class="eh-progress" aria-label="پیشرفت سالن آزمون">
       <b id="hallPct">0%</b>
-      <small id="hallMain">0 of 31 papers</small>
+      <small id="hallMain" lang="fa">۰ از ۳۱ برگه</small>
     </div>
-    <button type="button" class="exam-reset" id="examResetHistory">Reset exam history</button>
+    <button type="button" class="exam-reset" id="examResetHistory" lang="fa">بازنشانی تاریخچهٔ آزمون</button>
   </header>
 
   <div class="eh-scroll" id="examHallScroll">
     <div class="eh-inner">
       <div class="eh-intro">
         <div>
-          <span class="eyebrow-2">Choose your paper</span>
-          <h2>31 papers. One clear path.</h2>
+          <span class="eyebrow-2" lang="fa">برگهٔ خود را انتخاب کنید</span>
+          <h2 lang="fa" dir="rtl">۳۱ برگه. یک مسیر روشن.</h2>
         </div>
-        <p>Lesson by lesson, midterms, and the final. Everything is saved as you go.</p>
+        <p lang="fa" dir="rtl">درس‌به‌درس، میان‌ترم و پایانی. همه‌چیز همان‌طور که پیش می‌روید ذخیره می‌شود.</p>
       </div>
 
-      <div class="exam-type-tabs" id="examTypeTabs" role="tablist" aria-label="Choose an exam type"></div>
+      <div class="exam-type-tabs" id="examTypeTabs" role="tablist" aria-label="نوع آزمون را انتخاب کنید"></div>
 
-      <div class="exam-crumbs" id="examCrumbs" aria-label="Exam location"></div>
+      <div class="exam-crumbs" id="examCrumbs" aria-label="موقعیت آزمون"></div>
 
       <div class="exam-stage" id="examStage" aria-live="polite"></div>
     </div>
@@ -9161,17 +9362,17 @@ body.study-plan-open {
      ============================================================ -->
 <div class="exam-runner" id="examRunner" role="dialog" aria-modal="true" aria-labelledby="examRunnerTitle" aria-hidden="true">
   <header class="er-bar">
-    <button type="button" class="er-icon" id="examClose" aria-label="Close exam">←</button>
+    <button type="button" class="er-icon" id="examClose" aria-label="بستن آزمون">←</button>
     <div class="er-heading">
-      <span class="er-kicker" id="examRunnerKicker">Lesson 01 · Saving Nature</span>
-      <strong id="examRunnerTitle">Conversation paper</strong>
+      <span class="er-kicker" id="examRunnerKicker" lang="fa">درس ۰۱ · حفاظت از طبیعت</span>
+      <strong id="examRunnerTitle" lang="fa">برگهٔ گفت‌وگو</strong>
     </div>
-    <div class="er-counter" aria-label="Answered questions">
+    <div class="er-counter" aria-label="پرسش‌های پاسخ‌داده‌شده">
       <b id="examAnswered">0</b><span>/</span><span id="examTotalQ">5</span>
-      <small>answered</small>
+      <small lang="fa">پاسخ‌داده</small>
     </div>
-    <div class="er-timer" id="examTimer"><span aria-hidden="true">⏱</span> 06:00 <small>left</small></div>
-    <button type="button" class="er-quit" id="examQuit">Exit</button>
+    <div class="er-timer" id="examTimer"><span aria-hidden="true">⏱</span> 06:00 <small lang="fa">باقی‌مانده</small></div>
+    <button type="button" class="er-quit" id="examQuit" lang="fa">خروج</button>
   </header>
 
   <div class="er-progress" aria-hidden="true"><i id="examBar"></i></div>
@@ -9181,39 +9382,39 @@ body.study-plan-open {
       <div class="er-paper" id="examPaper"></div>
     </div>
 
-    <aside class="er-side" aria-label="Question navigator">
+    <aside class="er-side" aria-label="ناوبری پرسش‌ها">
       <div class="er-side-head">
-        <b>Question map</b>
-        <small id="examNavHint">Tap a number to jump</small>
+        <b lang="fa">نقشهٔ پرسش‌ها</b>
+        <small id="examNavHint" lang="fa">برای رفتن، روی شماره بزنید</small>
       </div>
       <div class="er-dots" id="examDots"></div>
       <div class="er-legend" aria-hidden="true">
-        <span><i class="dot-current"></i> Current</span>
-        <span><i class="dot-answered"></i> Answered</span>
-        <span><i class="dot-flagged"></i> Flagged</span>
+        <span lang="fa"><i class="dot-current"></i> جاری</span>
+        <span lang="fa"><i class="dot-answered"></i> پاسخ‌داده</span>
+        <span lang="fa"><i class="dot-flagged"></i> نشان‌شده</span>
       </div>
       <div class="er-side-note">
-        <b>Tip</b>
-        <p>Use <kbd>←</kbd><kbd>→</kbd> to move. Flag a question if you want to come back to it.</p>
+        <b lang="fa">نکته</b>
+        <p lang="fa">با <kbd>←</kbd><kbd>→</kbd> جابه‌جا شوید. اگر می‌خواهید بعداً برگردید، پرسش را نشان کنید.</p>
       </div>
     </aside>
   </main>
 
   <footer class="er-dock">
-    <button type="button" class="er-nav" id="examPrev" aria-label="Previous question">‹ <span>Prev</span></button>
-    <button type="button" class="er-flag" id="examFlag" aria-pressed="false">⚑ Flag for review</button>
-    <button type="button" class="er-finish" id="examFinish">Finish &amp; score <span aria-hidden="true">✓</span></button>
-    <button type="button" class="er-nav" id="examNext" aria-label="Next question"><span>Next</span> ›</button>
+    <button type="button" class="er-nav" id="examPrev" aria-label="پرسش قبل">‹ <span lang="fa">قبلی</span></button>
+    <button type="button" class="er-flag" id="examFlag" aria-pressed="false" lang="fa">⚑ نشان برای مرور</button>
+    <button type="button" class="er-finish" id="examFinish" lang="fa">پایان و نمره <span aria-hidden="true">✓</span></button>
+    <button type="button" class="er-nav" id="examNext" aria-label="پرسش بعد"><span lang="fa">بعدی</span> ›</button>
   </footer>
 
   <div class="exam-confirm" id="examConfirm" role="alertdialog" aria-modal="true" aria-labelledby="ecTitle" aria-describedby="ecMessage" aria-hidden="true">
     <div class="ec-box">
       <span class="ec-icon" aria-hidden="true">?</span>
-      <h3 id="ecTitle">Finish this paper?</h3>
-      <p id="ecMessage">Unanswered items score 0.</p>
+      <h3 id="ecTitle" lang="fa">این برگه تمام شود؟</h3>
+      <p id="ecMessage" lang="fa">پرسش‌های بی‌پاسخ نمرهٔ صفر می‌گیرند.</p>
       <div class="ec-actions">
-        <button type="button" class="ec-ghost" id="ecNo">Keep working</button>
-        <button type="button" class="ec-primary" id="ecYes">Finish paper</button>
+        <button type="button" class="ec-ghost" id="ecNo" lang="fa">ادامهٔ کار</button>
+        <button type="button" class="ec-primary" id="ecYes" lang="fa">پایان برگه</button>
       </div>
     </div>
   </div>
@@ -9632,7 +9833,7 @@ body.study-plan-open {
   }
 
   function actionLabel(id, page) {
-    return (page > 0 ? 'Continue Lesson ' : 'Open Lesson ') + pad(id);
+    return (page > 0 ? 'ادامهٔ درس ' : 'باز کردن درس ') + pad(id);
   }
 
   function updateLessonRow(id) {
@@ -9645,7 +9846,7 @@ body.study-plan-open {
     if (pctEl) pctEl.textContent = pct + '%';
     if (barEl) barEl.style.width = pct + '%';
     if (row) {
-      row.setAttribute('aria-label', 'Open ' + meta.title + ' progress');
+      row.setAttribute('aria-label', 'پیشرفت درس ' + meta.fa);
       row.classList.toggle('is-active', state.lesson === id);
     }
   }
@@ -9662,7 +9863,7 @@ body.study-plan-open {
     if (pct) pct.textContent = overview.percent + '%';
 
     var pctSub = $('#homePctSub');
-    if (pctSub) pctSub.textContent = 'of ' + overview.total + ' pages';
+    if (pctSub) pctSub.textContent = 'از ' + overview.total + ' صفحه';
 
     var doneStat = $('#doneStat');
     if (doneStat) doneStat.textContent = overview.done;
@@ -9688,19 +9889,19 @@ body.study-plan-open {
     if (tocMeter) tocMeter.style.width = (done / state.total * 100) + '%';
 
     var tocDone = $('#tocDone');
-    if (tocDone) tocDone.textContent = done + ' of ' + state.total + ' sections complete';
+    if (tocDone) tocDone.textContent = done + ' از ' + state.total + ' بخش کامل';
 
     var resumeNote = $('#resumeNote');
     if (resumeNote) {
       var p1 = LESSON_STATE[1].page;
       resumeNote.textContent = p1 > 0
-        ? 'Resume at page ' + pad(p1 + 1) + ' · ' + LESSONS[1].sections[p1].en
-        : 'Start from page 01';
+        ? 'ادامه از صفحهٔ ' + pad(p1 + 1) + ' · ' + LESSONS[1].sections[p1].en
+        : 'از صفحهٔ ۰۱ شروع کنید';
     }
 
     var cardOpen = $('#cardOpen');
     if (cardOpen) {
-      var p1Label = LESSON_STATE[1].page > 0 ? 'Continue lesson' : 'Open lesson';
+      var p1Label = LESSON_STATE[1].page > 0 ? 'ادامهٔ درس' : 'باز کردن درس';
       cardOpen.innerHTML = p1Label + ' <span>→</span>';
     }
 
@@ -9708,30 +9909,30 @@ body.study-plan-open {
     if (resumeNote2) {
       var p2 = LESSON_STATE[2].page;
       resumeNote2.textContent = p2 > 0
-        ? 'Resume at page ' + pad(p2 + 1) + ' · ' + LESSONS[2].sections[p2].en
-        : 'Start from page 01';
+        ? 'ادامه از صفحهٔ ' + pad(p2 + 1) + ' · ' + LESSONS[2].sections[p2].en
+        : 'از صفحهٔ ۰۱ شروع کنید';
     }
 
     var resumeNote3 = $('#resumeNote3');
     if (resumeNote3) {
       var p3 = LESSON_STATE[3].page;
       resumeNote3.textContent = p3 > 0
-        ? 'Resume at page ' + pad(p3 + 1) + ' · ' + LESSONS[3].sections[p3].en
-        : 'Start from page 01';
+        ? 'ادامه از صفحهٔ ' + pad(p3 + 1) + ' · ' + LESSONS[3].sections[p3].en
+        : 'از صفحهٔ ۰۱ شروع کنید';
     }
 
     var resumeNote4 = $('#resumeNote4');
     if (resumeNote4) {
       var p4 = LESSON_STATE[4].page;
       resumeNote4.textContent = p4 > 0
-        ? 'Resume at page ' + pad(p4 + 1) + ' · ' + LESSONS[4].sections[p4].en
-        : 'Start from page 01';
+        ? 'ادامه از صفحهٔ ' + pad(p4 + 1) + ' · ' + LESSONS[4].sections[p4].en
+        : 'از صفحهٔ ۰۱ شروع کنید';
     }
 
     var examText = $('#examText');
     if (examText) {
       examText.textContent = (window.VisionExamSummary && window.VisionExamSummary()) ||
-        'Exam hall · 31 papers';
+        'سالن آزمون · ۳۱ برگه';
     }
 
     var openLesson = $('#openLesson');
@@ -9746,25 +9947,25 @@ body.study-plan-open {
 
     var resumeOpen = $('#resumeOpen');
     if (resumeOpen) {
-      var resumeLabel = state.page > 0 ? 'Continue Lesson ' + pad(state.lesson) : 'Start Lesson ' + pad(state.lesson);
+      var resumeLabel = state.page > 0 ? 'ادامهٔ درس ' + pad(state.lesson) : 'شروع درس ' + pad(state.lesson);
       resumeOpen.innerHTML = resumeLabel + ' <span>→</span>';
     }
 
     var lessonTwoOpen = $('#lessonTwoOpen');
     if (lessonTwoOpen) {
-      var p2Label = LESSON_STATE[2].page > 0 ? 'Continue lesson' : 'Open lesson';
+      var p2Label = LESSON_STATE[2].page > 0 ? 'ادامهٔ درس' : 'باز کردن درس';
       lessonTwoOpen.innerHTML = p2Label + ' <span>→</span>';
     }
 
     var lessonThreeOpen = $('#lessonThreeOpen');
     if (lessonThreeOpen) {
-      var p3Label = LESSON_STATE[3].page > 0 ? 'Continue lesson' : 'Open lesson';
+      var p3Label = LESSON_STATE[3].page > 0 ? 'ادامهٔ درس' : 'باز کردن درس';
       lessonThreeOpen.innerHTML = p3Label + ' <span>→</span>';
     }
 
     var lessonFourOpen = $('#lessonFourOpen');
     if (lessonFourOpen) {
-      var p4Label = LESSON_STATE[4].page > 0 ? 'Continue lesson' : 'Open lesson';
+      var p4Label = LESSON_STATE[4].page > 0 ? 'ادامهٔ درس' : 'باز کردن درس';
       lessonFourOpen.innerHTML = p4Label + ' <span>→</span>';
     }
 
@@ -9795,10 +9996,10 @@ body.study-plan-open {
       button.type = 'button';
       button.className = 'toc-item';
       button.dataset.page = String(index);
-      button.setAttribute('aria-label', 'Go to ' + section.en);
+      button.setAttribute('aria-label', 'رفتن به ' + section.fa);
       button.innerHTML =
         '<span class="toc-icon">' + section.icon + '</span>' +
-        '<span class="toc-copy"><b>' + section.en + '</b><small>' + section.fa + '</small></span>' +
+        '<span class="toc-copy"><b lang="fa">' + section.fa + '</b><small lang="en">' + section.en + '</small></span>' +
         '<span class="toc-num">' + pad(index + 1) + '</span>';
 
       button.addEventListener('click', function () {
@@ -9833,7 +10034,7 @@ body.study-plan-open {
   }
 
   function resetLabel() {
-    return 'Reset lesson ' + pad(state.lesson) + ' progress';
+    return 'بازنشانی پیشرفت درس ' + pad(state.lesson);
   }
 
   function lessonStorageKey(id) {
@@ -9859,20 +10060,23 @@ body.study-plan-open {
 
     if (reader) {
       reader.dataset.lesson = String(state.lesson);
-      reader.setAttribute('aria-label', meta.title + ' — lesson reader');
+      reader.setAttribute('aria-label', meta.fa + ' — خوانندهٔ درس');
     }
 
     var turnSheet = $('#turnSheet');
-    if (turnSheet) turnSheet.dataset.label = 'VISION 1 · LESSON ' + pad(state.lesson);
+    if (turnSheet) turnSheet.dataset.label = 'ویژن ۱ · درس ' + pad(state.lesson);
 
     var readerKicker = $('#readerKicker');
-    if (readerKicker) readerKicker.textContent = meta.kicker;
+    if (readerKicker) readerKicker.textContent = 'درس ' + pad(state.lesson) + ' · ' + meta.fa;
 
     var readerSection = $('#readerSection');
-    if (readerSection) readerSection.textContent = section.en;
+    if (readerSection) {
+      readerSection.textContent = section.fa;
+      readerSection.title = section.en;
+    }
 
     var dockSection = $('#dockSection');
-    if (dockSection) dockSection.textContent = section.en;
+    if (dockSection) dockSection.textContent = section.fa;
 
     var pageNow = $('#pageNow');
     if (pageNow) pageNow.textContent = pad(state.page + 1);
@@ -9890,22 +10094,24 @@ body.study-plan-open {
     if (next) next.disabled = state.page >= pages.length - 1;
 
     var loaderTitle = $('#loaderTitle');
-    if (loaderTitle) loaderTitle.textContent = 'Opening ' + meta.title;
+    if (loaderTitle) loaderTitle.textContent = 'در حال باز کردن ' + meta.fa;
 
     var loaderSub = $('#loaderSub');
-    if (loaderSub) loaderSub.textContent = 'Preparing ' + pages.length + ' glass pages…';
+    if (loaderSub) loaderSub.textContent = 'آماده‌سازی ' + pages.length + ' صفحهٔ شیشه‌ای…';
 
     var tocTitle = $('#tocTitle');
-    if (tocTitle) tocTitle.textContent = meta.title;
+    if (tocTitle) tocTitle.textContent = meta.fa;
 
     var tocFa = $('#tocFa');
     if (tocFa) {
-      var faDigits = { 1: '۱', 2: '۲', 3: '۳', 4: '۴' };
-      tocFa.textContent = 'درس ' + (faDigits[state.lesson] || state.lesson) + ' · ' + meta.fa;
+      /* Persian title leads above; the English lesson name is the quiet second line. */
+      tocFa.textContent = meta.title;
+      tocFa.setAttribute('lang', 'en');
+      tocFa.setAttribute('dir', 'ltr');
     }
 
     var openTocButton = $('#openToc');
-    if (openTocButton) openTocButton.setAttribute('aria-label', 'Contents for ' + meta.title);
+    if (openTocButton) openTocButton.setAttribute('aria-label', 'فهرست مطالب ' + meta.fa);
 
     var nextButton = $('#tocNextLesson');
     if (nextButton) {
@@ -9913,7 +10119,7 @@ body.study-plan-open {
       nextButton.hidden = !nextId;
       if (nextId) {
         var nextName = nextButton.querySelector('b');
-        if (nextName) nextName.textContent = LESSONS[nextId].title;
+        if (nextName) nextName.textContent = LESSONS[nextId].fa;
       }
     }
 
@@ -10037,7 +10243,7 @@ body.study-plan-open {
     if (state.frameReady) {
       sendToLesson({ type: 'goto', page: page });
       if (page > 0) {
-        showToast('Lesson ' + pad(state.lesson) + ' resumed · ' + currentSections()[page].en);
+        showToast('درس ' + pad(state.lesson) + ' ادامه یافت · ' + currentSections()[page].fa);
       }
     }
   }
@@ -10075,7 +10281,7 @@ body.study-plan-open {
     if (opts.closeToc) closeToc(false);
 
     if (!opts.silent) {
-      showToast('Lesson ' + pad(id) + ' · ' + LESSONS[id].title + ' · ' + LESSONS[id].fa);
+      showToast('درس ' + pad(id) + ' · ' + LESSONS[id].fa);
     }
 
     if (opts.open) {
@@ -10163,7 +10369,7 @@ body.study-plan-open {
     $$('.loader-retry', loader).forEach(function (button) { button.remove(); });
 
     var sub = $('#loaderSub');
-    if (sub) sub.textContent = 'Preparing the glass pages…';
+    if (sub) sub.textContent = 'آماده‌سازی صفحه‌های شیشه‌ای…';
   }
 
   function ensureFrame(force) {
@@ -10182,14 +10388,14 @@ body.study-plan-open {
 
     var meta = currentMeta();
     var loaderTitle = $('#loaderTitle');
-    if (loaderTitle) loaderTitle.textContent = 'Opening ' + meta.title;
+    if (loaderTitle) loaderTitle.textContent = 'در حال باز کردن ' + meta.fa;
     var loaderSub = $('#loaderSub');
-    if (loaderSub) loaderSub.textContent = 'Preparing ' + meta.sections.length + ' glass pages…';
+    if (loaderSub) loaderSub.textContent = 'آماده‌سازی ' + meta.sections.length + ' صفحهٔ شیشه‌ای…';
 
     frame = document.createElement('iframe');
     frame.id = 'lessonFrame';
     frame.className = 'lesson-frame';
-    frame.title = meta.title + ' · interactive lesson';
+    frame.title = meta.fa + ' · درس تعاملی';
     frame.setAttribute('allow', 'autoplay');
 
     wrap.appendChild(frame);
@@ -10197,8 +10403,8 @@ body.study-plan-open {
     try {
       frame.srcdoc = decodeLesson(state.lesson);
     } catch (error) {
-      if (loaderTitle) loaderTitle.textContent = 'The lesson could not be decoded';
-      if (loaderSub) loaderSub.textContent = 'Try reloading the page.';
+      if (loaderTitle) loaderTitle.textContent = 'درس قابل بازگشایی نبود';
+      if (loaderSub) loaderSub.textContent = 'صفحه را دوباره بارگذاری کنید.';
       return;
     }
 
@@ -10227,13 +10433,13 @@ body.study-plan-open {
 
     loader.dataset.hinted = '1';
     var sub = loader.querySelector('small');
-    if (sub) sub.textContent = 'Taking longer than usual.';
+    if (sub) sub.textContent = 'بیش از حد معمول طول کشیده است.';
 
     var retry = document.createElement('button');
     retry.type = 'button';
     retry.className = 'btn btn-ghost small loader-retry';
     retry.style.marginTop = '10px';
-    retry.textContent = 'Retry';
+    retry.textContent = 'تلاش دوباره';
     retry.addEventListener('click', retryFrame);
     loader.appendChild(retry);
   }
@@ -10287,7 +10493,7 @@ body.study-plan-open {
       updateProgressUI();
 
       if (state.readerOpen && target > 0) {
-        showToast('Lesson ' + pad(state.lesson) + ' resumed · ' + currentSections()[target].en);
+        showToast('درس ' + pad(state.lesson) + ' ادامه یافت · ' + currentSections()[target].fa);
       }
       return;
     }
@@ -10319,7 +10525,7 @@ body.study-plan-open {
         lastExamSignature = signature;
         state.exam = { score: data.score, total: total, date: Date.now() };
         updateProgressUI();
-        showToast('Lesson ' + pad(state.lesson) + ' exam saved · ' + data.score + ' / ' + total);
+        showToast('آزمون درس ' + pad(state.lesson) + ' ذخیره شد · ' + data.score + ' / ' + total);
       }
       return;
     }
@@ -10411,7 +10617,7 @@ body.study-plan-open {
 
   $$('[data-soon]').forEach(function (card) {
     var notice = function () {
-      showToast('Lesson ' + card.dataset.soon + ' is still being bound. · به‌زودی');
+      showToast('درس ' + card.dataset.soon + ' به‌زودی آماده می‌شود.');
     };
 
     card.addEventListener('click', notice);
@@ -10546,7 +10752,7 @@ body.study-plan-open {
 
     updateProgressUI();
     updateToc();
-    showToast('Lesson ' + pad(state.lesson) + ' progress cleared · پیشرفت پاک شد');
+    showToast('پیشرفت درس ' + pad(state.lesson) + ' پاک شد');
   }
 
   if (resetButton) {
@@ -10554,7 +10760,7 @@ body.study-plan-open {
       if (!resetArmed) {
         resetArmed = true;
         resetButton.classList.add('armed');
-        resetButton.textContent = 'Tap again to reset';
+        resetButton.textContent = 'برای بازنشانی دوباره بزنید';
         window.clearTimeout(resetTimer);
         resetTimer = window.setTimeout(disarmReset, 3200);
         return;
@@ -10643,26 +10849,26 @@ body.study-plan-open {
       {
         en: 'We made from water<br>every living thing.',
         fa: '«و هر چیز زنده‌ای را از آب پدید آوردیم»',
-        credit: 'Al-Anbia · 30',
-        lesson: 'Lesson 01 · Saving Nature'
+        credit: 'انبیا · ۳۰',
+        lesson: 'درس ۰۱ · حفاظت از طبیعت'
       },
       {
         en: 'And of Allah’s Signs of Power is<br>the creation of the heavens and the Earth.',
         fa: '«و از نشانه‌های او آفرینش آسمان‌ها و زمین است»',
-        credit: 'Al-Rum · 22',
-        lesson: 'Lesson 02 · Wonders of Creation'
+        credit: 'روم · ۲۲',
+        lesson: 'درس ۰۲ · شگفتی‌های آفرینش'
       },
       {
         en: 'Seek knowledge from<br>the cradle to the grave.',
         fa: '«از گهواره تا گور دانش بجویید»',
-        credit: 'Holy Prophet · PBUH',
-        lesson: 'Lesson 03 · The Value of Knowledge'
+        credit: 'پیامبر اکرم (ص)',
+        lesson: 'درس ۰۳ · ارزش دانش'
       },
       {
         en: 'And see how He makes<br>the first creation.',
         fa: '«و به آفرینش نخستین بنگرید»',
-        credit: 'Al-Ankabut · 20',
-        lesson: 'Lesson 04 · Travel in the Earth'
+        credit: 'عنکبوت · ۲۰',
+        lesson: 'درس ۰۴ · سفر در زمین'
       }
     ];
 
@@ -10746,74 +10952,74 @@ body.study-plan-open {
   var ROADMAP = [
     {
       id: 1,
-      pages: 'pp. 15–41',
-      theme: 'Future tense (will) · See also: be going to',
+      pages: 'صص. ۱۵–۴۱',
+      theme: 'آیندهٔ ساده (will) · همچنین: be going to',
       rows: [
-        ['Get Ready', 'Introduction to the Lesson'],
-        ['Conversation', 'Visiting the Museum of Nature and Wildlife'],
-        ['New Words', 'Learning Vocabulary of Reading &amp; Expressions'],
-        ['Reading', 'Endangered Animals', ['Reading Comprehension']],
-        ['Grammar', 'Future tense (will)', ['See also: be going to']],
-        ['Listening &amp; Speaking', 'Talking about Schedules / Plans'],
-        ['Pronunciation', 'Falling Intonation'],
-        ['Writing', 'Noun', ['Singular &amp; Plural Types of Nouns', 'Noun Markers']],
-        ['What You Learned', 'Reviewing Lesson 1']
+        ['آماده شویم', 'مقدمهٔ درس'],
+        ['گفتگو', 'بازدید از موزهٔ طبیعت و حیات وحش'],
+        ['واژه‌های تازه', 'یادگیری واژه‌های خواندن و عبارت‌ها'],
+        ['خواندن', 'حیوانات در معرض خطر', ['درک مطلب']],
+        ['دستور', 'آیندهٔ ساده (will)', ['همچنین: be going to']],
+        ['شنیدن و صحبت کردن', 'گفت‌وگو دربارهٔ برنامه‌ها'],
+        ['تلفظ', 'آهنگ نزولی'],
+        ['نوشتن', 'اسم', ['اسم مفرد و جمع', 'نشانه‌های اسم']],
+        ['آنچه آموختید', 'مرور درس ۱']
       ]
     },
     {
       id: 2,
-      pages: 'pp. 43–69',
-      theme: 'Adjectives · See also: comparative &amp; superlative adjectives',
+      pages: 'صص. ۴۳–۶۹',
+      theme: 'صفت‌ها · همچنین: صفت‌های برتر و برترین',
       rows: [
-        ['Get Ready', 'Introduction to the Lesson'],
-        ['Conversation', 'Visiting Iranian National Observatory'],
-        ['New Words', 'Learning Vocabulary of Reading &amp; Expressions'],
-        ['Reading', 'A Wonderful Liquid', ['Reading Comprehension']],
-        ['Grammar', 'Adjectives', ['See also: comparative &amp; superlative adjectives']],
-        ['Listening &amp; Speaking', 'Asking about Details'],
-        ['Pronunciation', 'Rising Intonation'],
-        ['Writing', 'Adjective', ['Kinds of Adjectives', 'Place of Adjectives', 'Spelling Hints']],
-        ['What You Learned', 'Reviewing Lesson 2']
+        ['آماده شویم', 'مقدمهٔ درس'],
+        ['گفتگو', 'بازدید از رصدخانهٔ ملی ایران'],
+        ['واژه‌های تازه', 'یادگیری واژه‌های خواندن و عبارت‌ها'],
+        ['خواندن', 'یک مایع شگفت‌انگیز', ['درک مطلب']],
+        ['دستور', 'صفت‌ها', ['همچنین: صفت‌های برتر و برترین']],
+        ['شنیدن و صحبت کردن', 'پرسیدن دربارهٔ جزئیات'],
+        ['تلفظ', 'آهنگ صعودی'],
+        ['نوشتن', 'صفت', ['انواع صفت', 'جای صفت', 'نکته‌های املایی']],
+        ['آنچه آموختید', 'مرور درس ۲']
       ]
     },
     {
       id: 3,
-      pages: 'pp. 71–95',
-      theme: 'Past progressive · See also: self pronouns',
+      pages: 'صص. ۷۱–۹۵',
+      theme: 'گذشتهٔ استمراری · همچنین: ضمایر تأکیدی',
       rows: [
-        ['Get Ready', 'Introduction to the Lesson'],
-        ['Conversation', 'Talking about Famous Iranian Scientists'],
-        ['New Words', 'Learning Vocabulary of Reading &amp; Expressions'],
-        ['Reading', 'No Pain No Gain', ['Reading Comprehension']],
-        ['Grammar', 'Past Progressive', ['See also: self pronouns']],
-        ['Listening &amp; Speaking', 'Narrating a Story'],
-        ['Pronunciation', 'Emphatic Stress'],
-        ['Writing', 'Verb', ['Action &amp; State Verbs', 'Simple &amp; Continuous Verbs']],
-        ['What You Learned', 'Reviewing Lesson 3']
+        ['آماده شویم', 'مقدمهٔ درس'],
+        ['گفتگو', 'گفت‌وگو دربارهٔ دانشمندان نامدار ایرانی'],
+        ['واژه‌های تازه', 'یادگیری واژه‌های خواندن و عبارت‌ها'],
+        ['خواندن', 'نابرده رنج گنج میسر نمی‌شود', ['درک مطلب']],
+        ['دستور', 'گذشتهٔ استمراری', ['همچنین: ضمایر تأکیدی']],
+        ['شنیدن و صحبت کردن', 'روایت یک داستان'],
+        ['تلفظ', 'تکیهٔ تأکیدی'],
+        ['نوشتن', 'فعل', ['فعل کنشی و حالتی', 'فعل ساده و استمراری']],
+        ['آنچه آموختید', 'مرور درس ۳']
       ]
     },
     {
       id: 4,
-      pages: 'pp. 97–119',
-      theme: 'Modals · See also: prepositions',
+      pages: 'صص. ۹۷–۱۱۹',
+      theme: 'افعال کمکی · همچنین: حروف اضافه',
       rows: [
-        ['Get Ready', 'Introduction to the Lesson'],
-        ['Conversation', 'Finding a Good Tourist Destination'],
-        ['New Words', 'Learning Vocabulary of Reading &amp; Expressions'],
-        ['Reading', 'Iran: A True Paradise', ['Reading Comprehension']],
-        ['Grammar', 'Modals', ['See also: prepositions']],
-        ['Listening &amp; Speaking', 'Asking about Obligations &amp; Necessities'],
-        ['Pronunciation', 'Contrastive Stress'],
-        ['Writing', 'Adverb', ['How to Make -ly Adverbs', 'Irregular Adverbs']],
-        ['What You Learned', 'Reviewing Lesson 4']
+        ['آماده شویم', 'مقدمهٔ درس'],
+        ['گفتگو', 'یافتن مقصد گردشگری مناسب'],
+        ['واژه‌های تازه', 'یادگیری واژه‌های خواندن و عبارت‌ها'],
+        ['خواندن', 'ایران: بهشتی واقعی', ['درک مطلب']],
+        ['دستور', 'افعال کمکی', ['همچنین: حروف اضافه']],
+        ['شنیدن و صحبت کردن', 'پرسیدن دربارهٔ وظایف و ضرورت‌ها'],
+        ['تلفظ', 'تکیهٔ تقابلی'],
+        ['نوشتن', 'قید', ['ساخت قیدهای -ly', 'قیدهای بی‌قاعده']],
+        ['آنچه آموختید', 'مرور درس ۴']
       ]
     }
   ];
 
   function roadmapRow(row) {
     var tags = row[2] || [];
-    return '<li><span class="rd-stage">' + row[0] + '</span>' +
-      '<span class="rd-what">' + row[1] +
+    return '<li><span class="rd-stage" lang="fa">' + row[0] + '</span>' +
+      '<span class="rd-what" lang="fa">' + row[1] +
       (tags.length
         ? '<span class="rd-tags">' + tags.map(function (tag) {
             return '<span>' + tag + '</span>';
@@ -10853,20 +11059,20 @@ body.study-plan-open {
 
       detail.innerHTML =
         '<div class="rd">' +
-          '<div class="rd-top"><span>Stop ' + pad(id) + ' / 04</span>' +
+          '<div class="rd-top"><span>ایستگاه ' + pad(id) + ' / ۰۴</span>' +
             '<span class="rd-pages">' + data.pages + '</span></div>' +
           '<div class="rd-head">' +
             '<span class="rd-icon" aria-hidden="true">' + meta.animal + '</span>' +
             '<div class="rd-head-copy">' +
-              '<h3 class="rd-title">' + meta.title + '</h3>' +
-              '<p class="rd-fa" dir="rtl">' + meta.fa + '</p>' +
+              '<h3 class="rd-title" lang="fa" dir="rtl">' + meta.fa + '</h3>' +
+              '<p class="rd-fa en-sub" lang="en" dir="ltr">' + meta.title + '</p>' +
             '</div>' +
           '</div>' +
           '<p class="rd-theme">' + data.theme + '</p>' +
           '<ul class="rd-stages">' + data.rows.map(roadmapRow).join('') + '</ul>' +
-          '<p class="rd-foot-note">9 milestones · 15 reader sections · 31 exam papers</p>' +
+          '<p class="rd-foot-note" lang="fa">۹ گام · ۱۵ بخش کتاب · ۳۱ برگهٔ آزمون</p>' +
           '<button type="button" class="rd-open" data-roadmap-open="' + id + '">' +
-            'Open Lesson ' + pad(id) + ' <span>→</span></button>' +
+            'باز کردن درس ' + pad(id) + ' <span>→</span></button>' +
         '</div>';
 
       if (moveFocus) stop.focus();
@@ -11004,49 +11210,56 @@ body.study-plan-open {
       fa: 'گفتگو',
       icon: '💬',
       accent: '#36f1cd',
-      blurb: 'Understand the dialogue, its setting, and what the speakers plan to do.'
+      blurb: 'Understand the dialogue, its setting, and what the speakers plan to do.',
+      blurbFa: 'گفت‌وگو، موقعیت آن و برنامهٔ گویندگان را درک کنید.'
     },
     words: {
       name: 'Words & Expressions',
       fa: 'واژه‌ها و عبارت‌ها',
       icon: '📚',
       accent: '#8b5cff',
-      blurb: 'Check meaning, word families, collocations, and new words in context.'
+      blurb: 'Check meaning, word families, collocations, and new words in context.',
+      blurbFa: 'معنی، خانوادهٔ واژه، همنشینی‌ها و واژه‌های تازه را در جمله بررسی کنید.'
     },
     reading: {
       name: 'Reading',
       fa: 'خواندن و درک مطلب',
       icon: '📖',
       accent: '#ff5ca8',
-      blurb: 'Main idea, details, inference, and vocabulary from the lesson text.'
+      blurb: 'Main idea, details, inference, and vocabulary from the lesson text.',
+      blurbFa: 'ایدهٔ اصلی، جزئیات، استنباط و واژه‌های متن درس.'
     },
     grammar: {
       name: 'Grammar',
       fa: 'دستور زبان',
       icon: '🧩',
       accent: '#ffd166',
-      blurb: 'Form, meaning, and accuracy with the lesson’s key structure.'
+      blurb: 'Form, meaning, and accuracy with the lesson’s key structure.',
+      blurbFa: 'شکل، معنی و دقت در ساختار کلیدی درس.'
     },
     listening: {
       name: 'Listening & Speaking',
       fa: 'شنیدن و صحبت کردن',
       icon: '🎧',
       accent: '#6cc7ff',
-      blurb: 'Hear a short script, then answer questions about plans, details, or obligations.'
+      blurb: 'Hear a short script, then answer questions about plans, details, or obligations.',
+      blurbFa: 'یک متن کوتاه را بشنوید و به پرسش‌ها دربارهٔ برنامه‌ها، جزئیات یا وظایف پاسخ دهید.'
     },
     pronunciation: {
       name: 'Pronunciation',
       fa: 'تلفظ',
       icon: '🔊',
       accent: '#ff9a76',
-      blurb: 'Intonation, stress, and the sound patterns that change meaning.'
+      blurb: 'Intonation, stress, and the sound patterns that change meaning.',
+      blurbFa: 'آهنگ، تکیه و الگوهای صوتی که معنی را تغییر می‌دهند.'
     },
     writing: {
       name: 'Writing',
       fa: 'نوشتن',
       icon: '✍️',
       accent: '#9dffb0',
-      blurb: 'Sentence building, word forms, punctuation, and a short guided response.'
+      blurb: 'Sentence building, word forms, punctuation, and a short guided response.',
+      blurbFa: 'جمله‌سازی، شکل واژه، نشانه‌گذاری و یک پاسخ کوتاه هدایت‌شده.'
     }
   };
 
@@ -11061,6 +11274,7 @@ body.study-plan-open {
       skill: 'conversation',
       minutes: 6,
       focus: 'Museum dialogue · cheetah facts · museum plans',
+      focusFa: 'گفت‌وگوی موزه · دانستنی‌های یوزپلنگ · برنامه‌های موزه',
       items: [
         mcq('Where does the conversation take place?', [
           'In a museum of nature and wildlife',
@@ -11084,6 +11298,7 @@ body.study-plan-open {
       skill: 'words',
       minutes: 6,
       focus: 'Endangered wildlife · word families · opposites',
+      focusFa: 'حیات وحش در خطر · خانوادهٔ واژه · متضادها',
       items: [
         mcq('What does “endangered” mean?', [
           'In danger of disappearing forever',
@@ -11107,6 +11322,7 @@ body.study-plan-open {
       skill: 'reading',
       minutes: 7,
       focus: 'Endangered Animals · causes · cheetah habitat',
+      focusFa: 'حیوانات در معرض خطر · علت‌ها · زیستگاه یوزپلنگ',
       items: [
         mcq('Which animal is NOT mentioned as endangered in the reading?', [
           'Horse',
@@ -11130,6 +11346,7 @@ body.study-plan-open {
       skill: 'grammar',
       minutes: 7,
       focus: 'Simple future · will / won’t · be going to',
+      focusFa: 'آیندهٔ ساده · will / won’t · be going to',
       items: [
         mcq('She ___ visit Shiraz tomorrow.', [
           'will',
@@ -11153,6 +11370,7 @@ body.study-plan-open {
       skill: 'listening',
       minutes: 7,
       focus: 'Weekend plans · waterfall · desert trip',
+      focusFa: 'برنامه‌های آخر هفته · آبشار · سفر به کویر',
       items: [
         listen(mcq('Listen: What is Alice going to visit?', [
           'A waterfall',
@@ -11176,6 +11394,7 @@ body.study-plan-open {
       skill: 'pronunciation',
       minutes: 6,
       focus: 'Falling intonation · statements · wh-questions',
+      focusFa: 'آهنگ نزولی · جمله‌های خبری · پرسش‌های wh',
       items: [
         mcq('Wh-questions usually end with…', [
           'Falling intonation ↘',
@@ -11199,6 +11418,7 @@ body.study-plan-open {
       skill: 'writing',
       minutes: 6,
       focus: 'Nouns · plurals · proper nouns · articles',
+      focusFa: 'اسم‌ها · جمع · اسم خاص · حرف تعریف',
       items: [
         mcq('Which word is a proper noun?', [
           'Damavand',
@@ -11222,6 +11442,7 @@ body.study-plan-open {
       skill: 'conversation',
       minutes: 6,
       focus: 'Observatory visit · planets · telescopes',
+      focusFa: 'بازدید رصدخانه · سیاره‌ها · تلسکوپ‌ها',
       items: [
         mcq('Where is Alireza?', [
           'At an observatory',
@@ -11245,6 +11466,7 @@ body.study-plan-open {
       skill: 'words',
       minutes: 6,
       focus: 'Blood · body words · health vocabulary',
+      focusFa: 'خون · واژه‌های بدن · واژگان سلامت',
       items: [
         mcq('“Plasma” is…', [
           'The clear yellow liquid part of blood',
@@ -11268,6 +11490,7 @@ body.study-plan-open {
       skill: 'reading',
       minutes: 7,
       focus: 'A Wonderful Liquid · plasma · blood cells',
+      focusFa: 'یک مایع شگفت‌انگیز · پلاسما · سلول‌های خون',
       items: [
         mcq('More than half of blood is…', [
           'Plasma',
@@ -11291,6 +11514,7 @@ body.study-plan-open {
       skill: 'grammar',
       minutes: 7,
       focus: 'Adjectives · comparative · superlative · as … as',
+      focusFa: 'صفت‌ها · برتر · برترین · as … as',
       items: [
         mcq('Jupiter is ___ than Mars.', [
           'bigger',
@@ -11314,6 +11538,7 @@ body.study-plan-open {
       skill: 'listening',
       minutes: 7,
       focus: 'Describing clothes · hobbies · detail questions',
+      focusFa: 'توصیف لباس · سرگرمی‌ها · پرسش‌های جزئیات',
       items: [
         listen(mcq('Listen: What did she buy?', [
           'A red dress',
@@ -11341,6 +11566,7 @@ body.study-plan-open {
       skill: 'pronunciation',
       minutes: 6,
       focus: 'Rising intonation · yes/no questions · wh-questions',
+      focusFa: 'آهنگ صعودی · پرسش‌های بله/خیر · پرسش‌های wh',
       items: [
         mcq('Yes/No questions usually end with…', [
           'Rising intonation ↗',
@@ -11364,6 +11590,7 @@ body.study-plan-open {
       skill: 'writing',
       minutes: 6,
       focus: 'Adjective order · spelling · comparison forms',
+      focusFa: 'ترتیب صفت · املا · شکل‌های مقایسه',
       items: [
         mcq('Choose the correct adjective order.', [
           'A beautiful big old red Iranian wooden table',
@@ -11387,6 +11614,7 @@ body.study-plan-open {
       skill: 'conversation',
       minutes: 6,
       focus: 'Library dialogue · Iranian scientists · discoveries',
+      focusFa: 'گفت‌وگوی کتابخانه · دانشمندان ایرانی · اکتشافات',
       items: [
         mcq('Where were Roya and Mahsa?', [
           'In the library',
@@ -11410,6 +11638,7 @@ body.study-plan-open {
       skill: 'words',
       minutes: 6,
       focus: 'Scientists · inventions · success vocabulary',
+      focusFa: 'دانشمندان · اختراعات · واژگان موفقیت',
       items: [
         mcq('“Quit” means…', [
           'Stop doing something',
@@ -11433,6 +11662,7 @@ body.study-plan-open {
       skill: 'reading',
       minutes: 7,
       focus: 'No Pain No Gain · Edison · key to success',
+      focusFa: 'نابرده رنج گنج میسر نمی‌شود · ادیسون · کلید موفقیت',
       items: [
         mcq('Where did Edison learn science?', [
           'In the library',
@@ -11456,6 +11686,7 @@ body.study-plan-open {
       skill: 'grammar',
       minutes: 7,
       focus: 'Past progressive · when / while · self pronouns',
+      focusFa: 'گذشتهٔ استمراری · when / while · ضمایر تأکیدی',
       items: [
         mcq('They ___ working when the teacher came in.', [
           'were',
@@ -11479,6 +11710,7 @@ body.study-plan-open {
       skill: 'listening',
       minutes: 7,
       focus: 'Narrating a story · interrupted actions',
+      focusFa: 'روایت داستان · کنش‌های قطع‌شده',
       items: [
         listen(mcq('Listen: What was Leila doing when a motorbike hit her?', [
           'Crossing the street',
@@ -11506,6 +11738,7 @@ body.study-plan-open {
       skill: 'pronunciation',
       minutes: 6,
       focus: 'Emphatic stress · changing meaning',
+      focusFa: 'تکیهٔ تأکیدی · تغییر معنی',
       items: [
         mcq('In “Mina’s dress is white,” stress on “white” answers…', [
           'What color is it?',
@@ -11529,6 +11762,7 @@ body.study-plan-open {
       skill: 'writing',
       minutes: 6,
       focus: 'Action and state verbs · simple vs continuous',
+      focusFa: 'فعل کنشی و حالتی · ساده در برابر استمراری',
       items: [
         mcq('Which is a state verb?', [
           'know',
@@ -11556,6 +11790,7 @@ body.study-plan-open {
       skill: 'conversation',
       minutes: 6,
       focus: 'Travel agency · destinations · Iran’s attractions',
+      focusFa: 'آژانس مسافرتی · مقصدها · جاذبه‌های ایران',
       items: [
         mcq('Where is Diego from?', [
           'Spain',
@@ -11579,6 +11814,7 @@ body.study-plan-open {
       skill: 'words',
       minutes: 6,
       focus: 'Travel documents · tourism · culture',
+      focusFa: 'مدارک سفر · گردشگری · فرهنگ',
       items: [
         mcq('“Domestic tourists” travel…', [
           'In their own country',
@@ -11602,6 +11838,7 @@ body.study-plan-open {
       skill: 'reading',
       minutes: 7,
       focus: 'Iran: A True Paradise · continents · tourism',
+      focusFa: 'ایران: بهشتی واقعی · قاره‌ها · گردشگری',
       items: [
         mcq('Which country is a four-season country?', [
           'Iran',
@@ -11625,6 +11862,7 @@ body.study-plan-open {
       skill: 'grammar',
       minutes: 7,
       focus: 'Modals · prepositions of time and place',
+      focusFa: 'افعال کمکی · حروف اضافهٔ زمان و مکان',
       items: [
         mcq('You ___ get a passport before travelling abroad.', [
           'must',
@@ -11648,6 +11886,7 @@ body.study-plan-open {
       skill: 'listening',
       minutes: 7,
       focus: 'Airport plans · obligations · permission',
+      focusFa: 'برنامه‌های فرودگاه · وظایف · اجازه',
       items: [
         listen(mcq('Listen: Where is the man going?', [
           'The airport',
@@ -11671,6 +11910,7 @@ body.study-plan-open {
       skill: 'pronunciation',
       minutes: 6,
       focus: 'Contrastive stress · either / or choices',
+      focusFa: 'تکیهٔ تقابلی · انتخاب either / or',
       items: [
         mcq('In “Do you leave on Tuesday or Thursday?”, the stress is on…', [
           'Tuesday and Thursday',
@@ -11694,6 +11934,7 @@ body.study-plan-open {
       skill: 'writing',
       minutes: 6,
       focus: 'Adverbs of manner · -ly spelling · irregular adverbs',
+      focusFa: 'قیدهای حالت · املای -ly · قیدهای بی‌قاعده',
       items: [
         mcq('The adverb of “careful” is…', [
           'carefully',
@@ -11722,6 +11963,7 @@ body.study-plan-open {
       fa: 'میان‌ترم الف',
       minutes: 18,
       focus: 'Saving Nature & Wonders of Creation · vocabulary, grammar, reading, conversation, pronunciation',
+      focusFa: 'حفاظت از طبیعت و شگفتی‌های آفرینش · واژه، دستور، خواندن، گفت‌وگو، تلفظ',
       items: [
         mcq('“Endangered” means…', [
           'In danger of disappearing forever',
@@ -11767,6 +12009,7 @@ body.study-plan-open {
       fa: 'میان‌ترم ب',
       minutes: 18,
       focus: 'The Value of Knowledge & Travel in the Earth · vocabulary, grammar, reading, conversation, pronunciation',
+      focusFa: 'ارزش دانش و سفر در زمین · واژه، دستور، خواندن، گفت‌وگو، تلفظ',
       items: [
         mcq('“Quit” means…', [
           'Stop doing something',
@@ -11812,6 +12055,7 @@ body.study-plan-open {
       fa: 'پایان‌ترم',
       minutes: 30,
       focus: 'All four lessons · 18 scored questions + 2 written responses',
+      focusFa: 'هر چهار درس · ۱۸ پرسش نمره‌دار + ۲ پاسخ نوشتاری',
       items: [
         mcq('“Endangered” means…', [
           'In danger of disappearing forever',
@@ -11908,9 +12152,9 @@ body.study-plan-open {
   });
 
   var TYPE_META = {
-    lesson: { label: 'Lesson by lesson', fa: 'درس‌به‌درس', icon: '📚', note: '7 skill papers × 4 lessons' },
-    midterm: { label: 'Midterm', fa: 'میان‌ترم', icon: '📝', note: '2 cross-lesson papers' },
-    final: { label: 'Final term', fa: 'پایان‌ترم', icon: '🎓', note: '1 comprehensive paper' }
+    lesson: { label: 'Lesson by lesson', fa: 'درس‌به‌درس', icon: '📚', note: '۷ برگهٔ مهارت × ۴ درس', noteFa: 'هفت برگه برای هر درس' },
+    midterm: { label: 'Midterm', fa: 'میان‌ترم', icon: '📝', note: '۲ برگهٔ جامع', noteFa: 'دو برگهٔ جامع' },
+    final: { label: 'Final term', fa: 'پایان‌ترم', icon: '🎓', note: '۱ برگهٔ جامع', noteFa: 'یک برگهٔ جامع' }
   };
 
   var LESSON_META = {
@@ -11921,11 +12165,11 @@ body.study-plan-open {
   };
 
   var TYPE_LABEL = {
-    mcq: 'Multiple choice',
-    tf: 'True / False',
-    fill: 'Fill in the blank',
-    image: 'Picture question',
-    desc: 'Written response'
+    mcq: 'چندگزینه‌ای',
+    tf: 'درست / نادرست',
+    fill: 'جای خالی',
+    image: 'پرسش تصویری',
+    desc: 'پاسخ نوشتاری'
   };
 
   var state = {
@@ -12107,9 +12351,9 @@ body.study-plan-open {
   function summary() {
     var attempted = attemptedCount();
     var pending = draftCount();
-    return 'Exam hall · ' + EXAMS.length + ' papers' +
-      (attempted ? ' · ' + attempted + ' done' : '') +
-      (pending ? ' · ' + pending + ' in progress' : '');
+    return 'سالن آزمون · ' + EXAMS.length + ' برگه' +
+      (attempted ? ' · ' + attempted + ' انجام‌شده' : '') +
+      (pending ? ' · ' + pending + ' در جریان' : '');
   }
 
   /* ============================================================
@@ -12134,11 +12378,11 @@ body.study-plan-open {
 
   function typeChips(info) {
     var chips = [];
-    if (info.types.mcq) chips.push('MCQ');
-    if (info.types.tf) chips.push('T/F');
-    if (info.types.fill) chips.push('Fill');
-    if (info.types.image) chips.push('Picture');
-    if (info.types.written) chips.push('Written');
+    if (info.types.mcq) chips.push('چندگزینه‌ای');
+    if (info.types.tf) chips.push('درست / نادرست');
+    if (info.types.fill) chips.push('جای خالی');
+    if (info.types.image) chips.push('تصویری');
+    if (info.types.written) chips.push('نوشتاری');
     return chips.map(function (chip) {
       return '<span>' + chip + '</span>';
     }).join('');
@@ -12147,14 +12391,14 @@ body.study-plan-open {
   function examKicker(exam) {
     if (exam.type === 'lesson') {
       var meta = LESSON_META[exam.lesson];
-      return 'Lesson ' + pad(exam.lesson) + ' · ' + meta.title;
+      return 'درس ' + pad(exam.lesson) + ' · ' + meta.fa;
     }
-    return exam.title + ' · Lessons ' + String(exam.lesson).replace('-', '–');
+    return exam.fa + ' · درس‌های ' + String(exam.lesson).replace('-', '–');
   }
 
   function examTitle(exam) {
-    if (exam.type === 'lesson') return SKILLS[exam.skill].name + ' paper';
-    return exam.title;
+    if (exam.type === 'lesson') return 'برگهٔ ' + SKILLS[exam.skill].fa;
+    return exam.fa;
   }
 
   function coveredLessons(value) {
@@ -12166,10 +12410,10 @@ body.study-plan-open {
   }
 
   function statusFor(record) {
-    if (!record) return { text: 'Not taken', cls: '' };
+    if (!record) return { text: 'شرکت نکرده', cls: '' };
     var pct = Number(record.bestPct) || 0;
-    if (pct >= 70) return { text: 'Passed · ' + pct + '%', cls: 'is-pass' };
-    return { text: 'Review · ' + pct + '%', cls: 'is-review' };
+    if (pct >= 70) return { text: 'قبول · ' + pct + '%', cls: 'is-pass' };
+    return { text: 'نیاز به مرور · ' + pct + '%', cls: 'is-review' };
   }
 
   /* ============================================================
@@ -12195,9 +12439,9 @@ body.study-plan-open {
       return '<button type="button" class="exam-tab' + (on ? ' on' : '') + '"' +
         ' data-exam-type="' + type + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '">' +
         '<span class="et-icon" aria-hidden="true">' + meta.icon + '</span>' +
-        '<span class="et-copy"><b>' + meta.label + '</b><small>' + meta.fa + '</small></span>' +
+        '<span class="et-copy"><b lang="fa">' + meta.fa + '</b><small lang="en">' + meta.label + '</small></span>' +
         '<span class="et-count">' + count + '</span>' +
-        '<span class="et-note">' + meta.note + '</span>' +
+        '<span class="et-note" lang="fa">' + meta.note + '</span>' +
         '</button>';
     }).join('');
   }
@@ -12223,8 +12467,8 @@ body.study-plan-open {
     var sub = $('#examDashSub');
     if (sub) {
       sub.textContent = attempted
-        ? 'Average best score ' + averageBest() + '% · saved on this device'
-        : 'Your best scores and drafts are saved on this device.';
+        ? 'میانگین بهترین نمره ' + averageBest() + '% · ذخیره‌شده روی این دستگاه'
+        : 'بهترین نمرات و پیش‌نویس‌ها روی این دستگاه ذخیره می‌شوند.';
     }
   }
 
@@ -12238,8 +12482,8 @@ body.study-plan-open {
 
     var main = $('#hallMain');
     if (main) {
-      main.textContent = attempted + ' of ' + EXAMS.length + ' papers' +
-        (pending ? ' · ' + pending + ' in progress' : '');
+      main.textContent = attempted + ' از ' + EXAMS.length + ' برگه' +
+        (pending ? ' · ' + pending + ' در جریان' : '');
     }
   }
 
@@ -12248,18 +12492,18 @@ body.study-plan-open {
     if (!wrap) return;
 
     var meta = TYPE_META[state.type];
-    var parts = ['<span>Exam hall</span>', '<i aria-hidden="true">›</i>', '<span>' + meta.label + '</span>'];
+    var parts = ['<span lang="fa">سالن آزمون</span>', '<i aria-hidden="true">›</i>', '<span lang="fa">' + meta.fa + '</span>'];
 
     if (state.type === 'lesson') {
       var lesson = LESSON_META[state.lesson];
       parts.push('<i aria-hidden="true">›</i>');
-      parts.push('<b>Lesson ' + pad(state.lesson) + ' · ' + lesson.title + '</b>');
+      parts.push('<b lang="fa">درس ' + pad(state.lesson) + ' · ' + lesson.fa + '</b>');
     } else if (state.type === 'midterm') {
       parts.push('<i aria-hidden="true">›</i>');
-      parts.push('<b>Lessons 01–02 &amp; 03–04</b>');
+      parts.push('<b lang="fa">درس‌های ۰۱–۰۲ و ۰۳–۰۴</b>');
     } else {
       parts.push('<i aria-hidden="true">›</i>');
-      parts.push('<b>Lessons 01–04</b>');
+      parts.push('<b lang="fa">درس‌های ۰۱–۰۴</b>');
     }
 
     wrap.innerHTML = parts.join('');
@@ -12292,13 +12536,13 @@ body.study-plan-open {
       return '<button type="button" class="exam-lesson' + (on ? ' on' : '') + '"' +
         ' data-exam-lesson="' + id + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '">' +
         '<span class="el-emoji" aria-hidden="true">' + meta.emoji + '</span>' +
-        '<span class="el-copy"><b>' + meta.title + '</b><small>' + meta.fa + '</small></span>' +
+        '<span class="el-copy"><b lang="fa">' + meta.fa + '</b><small lang="en">' + meta.title + '</small></span>' +
         '<span class="el-count">' + done + '/7</span>' +
         '<span class="el-progress" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' +
         '</button>';
     }).join('');
 
-    return '<div class="exam-lesson-bar" role="tablist" aria-label="Choose a lesson">' + rail + '</div>' +
+    return '<div class="exam-lesson-bar" role="tablist" aria-label="انتخاب درس">' + rail + '</div>' +
       '<div class="exam-skill-grid">' + papers.map(paperCard).join('') + '</div>';
   }
 
@@ -12307,7 +12551,7 @@ body.study-plan-open {
     var info = metrics(exam);
     var record = recordFor(exam.id);
     var draft = draftFor(exam.id);
-    var status = draft ? { text: 'In progress · saved', cls: 'is-draft' } : statusFor(record);
+    var status = draft ? { text: 'در جریان · ذخیره‌شده', cls: 'is-draft' } : statusFor(record);
     var bestPct = record ? Number(record.bestPct) || 0 : 0;
     var paperNo = EXAMS.filter(function (item) {
       return item.type === 'lesson' && item.lesson === exam.lesson;
@@ -12317,25 +12561,25 @@ body.study-plan-open {
       '<span class="ep-topline" aria-hidden="true"></span>' +
       '<div class="ep-top">' +
         '<span class="ep-icon" aria-hidden="true">' + skill.icon + '</span>' +
-        '<span class="ep-kind">Paper ' + pad(paperNo) + ' · ' + skill.name + '</span>' +
+        '<span class="ep-kind" lang="fa">برگهٔ ' + pad(paperNo) + ' · ' + skill.fa + '</span>' +
         '<span class="ep-stamp ' + status.cls + '">' + esc(status.text) + '</span>' +
       '</div>' +
-      '<h3>' + skill.name + '</h3>' +
-      '<p class="ep-fa" dir="rtl">' + skill.fa + '</p>' +
-      '<p class="ep-desc">' + skill.blurb + '</p>' +
-      '<p class="ep-focus">' + esc(exam.focus) + '</p>' +
+      '<h3 lang="fa" dir="rtl">' + skill.fa + '</h3>' +
+      '<p class="ep-fa" lang="en" dir="ltr">' + skill.name + '</p>' +
+      '<p class="ep-desc" lang="fa" dir="rtl">' + skill.blurbFa + '</p>' +
+      '<p class="ep-focus" lang="fa" dir="rtl">' + esc(exam.focusFa) + '</p>' +
       '<div class="ep-meta">' +
-        '<span>' + info.questions + ' questions</span>' +
-        '<span>~' + exam.minutes + ' min</span>' +
-        '<span>' + info.points + ' scored</span>' +
+        '<span lang="fa">' + info.questions + ' پرسش</span>' +
+        '<span lang="fa">~' + exam.minutes + ' دقیقه</span>' +
+        '<span lang="fa">' + info.points + ' نمره</span>' +
       '</div>' +
-      '<div class="ep-types" aria-label="Question types">' + typeChips(info) + '</div>' +
+      '<div class="ep-types" aria-label="انواع پرسش">' + typeChips(info) + '</div>' +
       '<div class="ep-score">' +
         '<span class="ep-meter" aria-hidden="true"><i style="width:' + bestPct + '%"></i></span>' +
-        '<small>' + (draft ? 'Answers kept on this device' : record ? 'Best ' + bestPct + '%' : 'No attempt yet') + '</small>' +
+        '<small lang="fa">' + (draft ? 'پاسخ‌ها روی این دستگاه نگه داشته شده' : record ? 'بهترین ' + bestPct + '%' : 'هنوز تلاشی نشده') + '</small>' +
       '</div>' +
-      '<button type="button" class="ep-start" data-exam-start="' + exam.id + '">' +
-        (draft ? 'Resume paper' : record ? 'Retake paper' : 'Start paper') + ' <span aria-hidden="true">→</span>' +
+      '<button type="button" class="ep-start" data-exam-start="' + exam.id + '" lang="fa">' +
+        (draft ? 'ادامهٔ برگه' : record ? 'آزمون دوباره' : 'شروع برگه') + ' <span aria-hidden="true">→</span>' +
       '</button>' +
     '</article>';
   }
@@ -12344,12 +12588,12 @@ body.study-plan-open {
     var list = EXAMS.filter(function (exam) { return exam.type === type; });
     var intro = type === 'midterm'
       ? '<div class="exam-note"><span class="en-icon" aria-hidden="true">🧭</span><div>' +
-          '<b>Two checkpoints, one journey.</b>' +
-          '<p>Midterm A covers Lessons 01–02. Midterm B covers Lessons 03–04. Each paper mixes vocabulary, grammar, reading, conversation and pronunciation.</p>' +
+          '<b lang="fa">دو ایستگاه، یک سفر.</b>' +
+          '<p lang="fa">میان‌ترم الف درس‌های ۰۱–۰۲ و میان‌ترم ب درس‌های ۰۳–۰۴ را پوشش می‌دهد. هر برگه واژه، دستور، خواندن، گفت‌وگو و تلفظ را ترکیب می‌کند.</p>' +
         '</div></div>'
       : '<div class="exam-note"><span class="en-icon" aria-hidden="true">🎓</span><div>' +
-          '<b>The complete final.</b>' +
-          '<p>All four lessons and all seven skill tracks, with 18 scored questions and 2 written responses.</p>' +
+          '<b lang="fa">آزمون پایانی کامل.</b>' +
+          '<p lang="fa">هر چهار درس و هر هفت مهارت، با ۱۸ پرسش نمره‌دار و ۲ پاسخ نوشتاری.</p>' +
         '</div></div>';
 
     return intro + '<div class="exam-dossier-grid' + (type === 'final' ? ' is-final' : '') + '">' +
@@ -12361,47 +12605,47 @@ body.study-plan-open {
     var info = metrics(exam);
     var record = recordFor(exam.id);
     var draft = draftFor(exam.id);
-    var status = draft ? { text: 'In progress · saved', cls: 'is-draft' } : statusFor(record);
+    var status = draft ? { text: 'در جریان · ذخیره‌شده', cls: 'is-draft' } : statusFor(record);
     var lessons = coveredLessons(exam.lesson);
     var accent = exam.type === 'final' ? '#ffd166' : (exam.id === 'mid-b' ? '#36f1cd' : '#8b5cff');
-    var sealTop = exam.type === 'final' ? 'FINAL' : 'MIDTERM';
+    var sealTop = exam.type === 'final' ? 'پایان' : 'میان‌ترم';
     var sealBig = exam.type === 'final' ? '04' : exam.title.slice(-1);
 
     var tags = lessons.map(function (id) {
       var meta = LESSON_META[id];
-      return '<span class="ed-tag">' + meta.emoji + ' Lesson ' + pad(id) + ' · ' + meta.title + '</span>';
+      return '<span class="ed-tag" lang="fa">' + meta.emoji + ' درس ' + pad(id) + ' · ' + meta.fa + '</span>';
     }).join('');
 
     var coverage = exam.type === 'final'
-      ? '<div class="ed-coverage" aria-label="Coverage">' +
-          '<span><b>01</b> Saving Nature</span>' +
-          '<span><b>02</b> Wonders of Creation</span>' +
-          '<span><b>03</b> The Value of Knowledge</span>' +
-          '<span><b>04</b> Travel in the Earth</span>' +
+      ? '<div class="ed-coverage" aria-label="پوشش درس‌ها">' +
+          '<span lang="fa"><b>01</b> حفاظت از طبیعت</span>' +
+          '<span lang="fa"><b>02</b> شگفتی‌های آفرینش</span>' +
+          '<span lang="fa"><b>03</b> ارزش دانش</span>' +
+          '<span lang="fa"><b>04</b> سفر در زمین</span>' +
         '</div>'
-      : '<p class="ed-focus">' + esc(exam.focus) + '</p>';
+      : '<p class="ed-focus" lang="fa" dir="rtl">' + esc(exam.focusFa) + '</p>';
 
     return '<article class="exam-dossier' + (wide ? ' exam-final' : '') + '" style="--ed-accent:' + accent + '">' +
       '<div class="ed-seal" aria-hidden="true"><span>' + sealTop + '</span><b>' + sealBig + '</b></div>' +
       '<div class="ed-body">' +
-        '<div class="ed-top"><span class="ed-kicker">' + (exam.type === 'final' ? 'Comprehensive paper' : 'Midterm paper ' + sealBig) + '</span>' +
+        '<div class="ed-top"><span class="ed-kicker" lang="fa">' + (exam.type === 'final' ? 'برگهٔ جامع' : 'برگهٔ میان‌ترم ' + sealBig) + '</span>' +
           '<span class="ed-stamp ' + status.cls + '">' + esc(status.text) + '</span></div>' +
-        '<h3>' + (exam.type === 'final' ? 'One book · four journeys' : 'Lessons ' + (exam.id === 'mid-a' ? '01–02' : '03–04')) + '</h3>' +
+        '<h3 lang="fa" dir="rtl">' + (exam.type === 'final' ? 'یک کتاب · چهار سفر' : 'درس‌های ' + (exam.id === 'mid-a' ? '۰۱–۰۲' : '۰۳–۰۴')) + '</h3>' +
         '<p class="ed-fa" dir="rtl">' + exam.fa + '</p>' +
         '<div class="ed-tags">' + tags + '</div>' +
         coverage +
         '<div class="ed-meta">' +
-          '<span>' + info.questions + ' questions</span>' +
-          '<span>' + info.points + ' scored points</span>' +
-          '<span>' + info.written + ' written</span>' +
-          '<span>~' + exam.minutes + ' min</span>' +
+          '<span lang="fa">' + info.questions + ' پرسش</span>' +
+          '<span lang="fa">' + info.points + ' نمره</span>' +
+          '<span lang="fa">' + info.written + ' نوشتاری</span>' +
+          '<span lang="fa">~' + exam.minutes + ' دقیقه</span>' +
         '</div>' +
         '<div class="ed-foot">' +
-          '<button type="button" class="ed-start" data-exam-start="' + exam.id + '">' +
-            (draft ? 'Resume ' + (exam.type === 'final' ? 'final' : 'midterm') : record ? 'Retake ' + (exam.type === 'final' ? 'final' : 'midterm') : 'Start ' + (exam.type === 'final' ? 'final' : 'midterm')) +
+          '<button type="button" class="ed-start" data-exam-start="' + exam.id + '" lang="fa">' +
+            (draft ? 'ادامهٔ ' : record ? 'آزمون دوبارهٔ ' : 'شروع ') + (exam.type === 'final' ? 'پایان‌ترم' : 'میان‌ترم') +
             ' <span aria-hidden="true">→</span>' +
           '</button>' +
-          '<span class="ed-best">' + (draft ? 'Answers kept on this device' : record ? 'Best ' + (Number(record.bestPct) || 0) + '%' : 'No attempt yet') + '</span>' +
+          '<span class="ed-best" lang="fa">' + (draft ? 'پاسخ‌ها روی این دستگاه نگه داشته شده' : record ? 'بهترین ' + (Number(record.bestPct) || 0) + '%' : 'هنوز تلاشی نشده') + '</span>' +
         '</div>' +
       '</div>' +
     '</article>';
@@ -12456,7 +12700,7 @@ body.study-plan-open {
     $('#examRunnerKicker').textContent = examKicker(exam);
     $('#examRunnerTitle').textContent = examTitle(exam);
     $('#examTotalQ').textContent = exam.items.length;
-    $('#examNavHint').textContent = draft ? 'Draft restored · answers saved' : 'Tap a number to jump';
+    $('#examNavHint').textContent = draft ? 'پیش‌نویس بازیابی شد · پاسخ‌ها ذخیره شده‌اند' : 'برای رفتن، روی شماره بزنید';
     $('#examTimer').classList.remove('is-low');
     $('#examConfirm').classList.remove('on');
     $('#examConfirm').setAttribute('aria-hidden', 'true');
@@ -12499,13 +12743,13 @@ body.study-plan-open {
     if (!timer) return;
 
     if (state.mode === 'result') {
-      timer.innerHTML = '<span aria-hidden="true">✓</span> Complete';
+      timer.innerHTML = '<span aria-hidden="true">✓</span> <span lang="fa">پایان</span>';
       timer.classList.remove('is-low');
       return;
     }
 
     state.remaining = Math.max(0, Math.round((state.deadline - Date.now()) / 1000));
-    timer.innerHTML = '<span aria-hidden="true">⏱</span> ' + formatTime(state.remaining) + ' <small>left</small>';
+    timer.innerHTML = '<span aria-hidden="true">⏱</span> ' + formatTime(state.remaining) + ' <small lang="fa">باقی‌مانده</small>';
     timer.classList.toggle('is-low', state.remaining <= 60);
   }
 
@@ -12521,7 +12765,7 @@ body.study-plan-open {
       '<span class="ex-qno">' + pad(state.index + 1) + '</span>' +
       '<span class="ex-qtype">' + TYPE_LABEL[item.type] + '</span>' +
       '<span class="ex-qpts">' + pointsLabel(item) + '</span>' +
-      (state.flags[state.index] ? '<span class="ex-flagged">⚑ Flagged</span>' : '') +
+      (state.flags[state.index] ? '<span class="ex-flagged" lang="fa">⚑ نشان‌شده</span>' : '') +
     '</div>';
 
     html += '<h2 class="ex-prompt" id="examPrompt">' + esc(item.prompt) + '</h2>';
@@ -12542,20 +12786,20 @@ body.study-plan-open {
   }
 
   function pointsLabel(item) {
-    if (item.type === 'desc') return 'Written · not auto-scored';
+    if (item.type === 'desc') return 'نوشتاری · بدون نمرهٔ خودکار';
     if (item.type === 'fill') {
-      return item.blanks.length + (item.blanks.length === 1 ? ' point' : ' points');
+      return item.blanks.length + ' نمره';
     }
-    return '1 point';
+    return '۱ نمره';
   }
 
   function audioBlock(script) {
     return '<div class="ex-audio">' +
       '<button type="button" class="ex-play" data-ex-play="' + esc(script) + '">' +
-        '<span aria-hidden="true">▶</span> Play audio' +
+        '<span aria-hidden="true">▶</span> <span lang="fa">پخش صدا</span>' +
       '</button>' +
-      '<span class="ex-audio-note">Listen, then answer. You can replay it.</span>' +
-      '<details class="ex-transcript"><summary>Show transcript</summary><p>' + esc(script) + '</p></details>' +
+      '<span class="ex-audio-note" lang="fa">گوش کنید، سپس پاسخ دهید. می‌توانید دوباره پخش کنید.</span>' +
+      '<details class="ex-transcript"><summary lang="fa">نمایش متن</summary><p dir="ltr">' + esc(script) + '</p></details>' +
     '</div>';
   }
 
@@ -12586,12 +12830,12 @@ body.study-plan-open {
           '<span>' + esc(label) + '</span>' +
         '</button>';
       }).join('');
-      return '<div class="ex-options" role="group" aria-label="Answer options">' + options + '</div>';
+      return '<div class="ex-options" role="group" aria-label="گزینه‌های پاسخ">' + options + '</div>';
     }
 
     if (item.type === 'tf') {
       var value = state.answers[state.index];
-      return '<div class="ex-options ex-tf" role="group" aria-label="True or false">' +
+      return '<div class="ex-options ex-tf" role="group" aria-label="درست یا نادرست">' +
         [true, false].map(function (option) {
           var on = value === option;
           return '<button type="button" class="ex-opt ex-tf-opt' + (on ? ' is-selected' : '') + '"' +
@@ -12615,20 +12859,20 @@ body.study-plan-open {
           body += '<input class="ex-input" type="text" data-ex-blank="' + index + '"' +
             ' value="' + esc(blanks[index] || '') + '"' +
             ' autocomplete="off" autocapitalize="off" spellcheck="false"' +
-            ' aria-label="Blank ' + (index + 1) + '">';
+            ' aria-label="جای خالی ' + (index + 1) + '">';
         }
       });
 
       return '<div class="ex-fill">' + body + '</div>' +
-        '<p class="ex-desc-note">Type one word or short phrase in each blank. Spelling counts.</p>';
+        '<p class="ex-desc-note" lang="fa">در هر جای خالی یک واژه یا عبارت کوتاه بنویسید. املا مهم است.</p>';
     }
 
     if (item.type === 'desc') {
       var text = typeof state.answers[state.index] === 'string' ? state.answers[state.index] : '';
-      return '<textarea class="ex-textarea" data-ex-desc rows="6" placeholder="Write your answer in English…" aria-label="Written answer">' +
+      return '<textarea class="ex-textarea" data-ex-desc rows="6" placeholder="پاسخ خود را به انگلیسی بنویسید…" aria-label="پاسخ نوشتاری">' +
         esc(text) +
       '</textarea>' +
-        '<p class="ex-desc-note">This response is saved for self-review and is not auto-scored.</p>';
+        '<p class="ex-desc-note" lang="fa">این پاسخ برای مرور خودتان ذخیره می‌شود و نمرهٔ خودکار ندارد.</p>';
     }
 
     return '';
@@ -12645,9 +12889,9 @@ body.study-plan-open {
       if (state.flags[index]) classes.push('is-flagged');
       if (answered) classes.push('is-answered');
 
-      var label = 'Question ' + (index + 1) +
-        (answered ? ', answered' : ', unanswered') +
-        (state.flags[index] ? ', flagged' : '');
+      var label = 'پرسش ' + (index + 1) +
+        (answered ? '، پاسخ‌داده' : '، بی‌پاسخ') +
+        (state.flags[index] ? '، نشان‌شده' : '');
 
       return '<button type="button" class="' + classes.join(' ') + '" data-ex-dot="' + index + '"' +
         ' aria-label="' + label + '" aria-current="' + (index === state.index ? 'true' : 'false') + '">' +
@@ -12683,7 +12927,7 @@ body.study-plan-open {
     if (flag) {
       var on = !!state.flags[state.index];
       flag.classList.toggle('is-on', on);
-      flag.innerHTML = on ? '⚑ Flagged' : '⚑ Flag for review';
+      flag.innerHTML = on ? '<span lang="fa">⚑ نشان‌شده</span>' : '<span lang="fa">⚑ نشان برای مرور</span>';
       flag.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
   }
@@ -12808,11 +13052,10 @@ body.study-plan-open {
     var missing = unansweredCount();
     if (missing > 0) {
       askConfirm(
-        'Finish this paper?',
-        'You have ' + missing + ' unanswered question' + (missing === 1 ? '' : 's') +
-          '. Unanswered items score 0.',
-        'Finish paper',
-        'Keep working',
+        'این برگه تمام شود؟',
+        'شما ' + missing + ' پرسش بی‌پاسخ دارید. پرسش‌های بی‌پاسخ نمرهٔ صفر می‌گیرند.',
+        'پایان برگه',
+        'ادامهٔ کار',
         finalizeExam
       );
       return;
@@ -12871,12 +13114,12 @@ body.study-plan-open {
     var record = recordFor(exam.id);
     var passed = result.pct >= 70;
     var message = result.pct >= 90
-      ? 'Outstanding work — you have mastered this paper.'
+      ? 'عالی بود — این برگه را کامل یاد گرفتید.'
       : result.pct >= 75
-        ? 'A strong result. Review the notes and keep going.'
+        ? 'نتیجهٔ خوبی است. یادداشت‌ها را مرور کنید و ادامه دهید.'
         : result.pct >= 50
-          ? 'A solid start. The review below shows what to practise next.'
-          : 'Keep practising. Read the notes below, then retake the paper.';
+          ? 'شروع محکمی است. مرور زیر نشان می‌دهد بعد چه چیزی را تمرین کنید.'
+          : 'به تمرین ادامه دهید. یادداشت‌های زیر را بخوانید و بعد دوباره آزمون بدهید.';
 
     var review = result.details.map(function (detail, index) {
       var item = detail.item;
@@ -12887,10 +13130,10 @@ body.study-plan-open {
           : 'is-wrong';
 
       var status = item.type === 'desc'
-        ? (detail.text ? 'Written response' : 'No response')
+        ? (detail.text ? 'پاسخ نوشتاری' : 'بدون پاسخ')
         : detail.correct
-          ? 'Correct'
-          : (detail.total > 1 ? detail.earned + ' / ' + detail.total + ' blanks' : 'Incorrect');
+          ? 'درست'
+          : (detail.total > 1 ? detail.earned + ' / ' + detail.total + ' جای خالی' : 'نادرست');
 
       var user = item.type === 'desc'
         ? (detail.text || '—')
@@ -12903,10 +13146,10 @@ body.study-plan-open {
           '<span class="exr-status">' + status + '</span>' +
         '</div>' +
         '<p class="exr-q">' + esc(item.prompt) + '</p>' +
-        '<p class="exr-answer"><b>Your answer:</b> ' + esc(user) + '</p>' +
+        '<p class="exr-answer"><b lang="fa">پاسخ شما:</b> ' + esc(user) + '</p>' +
         (item.type === 'desc'
-          ? '<p class="exr-model"><b>Model answer:</b> ' + esc(item.model) + '</p>'
-          : '<p class="exr-answer"><b>Correct answer:</b> ' + esc(correctText(item)) + '</p>') +
+          ? '<p class="exr-model"><b lang="fa">پاسخ نمونه:</b> ' + esc(item.model) + '</p>'
+          : '<p class="exr-answer"><b lang="fa">پاسخ درست:</b> ' + esc(correctText(item)) + '</p>') +
         (item.explain ? '<p class="exr-explain">' + esc(item.explain) + '</p>' : '') +
       '</article>';
     }).join('');
@@ -12916,29 +13159,29 @@ body.study-plan-open {
     var html = '<div class="exr">' +
       '<div class="exr-head">' +
         '<div class="exr-ring" style="--pct:' + result.pct + '">' +
-          '<b>' + result.pct + '%</b><small>score</small>' +
+          '<b>' + result.pct + '%</b><small lang="fa">نمره</small>' +
         '</div>' +
         '<div class="exr-head-copy">' +
-          '<span class="exr-kicker">Report card · ' + esc(examKicker(exam)) + '</span>' +
-          '<h2>' + esc(examTitle(exam)) + '</h2>' +
-          '<p class="exr-lead">' + message + ' You scored <b>' + result.earned + ' / ' + result.total + '</b> points' +
-            (result.written ? ' and wrote ' + result.written + ' response' + (result.written === 1 ? '' : 's') + '.' : '.') +
+          '<span class="exr-kicker" lang="fa">کارنامه · ' + esc(examKicker(exam)) + '</span>' +
+          '<h2 lang="fa" dir="rtl">' + esc(examTitle(exam)) + '</h2>' +
+          '<p class="exr-lead" lang="fa" dir="rtl">' + message + ' شما <b>' + result.earned + ' از ' + result.total + '</b> نمره گرفتید' +
+            (result.written ? ' و ' + result.written + ' پاسخ نوشتاری نوشتید.' : '.') +
           '</p>' +
           '<div class="exr-stamps">' +
-            '<span class="exr-stamp ' + (passed ? 'is-pass' : 'is-review') + '">' +
-              (passed ? 'PASSED' : 'KEEP PRACTISING') +
+            '<span class="exr-stamp ' + (passed ? 'is-pass' : 'is-review') + '" lang="fa">' +
+              (passed ? 'قبول' : 'نیاز به تمرین') +
             '</span>' +
             '<span>⏱ ' + formatTime(result.elapsed) + '</span>' +
-            '<span>' + (record ? record.attempts : 1) + ' attempt' + ((record && record.attempts > 1) ? 's' : '') + '</span>' +
+            '<span lang="fa">' + (record ? record.attempts : 1) + ' تلاش</span>' +
           '</div>' +
         '</div>' +
       '</div>' +
       '<div class="exr-actions">' +
-        '<button type="button" class="exr-primary" data-exam-retake>Retake paper <span aria-hidden="true">↻</span></button>' +
-        '<button type="button" class="exr-ghost" data-exam-back>Back to the exam hall</button>' +
-        (singleLesson ? '<button type="button" class="exr-ghost" data-exam-lesson="' + singleLesson + '">Open Lesson ' + pad(singleLesson) + ' →</button>' : '') +
+        '<button type="button" class="exr-primary" data-exam-retake lang="fa">آزمون دوباره <span aria-hidden="true">↻</span></button>' +
+        '<button type="button" class="exr-ghost" data-exam-back lang="fa">بازگشت به سالن آزمون</button>' +
+        (singleLesson ? '<button type="button" class="exr-ghost" data-exam-lesson="' + singleLesson + '" lang="fa">باز کردن درس ' + pad(singleLesson) + ' →</button>' : '') +
       '</div>' +
-      '<div class="exr-review-head"><b>Answer review</b><span>' + result.details.length + ' questions</span></div>' +
+      '<div class="exr-review-head"><b lang="fa">مرور پاسخ‌ها</b><span lang="fa">' + result.details.length + ' پرسش</span></div>' +
       '<div class="exr-review">' + review + '</div>' +
     '</div>';
 
@@ -12948,11 +13191,11 @@ body.study-plan-open {
       paper.scrollTop = 0;
     }
 
-    $('#examRunnerTitle').textContent = 'Report card';
+    $('#examRunnerTitle').textContent = 'کارنامه';
     $('#examRunnerKicker').textContent = examKicker(exam);
     $('#examAnswered').textContent = result.earned;
     $('#examTotalQ').textContent = result.total;
-    $('#examNavHint').textContent = 'Review your answers';
+    $('#examNavHint').textContent = 'پاسخ‌های خود را مرور کنید';
   }
 
   /* ============================================================
@@ -13037,10 +13280,10 @@ body.study-plan-open {
 
     if (!force && state.mode === 'exam' && hasAnyAnswer()) {
       askConfirm(
-        'Leave this exam?',
-        'Your answers are saved as a draft on this device, so you can resume this paper later.',
-        'Leave exam',
-        'Keep working',
+        'از این آزمون خارج می‌شوید؟',
+        'پاسخ‌های شما به‌صورت پیش‌نویس روی این دستگاه ذخیره می‌شود تا بعداً بتوانید برگه را ادامه دهید.',
+        'خروج از آزمون',
+        'ادامهٔ کار',
         function () {
           persistDraft();
           closeRunner(true);
@@ -13278,25 +13521,25 @@ body.study-plan-open {
         if (!resetArmed) {
           resetArmed = true;
           reset.classList.add('armed');
-          reset.textContent = 'Tap again to reset history';
+          reset.textContent = 'برای بازنشانی تاریخچه دوباره بزنید';
           window.clearTimeout(resetTimer);
           resetTimer = window.setTimeout(function () {
             resetArmed = false;
             reset.classList.remove('armed');
-            reset.textContent = 'Reset exam history';
+            reset.textContent = 'بازنشانی تاریخچهٔ آزمون';
           }, 3200);
           return;
         }
 
         resetArmed = false;
         reset.classList.remove('armed');
-        reset.textContent = 'Reset exam history';
+        reset.textContent = 'بازنشانی تاریخچهٔ آزمون';
         records = {};
         drafts = {};
         saveRecords();
         saveDrafts();
         render();
-        notify('Exam history cleared · تاریخ آزمون‌ها پاک شد');
+        notify('تاریخچهٔ آزمون‌ها پاک شد');
       });
     }
 
@@ -13423,9 +13666,9 @@ body.study-plan-open {
       '<summary class="sp-branch-head">' +
         '<span class="sp-branch-node" aria-hidden="true">' + meta.animal + '</span>' +
         '<span class="sp-branch-copy">' +
-          '<span class="sp-branch-kicker">Lesson ' + pad(lesson) + ' · 15 sections</span>' +
-          '<b>' + esc(meta.title) + '</b>' +
-          '<small dir="rtl">' + esc(meta.fa) + '</small>' +
+          '<span class="sp-branch-kicker" lang="fa">درس ' + pad(lesson) + ' · ۱۵ بخش</span>' +
+          '<b lang="fa" dir="rtl">' + esc(meta.fa) + '</b>' +
+          '<small lang="en" dir="ltr">' + esc(meta.title) + '</small>' +
         '</span>' +
         '<span class="sp-branch-meter" aria-hidden="true"><i></i></span>' +
         '<span class="sp-branch-count">0/15</span>' +
@@ -13444,9 +13687,9 @@ body.study-plan-open {
       '<div class="sp-phase-head">' +
         '<span class="sp-phase-node" aria-hidden="true">' + phase.icon + '</span>' +
         '<span class="sp-phase-copy">' +
-          '<span class="sp-phase-no">Phase ' + phase.no + '</span>' +
-          '<b>' + phase.en + '</b>' +
-          '<small dir="rtl">' + phase.fa + '</small>' +
+          '<span class="sp-phase-no" lang="fa">مرحله ' + phase.no + '</span>' +
+          '<b lang="fa" dir="rtl">' + phase.fa + '</b>' +
+          '<small lang="en" dir="ltr">' + phase.en + '</small>' +
         '</span>' +
         '<span class="sp-phase-count">0/' + phase.indices.length + '</span>' +
       '</div>' +
@@ -13458,18 +13701,18 @@ body.study-plan-open {
     if (!section) return '';
     var key = sectionKey(lesson, index);
     var isDone = !!done[key];
-    var action = isDone ? 'Mark as not done' : 'Mark as done';
+    var action = isDone ? 'برداشتن علامت انجام' : 'علامت‌گذاری به‌عنوان انجام‌شده';
 
     return '<li class="sp-leaf' + (isDone ? ' is-done' : '') + '" data-sp-leaf="' + key + '">' +
       '<button type="button" class="sp-check" data-sp-check="' + key + '"' +
-        ' data-sp-name="' + esc(section.en) + ' / ' + esc(section.fa) + '"' +
+        ' data-sp-name="' + esc(section.fa) + ' / ' + esc(section.en) + '"' +
         ' aria-pressed="' + (isDone ? 'true' : 'false') + '"' +
-        ' aria-label="' + action + ': ' + esc(section.en) + ' / ' + esc(section.fa) + '"></button>' +
+        ' aria-label="' + action + ': ' + esc(section.fa) + '"></button>' +
       '<button type="button" class="sp-leaf-main" data-sp-open="' + lesson + '" data-sp-page="' + index + '">' +
         '<span class="sp-leaf-icon" aria-hidden="true">' + section.icon + '</span>' +
         '<span class="sp-leaf-copy">' +
-          '<b>' + esc(section.en) + '</b>' +
-          '<small dir="rtl">' + esc(section.fa) + '</small>' +
+          '<b lang="fa" dir="rtl">' + esc(section.fa) + '</b>' +
+          '<small lang="en" dir="ltr">' + esc(section.en) + '</small>' +
         '</span>' +
         '<span class="sp-leaf-go" aria-hidden="true">→</span>' +
       '</button>' +
@@ -13484,10 +13727,10 @@ body.study-plan-open {
     var html = '<div class="sp-root">' +
       '<span class="sp-root-icon" aria-hidden="true">🌳</span>' +
       '<span class="sp-root-copy">' +
-        '<b>Vision 1 · English learning path</b>' +
-        '<small dir="rtl">مسیر یادگیری انگلیسی · کتاب ویژن ۱</small>' +
+        '<b lang="fa" dir="rtl">مسیر یادگیری انگلیسی · کتاب ویژن ۱</b>' +
+        '<small lang="en" dir="ltr">Vision 1 · English learning path</small>' +
       '</span>' +
-      '<span class="sp-root-meta">4 lessons · 6 phases · 60 sections</span>' +
+      '<span class="sp-root-meta" lang="fa">۴ درس · ۶ مرحله · ۶۰ بخش</span>' +
     '</div><div class="sp-branches">';
 
     LESSON_IDS.forEach(function (id) {
@@ -13560,8 +13803,8 @@ body.study-plan-open {
 
     var pageMain = $('#spPageMain');
     if (pageMain) {
-      pageMain.textContent = complete + ' of ' + total + ' sections · ' +
-        completeLessons + ' of 4 lessons';
+      pageMain.textContent = complete + ' از ' + total + ' بخش · ' +
+        completeLessons + ' از ۴ درس';
     }
 
     LESSON_IDS.forEach(function (id) {
@@ -13603,7 +13846,7 @@ body.study-plan-open {
     if (!button || !tree) return;
     var branches = $$('.sp-branch', tree);
     var allOpen = branches.length > 0 && branches.every(function (branch) { return branch.open; });
-    button.textContent = allOpen ? 'Collapse all · بستن همه' : 'Expand all · باز کردن همه';
+    button.textContent = allOpen ? 'بستن همه' : 'باز کردن همه';
   }
 
   /* ============================================================
@@ -13679,7 +13922,7 @@ body.study-plan-open {
         var leaf = check.closest('.sp-leaf');
         if (leaf) leaf.classList.toggle('is-done', !!done[key]);
         check.setAttribute('aria-pressed', done[key] ? 'true' : 'false');
-        check.setAttribute('aria-label', (done[key] ? 'Mark as not done' : 'Mark as done') + ': ' + check.dataset.spName);
+        check.setAttribute('aria-label', (done[key] ? 'برداشتن علامت انجام' : 'علامت‌گذاری به‌عنوان انجام‌شده') + ': ' + check.dataset.spName);
         refresh();
         return;
       }
@@ -13704,19 +13947,19 @@ body.study-plan-open {
         if (!resetArmed) {
           resetArmed = true;
           reset.classList.add('armed');
-          reset.textContent = 'Tap again · دوباره بزنید';
+          reset.textContent = 'برای بازنشانی دوباره بزنید';
           window.clearTimeout(resetTimer);
           resetTimer = window.setTimeout(function () {
             resetArmed = false;
             reset.classList.remove('armed');
-            reset.textContent = 'Reset · بازنشانی';
+            reset.textContent = 'بازنشانی';
           }, 3200);
           return;
         }
 
         resetArmed = false;
         reset.classList.remove('armed');
-        reset.textContent = 'Reset · بازنشانی';
+        reset.textContent = 'بازنشانی';
         done = {};
         saveDone();
         $$('.sp-leaf', tree).forEach(function (leaf) {
@@ -13724,11 +13967,11 @@ body.study-plan-open {
           var check = $('.sp-check', leaf);
           if (check) {
             check.setAttribute('aria-pressed', 'false');
-            check.setAttribute('aria-label', 'Mark as done: ' + check.dataset.spName);
+            check.setAttribute('aria-label', 'علامت‌گذاری به‌عنوان انجام‌شده: ' + check.dataset.spName);
           }
         });
         refresh();
-        notify('Study plan reset · برنامه مطالعه بازنشانی شد');
+        notify('برنامهٔ مطالعه بازنشانی شد');
       }
     });
 

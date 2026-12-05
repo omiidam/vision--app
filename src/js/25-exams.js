@@ -22,9 +22,9 @@
   });
 
   var TYPE_META = {
-    lesson: { label: 'Lesson by lesson', fa: 'درس‌به‌درس', icon: '📚', note: '7 skill papers × 4 lessons' },
-    midterm: { label: 'Midterm', fa: 'میان‌ترم', icon: '📝', note: '2 cross-lesson papers' },
-    final: { label: 'Final term', fa: 'پایان‌ترم', icon: '🎓', note: '1 comprehensive paper' }
+    lesson: { label: 'Lesson by lesson', fa: 'درس‌به‌درس', icon: '📚', note: '۷ برگهٔ مهارت × ۴ درس', noteFa: 'هفت برگه برای هر درس' },
+    midterm: { label: 'Midterm', fa: 'میان‌ترم', icon: '📝', note: '۲ برگهٔ جامع', noteFa: 'دو برگهٔ جامع' },
+    final: { label: 'Final term', fa: 'پایان‌ترم', icon: '🎓', note: '۱ برگهٔ جامع', noteFa: 'یک برگهٔ جامع' }
   };
 
   var LESSON_META = {
@@ -35,11 +35,11 @@
   };
 
   var TYPE_LABEL = {
-    mcq: 'Multiple choice',
-    tf: 'True / False',
-    fill: 'Fill in the blank',
-    image: 'Picture question',
-    desc: 'Written response'
+    mcq: 'چندگزینه‌ای',
+    tf: 'درست / نادرست',
+    fill: 'جای خالی',
+    image: 'پرسش تصویری',
+    desc: 'پاسخ نوشتاری'
   };
 
   var state = {
@@ -221,9 +221,9 @@
   function summary() {
     var attempted = attemptedCount();
     var pending = draftCount();
-    return 'Exam hall · ' + EXAMS.length + ' papers' +
-      (attempted ? ' · ' + attempted + ' done' : '') +
-      (pending ? ' · ' + pending + ' in progress' : '');
+    return 'سالن آزمون · ' + EXAMS.length + ' برگه' +
+      (attempted ? ' · ' + attempted + ' انجام‌شده' : '') +
+      (pending ? ' · ' + pending + ' در جریان' : '');
   }
 
   /* ============================================================
@@ -248,11 +248,11 @@
 
   function typeChips(info) {
     var chips = [];
-    if (info.types.mcq) chips.push('MCQ');
-    if (info.types.tf) chips.push('T/F');
-    if (info.types.fill) chips.push('Fill');
-    if (info.types.image) chips.push('Picture');
-    if (info.types.written) chips.push('Written');
+    if (info.types.mcq) chips.push('چندگزینه‌ای');
+    if (info.types.tf) chips.push('درست / نادرست');
+    if (info.types.fill) chips.push('جای خالی');
+    if (info.types.image) chips.push('تصویری');
+    if (info.types.written) chips.push('نوشتاری');
     return chips.map(function (chip) {
       return '<span>' + chip + '</span>';
     }).join('');
@@ -261,14 +261,14 @@
   function examKicker(exam) {
     if (exam.type === 'lesson') {
       var meta = LESSON_META[exam.lesson];
-      return 'Lesson ' + pad(exam.lesson) + ' · ' + meta.title;
+      return 'درس ' + pad(exam.lesson) + ' · ' + meta.fa;
     }
-    return exam.title + ' · Lessons ' + String(exam.lesson).replace('-', '–');
+    return exam.fa + ' · درس‌های ' + String(exam.lesson).replace('-', '–');
   }
 
   function examTitle(exam) {
-    if (exam.type === 'lesson') return SKILLS[exam.skill].name + ' paper';
-    return exam.title;
+    if (exam.type === 'lesson') return 'برگهٔ ' + SKILLS[exam.skill].fa;
+    return exam.fa;
   }
 
   function coveredLessons(value) {
@@ -280,10 +280,10 @@
   }
 
   function statusFor(record) {
-    if (!record) return { text: 'Not taken', cls: '' };
+    if (!record) return { text: 'شرکت نکرده', cls: '' };
     var pct = Number(record.bestPct) || 0;
-    if (pct >= 70) return { text: 'Passed · ' + pct + '%', cls: 'is-pass' };
-    return { text: 'Review · ' + pct + '%', cls: 'is-review' };
+    if (pct >= 70) return { text: 'قبول · ' + pct + '%', cls: 'is-pass' };
+    return { text: 'نیاز به مرور · ' + pct + '%', cls: 'is-review' };
   }
 
   /* ============================================================
@@ -309,9 +309,9 @@
       return '<button type="button" class="exam-tab' + (on ? ' on' : '') + '"' +
         ' data-exam-type="' + type + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '">' +
         '<span class="et-icon" aria-hidden="true">' + meta.icon + '</span>' +
-        '<span class="et-copy"><b>' + meta.label + '</b><small>' + meta.fa + '</small></span>' +
+        '<span class="et-copy"><b lang="fa">' + meta.fa + '</b><small lang="en">' + meta.label + '</small></span>' +
         '<span class="et-count">' + count + '</span>' +
-        '<span class="et-note">' + meta.note + '</span>' +
+        '<span class="et-note" lang="fa">' + meta.note + '</span>' +
         '</button>';
     }).join('');
   }
@@ -337,8 +337,8 @@
     var sub = $('#examDashSub');
     if (sub) {
       sub.textContent = attempted
-        ? 'Average best score ' + averageBest() + '% · saved on this device'
-        : 'Your best scores and drafts are saved on this device.';
+        ? 'میانگین بهترین نمره ' + averageBest() + '% · ذخیره‌شده روی این دستگاه'
+        : 'بهترین نمرات و پیش‌نویس‌ها روی این دستگاه ذخیره می‌شوند.';
     }
   }
 
@@ -352,8 +352,8 @@
 
     var main = $('#hallMain');
     if (main) {
-      main.textContent = attempted + ' of ' + EXAMS.length + ' papers' +
-        (pending ? ' · ' + pending + ' in progress' : '');
+      main.textContent = attempted + ' از ' + EXAMS.length + ' برگه' +
+        (pending ? ' · ' + pending + ' در جریان' : '');
     }
   }
 
@@ -362,18 +362,18 @@
     if (!wrap) return;
 
     var meta = TYPE_META[state.type];
-    var parts = ['<span>Exam hall</span>', '<i aria-hidden="true">›</i>', '<span>' + meta.label + '</span>'];
+    var parts = ['<span lang="fa">سالن آزمون</span>', '<i aria-hidden="true">›</i>', '<span lang="fa">' + meta.fa + '</span>'];
 
     if (state.type === 'lesson') {
       var lesson = LESSON_META[state.lesson];
       parts.push('<i aria-hidden="true">›</i>');
-      parts.push('<b>Lesson ' + pad(state.lesson) + ' · ' + lesson.title + '</b>');
+      parts.push('<b lang="fa">درس ' + pad(state.lesson) + ' · ' + lesson.fa + '</b>');
     } else if (state.type === 'midterm') {
       parts.push('<i aria-hidden="true">›</i>');
-      parts.push('<b>Lessons 01–02 &amp; 03–04</b>');
+      parts.push('<b lang="fa">درس‌های ۰۱–۰۲ و ۰۳–۰۴</b>');
     } else {
       parts.push('<i aria-hidden="true">›</i>');
-      parts.push('<b>Lessons 01–04</b>');
+      parts.push('<b lang="fa">درس‌های ۰۱–۰۴</b>');
     }
 
     wrap.innerHTML = parts.join('');
@@ -406,13 +406,13 @@
       return '<button type="button" class="exam-lesson' + (on ? ' on' : '') + '"' +
         ' data-exam-lesson="' + id + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '">' +
         '<span class="el-emoji" aria-hidden="true">' + meta.emoji + '</span>' +
-        '<span class="el-copy"><b>' + meta.title + '</b><small>' + meta.fa + '</small></span>' +
+        '<span class="el-copy"><b lang="fa">' + meta.fa + '</b><small lang="en">' + meta.title + '</small></span>' +
         '<span class="el-count">' + done + '/7</span>' +
         '<span class="el-progress" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' +
         '</button>';
     }).join('');
 
-    return '<div class="exam-lesson-bar" role="tablist" aria-label="Choose a lesson">' + rail + '</div>' +
+    return '<div class="exam-lesson-bar" role="tablist" aria-label="انتخاب درس">' + rail + '</div>' +
       '<div class="exam-skill-grid">' + papers.map(paperCard).join('') + '</div>';
   }
 
@@ -421,7 +421,7 @@
     var info = metrics(exam);
     var record = recordFor(exam.id);
     var draft = draftFor(exam.id);
-    var status = draft ? { text: 'In progress · saved', cls: 'is-draft' } : statusFor(record);
+    var status = draft ? { text: 'در جریان · ذخیره‌شده', cls: 'is-draft' } : statusFor(record);
     var bestPct = record ? Number(record.bestPct) || 0 : 0;
     var paperNo = EXAMS.filter(function (item) {
       return item.type === 'lesson' && item.lesson === exam.lesson;
@@ -431,25 +431,25 @@
       '<span class="ep-topline" aria-hidden="true"></span>' +
       '<div class="ep-top">' +
         '<span class="ep-icon" aria-hidden="true">' + skill.icon + '</span>' +
-        '<span class="ep-kind">Paper ' + pad(paperNo) + ' · ' + skill.name + '</span>' +
+        '<span class="ep-kind" lang="fa">برگهٔ ' + pad(paperNo) + ' · ' + skill.fa + '</span>' +
         '<span class="ep-stamp ' + status.cls + '">' + esc(status.text) + '</span>' +
       '</div>' +
-      '<h3>' + skill.name + '</h3>' +
-      '<p class="ep-fa" dir="rtl">' + skill.fa + '</p>' +
-      '<p class="ep-desc">' + skill.blurb + '</p>' +
-      '<p class="ep-focus">' + esc(exam.focus) + '</p>' +
+      '<h3 lang="fa" dir="rtl">' + skill.fa + '</h3>' +
+      '<p class="ep-fa" lang="en" dir="ltr">' + skill.name + '</p>' +
+      '<p class="ep-desc" lang="fa" dir="rtl">' + skill.blurbFa + '</p>' +
+      '<p class="ep-focus" lang="fa" dir="rtl">' + esc(exam.focusFa) + '</p>' +
       '<div class="ep-meta">' +
-        '<span>' + info.questions + ' questions</span>' +
-        '<span>~' + exam.minutes + ' min</span>' +
-        '<span>' + info.points + ' scored</span>' +
+        '<span lang="fa">' + info.questions + ' پرسش</span>' +
+        '<span lang="fa">~' + exam.minutes + ' دقیقه</span>' +
+        '<span lang="fa">' + info.points + ' نمره</span>' +
       '</div>' +
-      '<div class="ep-types" aria-label="Question types">' + typeChips(info) + '</div>' +
+      '<div class="ep-types" aria-label="انواع پرسش">' + typeChips(info) + '</div>' +
       '<div class="ep-score">' +
         '<span class="ep-meter" aria-hidden="true"><i style="width:' + bestPct + '%"></i></span>' +
-        '<small>' + (draft ? 'Answers kept on this device' : record ? 'Best ' + bestPct + '%' : 'No attempt yet') + '</small>' +
+        '<small lang="fa">' + (draft ? 'پاسخ‌ها روی این دستگاه نگه داشته شده' : record ? 'بهترین ' + bestPct + '%' : 'هنوز تلاشی نشده') + '</small>' +
       '</div>' +
-      '<button type="button" class="ep-start" data-exam-start="' + exam.id + '">' +
-        (draft ? 'Resume paper' : record ? 'Retake paper' : 'Start paper') + ' <span aria-hidden="true">→</span>' +
+      '<button type="button" class="ep-start" data-exam-start="' + exam.id + '" lang="fa">' +
+        (draft ? 'ادامهٔ برگه' : record ? 'آزمون دوباره' : 'شروع برگه') + ' <span aria-hidden="true">→</span>' +
       '</button>' +
     '</article>';
   }
@@ -458,12 +458,12 @@
     var list = EXAMS.filter(function (exam) { return exam.type === type; });
     var intro = type === 'midterm'
       ? '<div class="exam-note"><span class="en-icon" aria-hidden="true">🧭</span><div>' +
-          '<b>Two checkpoints, one journey.</b>' +
-          '<p>Midterm A covers Lessons 01–02. Midterm B covers Lessons 03–04. Each paper mixes vocabulary, grammar, reading, conversation and pronunciation.</p>' +
+          '<b lang="fa">دو ایستگاه، یک سفر.</b>' +
+          '<p lang="fa">میان‌ترم الف درس‌های ۰۱–۰۲ و میان‌ترم ب درس‌های ۰۳–۰۴ را پوشش می‌دهد. هر برگه واژه، دستور، خواندن، گفت‌وگو و تلفظ را ترکیب می‌کند.</p>' +
         '</div></div>'
       : '<div class="exam-note"><span class="en-icon" aria-hidden="true">🎓</span><div>' +
-          '<b>The complete final.</b>' +
-          '<p>All four lessons and all seven skill tracks, with 18 scored questions and 2 written responses.</p>' +
+          '<b lang="fa">آزمون پایانی کامل.</b>' +
+          '<p lang="fa">هر چهار درس و هر هفت مهارت، با ۱۸ پرسش نمره‌دار و ۲ پاسخ نوشتاری.</p>' +
         '</div></div>';
 
     return intro + '<div class="exam-dossier-grid' + (type === 'final' ? ' is-final' : '') + '">' +
@@ -475,47 +475,47 @@
     var info = metrics(exam);
     var record = recordFor(exam.id);
     var draft = draftFor(exam.id);
-    var status = draft ? { text: 'In progress · saved', cls: 'is-draft' } : statusFor(record);
+    var status = draft ? { text: 'در جریان · ذخیره‌شده', cls: 'is-draft' } : statusFor(record);
     var lessons = coveredLessons(exam.lesson);
     var accent = exam.type === 'final' ? '#ffd166' : (exam.id === 'mid-b' ? '#36f1cd' : '#8b5cff');
-    var sealTop = exam.type === 'final' ? 'FINAL' : 'MIDTERM';
+    var sealTop = exam.type === 'final' ? 'پایان' : 'میان‌ترم';
     var sealBig = exam.type === 'final' ? '04' : exam.title.slice(-1);
 
     var tags = lessons.map(function (id) {
       var meta = LESSON_META[id];
-      return '<span class="ed-tag">' + meta.emoji + ' Lesson ' + pad(id) + ' · ' + meta.title + '</span>';
+      return '<span class="ed-tag" lang="fa">' + meta.emoji + ' درس ' + pad(id) + ' · ' + meta.fa + '</span>';
     }).join('');
 
     var coverage = exam.type === 'final'
-      ? '<div class="ed-coverage" aria-label="Coverage">' +
-          '<span><b>01</b> Saving Nature</span>' +
-          '<span><b>02</b> Wonders of Creation</span>' +
-          '<span><b>03</b> The Value of Knowledge</span>' +
-          '<span><b>04</b> Travel in the Earth</span>' +
+      ? '<div class="ed-coverage" aria-label="پوشش درس‌ها">' +
+          '<span lang="fa"><b>01</b> حفاظت از طبیعت</span>' +
+          '<span lang="fa"><b>02</b> شگفتی‌های آفرینش</span>' +
+          '<span lang="fa"><b>03</b> ارزش دانش</span>' +
+          '<span lang="fa"><b>04</b> سفر در زمین</span>' +
         '</div>'
-      : '<p class="ed-focus">' + esc(exam.focus) + '</p>';
+      : '<p class="ed-focus" lang="fa" dir="rtl">' + esc(exam.focusFa) + '</p>';
 
     return '<article class="exam-dossier' + (wide ? ' exam-final' : '') + '" style="--ed-accent:' + accent + '">' +
       '<div class="ed-seal" aria-hidden="true"><span>' + sealTop + '</span><b>' + sealBig + '</b></div>' +
       '<div class="ed-body">' +
-        '<div class="ed-top"><span class="ed-kicker">' + (exam.type === 'final' ? 'Comprehensive paper' : 'Midterm paper ' + sealBig) + '</span>' +
+        '<div class="ed-top"><span class="ed-kicker" lang="fa">' + (exam.type === 'final' ? 'برگهٔ جامع' : 'برگهٔ میان‌ترم ' + sealBig) + '</span>' +
           '<span class="ed-stamp ' + status.cls + '">' + esc(status.text) + '</span></div>' +
-        '<h3>' + (exam.type === 'final' ? 'One book · four journeys' : 'Lessons ' + (exam.id === 'mid-a' ? '01–02' : '03–04')) + '</h3>' +
+        '<h3 lang="fa" dir="rtl">' + (exam.type === 'final' ? 'یک کتاب · چهار سفر' : 'درس‌های ' + (exam.id === 'mid-a' ? '۰۱–۰۲' : '۰۳–۰۴')) + '</h3>' +
         '<p class="ed-fa" dir="rtl">' + exam.fa + '</p>' +
         '<div class="ed-tags">' + tags + '</div>' +
         coverage +
         '<div class="ed-meta">' +
-          '<span>' + info.questions + ' questions</span>' +
-          '<span>' + info.points + ' scored points</span>' +
-          '<span>' + info.written + ' written</span>' +
-          '<span>~' + exam.minutes + ' min</span>' +
+          '<span lang="fa">' + info.questions + ' پرسش</span>' +
+          '<span lang="fa">' + info.points + ' نمره</span>' +
+          '<span lang="fa">' + info.written + ' نوشتاری</span>' +
+          '<span lang="fa">~' + exam.minutes + ' دقیقه</span>' +
         '</div>' +
         '<div class="ed-foot">' +
-          '<button type="button" class="ed-start" data-exam-start="' + exam.id + '">' +
-            (draft ? 'Resume ' + (exam.type === 'final' ? 'final' : 'midterm') : record ? 'Retake ' + (exam.type === 'final' ? 'final' : 'midterm') : 'Start ' + (exam.type === 'final' ? 'final' : 'midterm')) +
+          '<button type="button" class="ed-start" data-exam-start="' + exam.id + '" lang="fa">' +
+            (draft ? 'ادامهٔ ' : record ? 'آزمون دوبارهٔ ' : 'شروع ') + (exam.type === 'final' ? 'پایان‌ترم' : 'میان‌ترم') +
             ' <span aria-hidden="true">→</span>' +
           '</button>' +
-          '<span class="ed-best">' + (draft ? 'Answers kept on this device' : record ? 'Best ' + (Number(record.bestPct) || 0) + '%' : 'No attempt yet') + '</span>' +
+          '<span class="ed-best" lang="fa">' + (draft ? 'پاسخ‌ها روی این دستگاه نگه داشته شده' : record ? 'بهترین ' + (Number(record.bestPct) || 0) + '%' : 'هنوز تلاشی نشده') + '</span>' +
         '</div>' +
       '</div>' +
     '</article>';
@@ -570,7 +570,7 @@
     $('#examRunnerKicker').textContent = examKicker(exam);
     $('#examRunnerTitle').textContent = examTitle(exam);
     $('#examTotalQ').textContent = exam.items.length;
-    $('#examNavHint').textContent = draft ? 'Draft restored · answers saved' : 'Tap a number to jump';
+    $('#examNavHint').textContent = draft ? 'پیش‌نویس بازیابی شد · پاسخ‌ها ذخیره شده‌اند' : 'برای رفتن، روی شماره بزنید';
     $('#examTimer').classList.remove('is-low');
     $('#examConfirm').classList.remove('on');
     $('#examConfirm').setAttribute('aria-hidden', 'true');
@@ -613,13 +613,13 @@
     if (!timer) return;
 
     if (state.mode === 'result') {
-      timer.innerHTML = '<span aria-hidden="true">✓</span> Complete';
+      timer.innerHTML = '<span aria-hidden="true">✓</span> <span lang="fa">پایان</span>';
       timer.classList.remove('is-low');
       return;
     }
 
     state.remaining = Math.max(0, Math.round((state.deadline - Date.now()) / 1000));
-    timer.innerHTML = '<span aria-hidden="true">⏱</span> ' + formatTime(state.remaining) + ' <small>left</small>';
+    timer.innerHTML = '<span aria-hidden="true">⏱</span> ' + formatTime(state.remaining) + ' <small lang="fa">باقی‌مانده</small>';
     timer.classList.toggle('is-low', state.remaining <= 60);
   }
 
@@ -635,7 +635,7 @@
       '<span class="ex-qno">' + pad(state.index + 1) + '</span>' +
       '<span class="ex-qtype">' + TYPE_LABEL[item.type] + '</span>' +
       '<span class="ex-qpts">' + pointsLabel(item) + '</span>' +
-      (state.flags[state.index] ? '<span class="ex-flagged">⚑ Flagged</span>' : '') +
+      (state.flags[state.index] ? '<span class="ex-flagged" lang="fa">⚑ نشان‌شده</span>' : '') +
     '</div>';
 
     html += '<h2 class="ex-prompt" id="examPrompt">' + esc(item.prompt) + '</h2>';
@@ -656,20 +656,20 @@
   }
 
   function pointsLabel(item) {
-    if (item.type === 'desc') return 'Written · not auto-scored';
+    if (item.type === 'desc') return 'نوشتاری · بدون نمرهٔ خودکار';
     if (item.type === 'fill') {
-      return item.blanks.length + (item.blanks.length === 1 ? ' point' : ' points');
+      return item.blanks.length + ' نمره';
     }
-    return '1 point';
+    return '۱ نمره';
   }
 
   function audioBlock(script) {
     return '<div class="ex-audio">' +
       '<button type="button" class="ex-play" data-ex-play="' + esc(script) + '">' +
-        '<span aria-hidden="true">▶</span> Play audio' +
+        '<span aria-hidden="true">▶</span> <span lang="fa">پخش صدا</span>' +
       '</button>' +
-      '<span class="ex-audio-note">Listen, then answer. You can replay it.</span>' +
-      '<details class="ex-transcript"><summary>Show transcript</summary><p>' + esc(script) + '</p></details>' +
+      '<span class="ex-audio-note" lang="fa">گوش کنید، سپس پاسخ دهید. می‌توانید دوباره پخش کنید.</span>' +
+      '<details class="ex-transcript"><summary lang="fa">نمایش متن</summary><p dir="ltr">' + esc(script) + '</p></details>' +
     '</div>';
   }
 
@@ -700,12 +700,12 @@
           '<span>' + esc(label) + '</span>' +
         '</button>';
       }).join('');
-      return '<div class="ex-options" role="group" aria-label="Answer options">' + options + '</div>';
+      return '<div class="ex-options" role="group" aria-label="گزینه‌های پاسخ">' + options + '</div>';
     }
 
     if (item.type === 'tf') {
       var value = state.answers[state.index];
-      return '<div class="ex-options ex-tf" role="group" aria-label="True or false">' +
+      return '<div class="ex-options ex-tf" role="group" aria-label="درست یا نادرست">' +
         [true, false].map(function (option) {
           var on = value === option;
           return '<button type="button" class="ex-opt ex-tf-opt' + (on ? ' is-selected' : '') + '"' +
@@ -729,20 +729,20 @@
           body += '<input class="ex-input" type="text" data-ex-blank="' + index + '"' +
             ' value="' + esc(blanks[index] || '') + '"' +
             ' autocomplete="off" autocapitalize="off" spellcheck="false"' +
-            ' aria-label="Blank ' + (index + 1) + '">';
+            ' aria-label="جای خالی ' + (index + 1) + '">';
         }
       });
 
       return '<div class="ex-fill">' + body + '</div>' +
-        '<p class="ex-desc-note">Type one word or short phrase in each blank. Spelling counts.</p>';
+        '<p class="ex-desc-note" lang="fa">در هر جای خالی یک واژه یا عبارت کوتاه بنویسید. املا مهم است.</p>';
     }
 
     if (item.type === 'desc') {
       var text = typeof state.answers[state.index] === 'string' ? state.answers[state.index] : '';
-      return '<textarea class="ex-textarea" data-ex-desc rows="6" placeholder="Write your answer in English…" aria-label="Written answer">' +
+      return '<textarea class="ex-textarea" data-ex-desc rows="6" placeholder="پاسخ خود را به انگلیسی بنویسید…" aria-label="پاسخ نوشتاری">' +
         esc(text) +
       '</textarea>' +
-        '<p class="ex-desc-note">This response is saved for self-review and is not auto-scored.</p>';
+        '<p class="ex-desc-note" lang="fa">این پاسخ برای مرور خودتان ذخیره می‌شود و نمرهٔ خودکار ندارد.</p>';
     }
 
     return '';
@@ -759,9 +759,9 @@
       if (state.flags[index]) classes.push('is-flagged');
       if (answered) classes.push('is-answered');
 
-      var label = 'Question ' + (index + 1) +
-        (answered ? ', answered' : ', unanswered') +
-        (state.flags[index] ? ', flagged' : '');
+      var label = 'پرسش ' + (index + 1) +
+        (answered ? '، پاسخ‌داده' : '، بی‌پاسخ') +
+        (state.flags[index] ? '، نشان‌شده' : '');
 
       return '<button type="button" class="' + classes.join(' ') + '" data-ex-dot="' + index + '"' +
         ' aria-label="' + label + '" aria-current="' + (index === state.index ? 'true' : 'false') + '">' +
@@ -797,7 +797,7 @@
     if (flag) {
       var on = !!state.flags[state.index];
       flag.classList.toggle('is-on', on);
-      flag.innerHTML = on ? '⚑ Flagged' : '⚑ Flag for review';
+      flag.innerHTML = on ? '<span lang="fa">⚑ نشان‌شده</span>' : '<span lang="fa">⚑ نشان برای مرور</span>';
       flag.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
   }
@@ -922,11 +922,10 @@
     var missing = unansweredCount();
     if (missing > 0) {
       askConfirm(
-        'Finish this paper?',
-        'You have ' + missing + ' unanswered question' + (missing === 1 ? '' : 's') +
-          '. Unanswered items score 0.',
-        'Finish paper',
-        'Keep working',
+        'این برگه تمام شود؟',
+        'شما ' + missing + ' پرسش بی‌پاسخ دارید. پرسش‌های بی‌پاسخ نمرهٔ صفر می‌گیرند.',
+        'پایان برگه',
+        'ادامهٔ کار',
         finalizeExam
       );
       return;
@@ -985,12 +984,12 @@
     var record = recordFor(exam.id);
     var passed = result.pct >= 70;
     var message = result.pct >= 90
-      ? 'Outstanding work — you have mastered this paper.'
+      ? 'عالی بود — این برگه را کامل یاد گرفتید.'
       : result.pct >= 75
-        ? 'A strong result. Review the notes and keep going.'
+        ? 'نتیجهٔ خوبی است. یادداشت‌ها را مرور کنید و ادامه دهید.'
         : result.pct >= 50
-          ? 'A solid start. The review below shows what to practise next.'
-          : 'Keep practising. Read the notes below, then retake the paper.';
+          ? 'شروع محکمی است. مرور زیر نشان می‌دهد بعد چه چیزی را تمرین کنید.'
+          : 'به تمرین ادامه دهید. یادداشت‌های زیر را بخوانید و بعد دوباره آزمون بدهید.';
 
     var review = result.details.map(function (detail, index) {
       var item = detail.item;
@@ -1001,10 +1000,10 @@
           : 'is-wrong';
 
       var status = item.type === 'desc'
-        ? (detail.text ? 'Written response' : 'No response')
+        ? (detail.text ? 'پاسخ نوشتاری' : 'بدون پاسخ')
         : detail.correct
-          ? 'Correct'
-          : (detail.total > 1 ? detail.earned + ' / ' + detail.total + ' blanks' : 'Incorrect');
+          ? 'درست'
+          : (detail.total > 1 ? detail.earned + ' / ' + detail.total + ' جای خالی' : 'نادرست');
 
       var user = item.type === 'desc'
         ? (detail.text || '—')
@@ -1017,10 +1016,10 @@
           '<span class="exr-status">' + status + '</span>' +
         '</div>' +
         '<p class="exr-q">' + esc(item.prompt) + '</p>' +
-        '<p class="exr-answer"><b>Your answer:</b> ' + esc(user) + '</p>' +
+        '<p class="exr-answer"><b lang="fa">پاسخ شما:</b> ' + esc(user) + '</p>' +
         (item.type === 'desc'
-          ? '<p class="exr-model"><b>Model answer:</b> ' + esc(item.model) + '</p>'
-          : '<p class="exr-answer"><b>Correct answer:</b> ' + esc(correctText(item)) + '</p>') +
+          ? '<p class="exr-model"><b lang="fa">پاسخ نمونه:</b> ' + esc(item.model) + '</p>'
+          : '<p class="exr-answer"><b lang="fa">پاسخ درست:</b> ' + esc(correctText(item)) + '</p>') +
         (item.explain ? '<p class="exr-explain">' + esc(item.explain) + '</p>' : '') +
       '</article>';
     }).join('');
@@ -1030,29 +1029,29 @@
     var html = '<div class="exr">' +
       '<div class="exr-head">' +
         '<div class="exr-ring" style="--pct:' + result.pct + '">' +
-          '<b>' + result.pct + '%</b><small>score</small>' +
+          '<b>' + result.pct + '%</b><small lang="fa">نمره</small>' +
         '</div>' +
         '<div class="exr-head-copy">' +
-          '<span class="exr-kicker">Report card · ' + esc(examKicker(exam)) + '</span>' +
-          '<h2>' + esc(examTitle(exam)) + '</h2>' +
-          '<p class="exr-lead">' + message + ' You scored <b>' + result.earned + ' / ' + result.total + '</b> points' +
-            (result.written ? ' and wrote ' + result.written + ' response' + (result.written === 1 ? '' : 's') + '.' : '.') +
+          '<span class="exr-kicker" lang="fa">کارنامه · ' + esc(examKicker(exam)) + '</span>' +
+          '<h2 lang="fa" dir="rtl">' + esc(examTitle(exam)) + '</h2>' +
+          '<p class="exr-lead" lang="fa" dir="rtl">' + message + ' شما <b>' + result.earned + ' از ' + result.total + '</b> نمره گرفتید' +
+            (result.written ? ' و ' + result.written + ' پاسخ نوشتاری نوشتید.' : '.') +
           '</p>' +
           '<div class="exr-stamps">' +
-            '<span class="exr-stamp ' + (passed ? 'is-pass' : 'is-review') + '">' +
-              (passed ? 'PASSED' : 'KEEP PRACTISING') +
+            '<span class="exr-stamp ' + (passed ? 'is-pass' : 'is-review') + '" lang="fa">' +
+              (passed ? 'قبول' : 'نیاز به تمرین') +
             '</span>' +
             '<span>⏱ ' + formatTime(result.elapsed) + '</span>' +
-            '<span>' + (record ? record.attempts : 1) + ' attempt' + ((record && record.attempts > 1) ? 's' : '') + '</span>' +
+            '<span lang="fa">' + (record ? record.attempts : 1) + ' تلاش</span>' +
           '</div>' +
         '</div>' +
       '</div>' +
       '<div class="exr-actions">' +
-        '<button type="button" class="exr-primary" data-exam-retake>Retake paper <span aria-hidden="true">↻</span></button>' +
-        '<button type="button" class="exr-ghost" data-exam-back>Back to the exam hall</button>' +
-        (singleLesson ? '<button type="button" class="exr-ghost" data-exam-lesson="' + singleLesson + '">Open Lesson ' + pad(singleLesson) + ' →</button>' : '') +
+        '<button type="button" class="exr-primary" data-exam-retake lang="fa">آزمون دوباره <span aria-hidden="true">↻</span></button>' +
+        '<button type="button" class="exr-ghost" data-exam-back lang="fa">بازگشت به سالن آزمون</button>' +
+        (singleLesson ? '<button type="button" class="exr-ghost" data-exam-lesson="' + singleLesson + '" lang="fa">باز کردن درس ' + pad(singleLesson) + ' →</button>' : '') +
       '</div>' +
-      '<div class="exr-review-head"><b>Answer review</b><span>' + result.details.length + ' questions</span></div>' +
+      '<div class="exr-review-head"><b lang="fa">مرور پاسخ‌ها</b><span lang="fa">' + result.details.length + ' پرسش</span></div>' +
       '<div class="exr-review">' + review + '</div>' +
     '</div>';
 
@@ -1062,11 +1061,11 @@
       paper.scrollTop = 0;
     }
 
-    $('#examRunnerTitle').textContent = 'Report card';
+    $('#examRunnerTitle').textContent = 'کارنامه';
     $('#examRunnerKicker').textContent = examKicker(exam);
     $('#examAnswered').textContent = result.earned;
     $('#examTotalQ').textContent = result.total;
-    $('#examNavHint').textContent = 'Review your answers';
+    $('#examNavHint').textContent = 'پاسخ‌های خود را مرور کنید';
   }
 
   /* ============================================================
@@ -1151,10 +1150,10 @@
 
     if (!force && state.mode === 'exam' && hasAnyAnswer()) {
       askConfirm(
-        'Leave this exam?',
-        'Your answers are saved as a draft on this device, so you can resume this paper later.',
-        'Leave exam',
-        'Keep working',
+        'از این آزمون خارج می‌شوید؟',
+        'پاسخ‌های شما به‌صورت پیش‌نویس روی این دستگاه ذخیره می‌شود تا بعداً بتوانید برگه را ادامه دهید.',
+        'خروج از آزمون',
+        'ادامهٔ کار',
         function () {
           persistDraft();
           closeRunner(true);
@@ -1392,25 +1391,25 @@
         if (!resetArmed) {
           resetArmed = true;
           reset.classList.add('armed');
-          reset.textContent = 'Tap again to reset history';
+          reset.textContent = 'برای بازنشانی تاریخچه دوباره بزنید';
           window.clearTimeout(resetTimer);
           resetTimer = window.setTimeout(function () {
             resetArmed = false;
             reset.classList.remove('armed');
-            reset.textContent = 'Reset exam history';
+            reset.textContent = 'بازنشانی تاریخچهٔ آزمون';
           }, 3200);
           return;
         }
 
         resetArmed = false;
         reset.classList.remove('armed');
-        reset.textContent = 'Reset exam history';
+        reset.textContent = 'بازنشانی تاریخچهٔ آزمون';
         records = {};
         drafts = {};
         saveRecords();
         saveDrafts();
         render();
-        notify('Exam history cleared · تاریخ آزمون‌ها پاک شد');
+        notify('تاریخچهٔ آزمون‌ها پاک شد');
       });
     }
 

@@ -59,49 +59,56 @@
       fa: 'گفتگو',
       icon: '💬',
       accent: '#36f1cd',
-      blurb: 'Understand the dialogue, its setting, and what the speakers plan to do.'
+      blurb: 'Understand the dialogue, its setting, and what the speakers plan to do.',
+      blurbFa: 'گفت‌وگو، موقعیت آن و برنامهٔ گویندگان را درک کنید.'
     },
     words: {
       name: 'Words & Expressions',
       fa: 'واژه‌ها و عبارت‌ها',
       icon: '📚',
       accent: '#8b5cff',
-      blurb: 'Check meaning, word families, collocations, and new words in context.'
+      blurb: 'Check meaning, word families, collocations, and new words in context.',
+      blurbFa: 'معنی، خانوادهٔ واژه، همنشینی‌ها و واژه‌های تازه را در جمله بررسی کنید.'
     },
     reading: {
       name: 'Reading',
       fa: 'خواندن و درک مطلب',
       icon: '📖',
       accent: '#ff5ca8',
-      blurb: 'Main idea, details, inference, and vocabulary from the lesson text.'
+      blurb: 'Main idea, details, inference, and vocabulary from the lesson text.',
+      blurbFa: 'ایدهٔ اصلی، جزئیات، استنباط و واژه‌های متن درس.'
     },
     grammar: {
       name: 'Grammar',
       fa: 'دستور زبان',
       icon: '🧩',
       accent: '#ffd166',
-      blurb: 'Form, meaning, and accuracy with the lesson’s key structure.'
+      blurb: 'Form, meaning, and accuracy with the lesson’s key structure.',
+      blurbFa: 'شکل، معنی و دقت در ساختار کلیدی درس.'
     },
     listening: {
       name: 'Listening & Speaking',
       fa: 'شنیدن و صحبت کردن',
       icon: '🎧',
       accent: '#6cc7ff',
-      blurb: 'Hear a short script, then answer questions about plans, details, or obligations.'
+      blurb: 'Hear a short script, then answer questions about plans, details, or obligations.',
+      blurbFa: 'یک متن کوتاه را بشنوید و به پرسش‌ها دربارهٔ برنامه‌ها، جزئیات یا وظایف پاسخ دهید.'
     },
     pronunciation: {
       name: 'Pronunciation',
       fa: 'تلفظ',
       icon: '🔊',
       accent: '#ff9a76',
-      blurb: 'Intonation, stress, and the sound patterns that change meaning.'
+      blurb: 'Intonation, stress, and the sound patterns that change meaning.',
+      blurbFa: 'آهنگ، تکیه و الگوهای صوتی که معنی را تغییر می‌دهند.'
     },
     writing: {
       name: 'Writing',
       fa: 'نوشتن',
       icon: '✍️',
       accent: '#9dffb0',
-      blurb: 'Sentence building, word forms, punctuation, and a short guided response.'
+      blurb: 'Sentence building, word forms, punctuation, and a short guided response.',
+      blurbFa: 'جمله‌سازی، شکل واژه، نشانه‌گذاری و یک پاسخ کوتاه هدایت‌شده.'
     }
   };
 
@@ -116,6 +123,7 @@
       skill: 'conversation',
       minutes: 6,
       focus: 'Museum dialogue · cheetah facts · museum plans',
+      focusFa: 'گفت‌وگوی موزه · دانستنی‌های یوزپلنگ · برنامه‌های موزه',
       items: [
         mcq('Where does the conversation take place?', [
           'In a museum of nature and wildlife',
@@ -139,6 +147,7 @@
       skill: 'words',
       minutes: 6,
       focus: 'Endangered wildlife · word families · opposites',
+      focusFa: 'حیات وحش در خطر · خانوادهٔ واژه · متضادها',
       items: [
         mcq('What does “endangered” mean?', [
           'In danger of disappearing forever',
@@ -162,6 +171,7 @@
       skill: 'reading',
       minutes: 7,
       focus: 'Endangered Animals · causes · cheetah habitat',
+      focusFa: 'حیوانات در معرض خطر · علت‌ها · زیستگاه یوزپلنگ',
       items: [
         mcq('Which animal is NOT mentioned as endangered in the reading?', [
           'Horse',
@@ -185,6 +195,7 @@
       skill: 'grammar',
       minutes: 7,
       focus: 'Simple future · will / won’t · be going to',
+      focusFa: 'آیندهٔ ساده · will / won’t · be going to',
       items: [
         mcq('She ___ visit Shiraz tomorrow.', [
           'will',
@@ -208,6 +219,7 @@
       skill: 'listening',
       minutes: 7,
       focus: 'Weekend plans · waterfall · desert trip',
+      focusFa: 'برنامه‌های آخر هفته · آبشار · سفر به کویر',
       items: [
         listen(mcq('Listen: What is Alice going to visit?', [
           'A waterfall',
@@ -231,6 +243,7 @@
       skill: 'pronunciation',
       minutes: 6,
       focus: 'Falling intonation · statements · wh-questions',
+      focusFa: 'آهنگ نزولی · جمله‌های خبری · پرسش‌های wh',
       items: [
         mcq('Wh-questions usually end with…', [
           'Falling intonation ↘',
@@ -254,6 +267,7 @@
       skill: 'writing',
       minutes: 6,
       focus: 'Nouns · plurals · proper nouns · articles',
+      focusFa: 'اسم‌ها · جمع · اسم خاص · حرف تعریف',
       items: [
         mcq('Which word is a proper noun?', [
           'Damavand',
@@ -277,6 +291,7 @@
       skill: 'conversation',
       minutes: 6,
       focus: 'Observatory visit · planets · telescopes',
+      focusFa: 'بازدید رصدخانه · سیاره‌ها · تلسکوپ‌ها',
       items: [
         mcq('Where is Alireza?', [
           'At an observatory',
@@ -300,6 +315,7 @@
       skill: 'words',
       minutes: 6,
       focus: 'Blood · body words · health vocabulary',
+      focusFa: 'خون · واژه‌های بدن · واژگان سلامت',
       items: [
         mcq('“Plasma” is…', [
           'The clear yellow liquid part of blood',
@@ -323,6 +339,7 @@
       skill: 'reading',
       minutes: 7,
       focus: 'A Wonderful Liquid · plasma · blood cells',
+      focusFa: 'یک مایع شگفت‌انگیز · پلاسما · سلول‌های خون',
       items: [
         mcq('More than half of blood is…', [
           'Plasma',
@@ -346,6 +363,7 @@
       skill: 'grammar',
       minutes: 7,
       focus: 'Adjectives · comparative · superlative · as … as',
+      focusFa: 'صفت‌ها · برتر · برترین · as … as',
       items: [
         mcq('Jupiter is ___ than Mars.', [
           'bigger',
@@ -369,6 +387,7 @@
       skill: 'listening',
       minutes: 7,
       focus: 'Describing clothes · hobbies · detail questions',
+      focusFa: 'توصیف لباس · سرگرمی‌ها · پرسش‌های جزئیات',
       items: [
         listen(mcq('Listen: What did she buy?', [
           'A red dress',
@@ -396,6 +415,7 @@
       skill: 'pronunciation',
       minutes: 6,
       focus: 'Rising intonation · yes/no questions · wh-questions',
+      focusFa: 'آهنگ صعودی · پرسش‌های بله/خیر · پرسش‌های wh',
       items: [
         mcq('Yes/No questions usually end with…', [
           'Rising intonation ↗',
@@ -419,6 +439,7 @@
       skill: 'writing',
       minutes: 6,
       focus: 'Adjective order · spelling · comparison forms',
+      focusFa: 'ترتیب صفت · املا · شکل‌های مقایسه',
       items: [
         mcq('Choose the correct adjective order.', [
           'A beautiful big old red Iranian wooden table',
@@ -442,6 +463,7 @@
       skill: 'conversation',
       minutes: 6,
       focus: 'Library dialogue · Iranian scientists · discoveries',
+      focusFa: 'گفت‌وگوی کتابخانه · دانشمندان ایرانی · اکتشافات',
       items: [
         mcq('Where were Roya and Mahsa?', [
           'In the library',
@@ -465,6 +487,7 @@
       skill: 'words',
       minutes: 6,
       focus: 'Scientists · inventions · success vocabulary',
+      focusFa: 'دانشمندان · اختراعات · واژگان موفقیت',
       items: [
         mcq('“Quit” means…', [
           'Stop doing something',
@@ -488,6 +511,7 @@
       skill: 'reading',
       minutes: 7,
       focus: 'No Pain No Gain · Edison · key to success',
+      focusFa: 'نابرده رنج گنج میسر نمی‌شود · ادیسون · کلید موفقیت',
       items: [
         mcq('Where did Edison learn science?', [
           'In the library',
@@ -511,6 +535,7 @@
       skill: 'grammar',
       minutes: 7,
       focus: 'Past progressive · when / while · self pronouns',
+      focusFa: 'گذشتهٔ استمراری · when / while · ضمایر تأکیدی',
       items: [
         mcq('They ___ working when the teacher came in.', [
           'were',
@@ -534,6 +559,7 @@
       skill: 'listening',
       minutes: 7,
       focus: 'Narrating a story · interrupted actions',
+      focusFa: 'روایت داستان · کنش‌های قطع‌شده',
       items: [
         listen(mcq('Listen: What was Leila doing when a motorbike hit her?', [
           'Crossing the street',
@@ -561,6 +587,7 @@
       skill: 'pronunciation',
       minutes: 6,
       focus: 'Emphatic stress · changing meaning',
+      focusFa: 'تکیهٔ تأکیدی · تغییر معنی',
       items: [
         mcq('In “Mina’s dress is white,” stress on “white” answers…', [
           'What color is it?',
@@ -584,6 +611,7 @@
       skill: 'writing',
       minutes: 6,
       focus: 'Action and state verbs · simple vs continuous',
+      focusFa: 'فعل کنشی و حالتی · ساده در برابر استمراری',
       items: [
         mcq('Which is a state verb?', [
           'know',
@@ -611,6 +639,7 @@
       skill: 'conversation',
       minutes: 6,
       focus: 'Travel agency · destinations · Iran’s attractions',
+      focusFa: 'آژانس مسافرتی · مقصدها · جاذبه‌های ایران',
       items: [
         mcq('Where is Diego from?', [
           'Spain',
@@ -634,6 +663,7 @@
       skill: 'words',
       minutes: 6,
       focus: 'Travel documents · tourism · culture',
+      focusFa: 'مدارک سفر · گردشگری · فرهنگ',
       items: [
         mcq('“Domestic tourists” travel…', [
           'In their own country',
@@ -657,6 +687,7 @@
       skill: 'reading',
       minutes: 7,
       focus: 'Iran: A True Paradise · continents · tourism',
+      focusFa: 'ایران: بهشتی واقعی · قاره‌ها · گردشگری',
       items: [
         mcq('Which country is a four-season country?', [
           'Iran',
@@ -680,6 +711,7 @@
       skill: 'grammar',
       minutes: 7,
       focus: 'Modals · prepositions of time and place',
+      focusFa: 'افعال کمکی · حروف اضافهٔ زمان و مکان',
       items: [
         mcq('You ___ get a passport before travelling abroad.', [
           'must',
@@ -703,6 +735,7 @@
       skill: 'listening',
       minutes: 7,
       focus: 'Airport plans · obligations · permission',
+      focusFa: 'برنامه‌های فرودگاه · وظایف · اجازه',
       items: [
         listen(mcq('Listen: Where is the man going?', [
           'The airport',
@@ -726,6 +759,7 @@
       skill: 'pronunciation',
       minutes: 6,
       focus: 'Contrastive stress · either / or choices',
+      focusFa: 'تکیهٔ تقابلی · انتخاب either / or',
       items: [
         mcq('In “Do you leave on Tuesday or Thursday?”, the stress is on…', [
           'Tuesday and Thursday',
@@ -749,6 +783,7 @@
       skill: 'writing',
       minutes: 6,
       focus: 'Adverbs of manner · -ly spelling · irregular adverbs',
+      focusFa: 'قیدهای حالت · املای -ly · قیدهای بی‌قاعده',
       items: [
         mcq('The adverb of “careful” is…', [
           'carefully',
@@ -777,6 +812,7 @@
       fa: 'میان‌ترم الف',
       minutes: 18,
       focus: 'Saving Nature & Wonders of Creation · vocabulary, grammar, reading, conversation, pronunciation',
+      focusFa: 'حفاظت از طبیعت و شگفتی‌های آفرینش · واژه، دستور، خواندن، گفت‌وگو، تلفظ',
       items: [
         mcq('“Endangered” means…', [
           'In danger of disappearing forever',
@@ -822,6 +858,7 @@
       fa: 'میان‌ترم ب',
       minutes: 18,
       focus: 'The Value of Knowledge & Travel in the Earth · vocabulary, grammar, reading, conversation, pronunciation',
+      focusFa: 'ارزش دانش و سفر در زمین · واژه، دستور، خواندن، گفت‌وگو، تلفظ',
       items: [
         mcq('“Quit” means…', [
           'Stop doing something',
@@ -867,6 +904,7 @@
       fa: 'پایان‌ترم',
       minutes: 30,
       focus: 'All four lessons · 18 scored questions + 2 written responses',
+      focusFa: 'هر چهار درس · ۱۸ پرسش نمره‌دار + ۲ پاسخ نوشتاری',
       items: [
         mcq('“Endangered” means…', [
           'In danger of disappearing forever',

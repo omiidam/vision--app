@@ -13,10 +13,10 @@
       button.type = 'button';
       button.className = 'toc-item';
       button.dataset.page = String(index);
-      button.setAttribute('aria-label', 'Go to ' + section.en);
+      button.setAttribute('aria-label', 'رفتن به ' + section.fa);
       button.innerHTML =
         '<span class="toc-icon">' + section.icon + '</span>' +
-        '<span class="toc-copy"><b>' + section.en + '</b><small>' + section.fa + '</small></span>' +
+        '<span class="toc-copy"><b lang="fa">' + section.fa + '</b><small lang="en">' + section.en + '</small></span>' +
         '<span class="toc-num">' + pad(index + 1) + '</span>';
 
       button.addEventListener('click', function () {
@@ -51,7 +51,7 @@
   }
 
   function resetLabel() {
-    return 'Reset lesson ' + pad(state.lesson) + ' progress';
+    return 'بازنشانی پیشرفت درس ' + pad(state.lesson);
   }
 
   function lessonStorageKey(id) {
@@ -77,20 +77,23 @@
 
     if (reader) {
       reader.dataset.lesson = String(state.lesson);
-      reader.setAttribute('aria-label', meta.title + ' — lesson reader');
+      reader.setAttribute('aria-label', meta.fa + ' — خوانندهٔ درس');
     }
 
     var turnSheet = $('#turnSheet');
-    if (turnSheet) turnSheet.dataset.label = 'VISION 1 · LESSON ' + pad(state.lesson);
+    if (turnSheet) turnSheet.dataset.label = 'ویژن ۱ · درس ' + pad(state.lesson);
 
     var readerKicker = $('#readerKicker');
-    if (readerKicker) readerKicker.textContent = meta.kicker;
+    if (readerKicker) readerKicker.textContent = 'درس ' + pad(state.lesson) + ' · ' + meta.fa;
 
     var readerSection = $('#readerSection');
-    if (readerSection) readerSection.textContent = section.en;
+    if (readerSection) {
+      readerSection.textContent = section.fa;
+      readerSection.title = section.en;
+    }
 
     var dockSection = $('#dockSection');
-    if (dockSection) dockSection.textContent = section.en;
+    if (dockSection) dockSection.textContent = section.fa;
 
     var pageNow = $('#pageNow');
     if (pageNow) pageNow.textContent = pad(state.page + 1);
@@ -108,22 +111,24 @@
     if (next) next.disabled = state.page >= pages.length - 1;
 
     var loaderTitle = $('#loaderTitle');
-    if (loaderTitle) loaderTitle.textContent = 'Opening ' + meta.title;
+    if (loaderTitle) loaderTitle.textContent = 'در حال باز کردن ' + meta.fa;
 
     var loaderSub = $('#loaderSub');
-    if (loaderSub) loaderSub.textContent = 'Preparing ' + pages.length + ' glass pages…';
+    if (loaderSub) loaderSub.textContent = 'آماده‌سازی ' + pages.length + ' صفحهٔ شیشه‌ای…';
 
     var tocTitle = $('#tocTitle');
-    if (tocTitle) tocTitle.textContent = meta.title;
+    if (tocTitle) tocTitle.textContent = meta.fa;
 
     var tocFa = $('#tocFa');
     if (tocFa) {
-      var faDigits = { 1: '۱', 2: '۲', 3: '۳', 4: '۴' };
-      tocFa.textContent = 'درس ' + (faDigits[state.lesson] || state.lesson) + ' · ' + meta.fa;
+      /* Persian title leads above; the English lesson name is the quiet second line. */
+      tocFa.textContent = meta.title;
+      tocFa.setAttribute('lang', 'en');
+      tocFa.setAttribute('dir', 'ltr');
     }
 
     var openTocButton = $('#openToc');
-    if (openTocButton) openTocButton.setAttribute('aria-label', 'Contents for ' + meta.title);
+    if (openTocButton) openTocButton.setAttribute('aria-label', 'فهرست مطالب ' + meta.fa);
 
     var nextButton = $('#tocNextLesson');
     if (nextButton) {
@@ -131,7 +136,7 @@
       nextButton.hidden = !nextId;
       if (nextId) {
         var nextName = nextButton.querySelector('b');
-        if (nextName) nextName.textContent = LESSONS[nextId].title;
+        if (nextName) nextName.textContent = LESSONS[nextId].fa;
       }
     }
 
@@ -255,7 +260,7 @@
     if (state.frameReady) {
       sendToLesson({ type: 'goto', page: page });
       if (page > 0) {
-        showToast('Lesson ' + pad(state.lesson) + ' resumed · ' + currentSections()[page].en);
+        showToast('درس ' + pad(state.lesson) + ' ادامه یافت · ' + currentSections()[page].fa);
       }
     }
   }
@@ -293,7 +298,7 @@
     if (opts.closeToc) closeToc(false);
 
     if (!opts.silent) {
-      showToast('Lesson ' + pad(id) + ' · ' + LESSONS[id].title + ' · ' + LESSONS[id].fa);
+      showToast('درس ' + pad(id) + ' · ' + LESSONS[id].fa);
     }
 
     if (opts.open) {
@@ -381,7 +386,7 @@
     $$('.loader-retry', loader).forEach(function (button) { button.remove(); });
 
     var sub = $('#loaderSub');
-    if (sub) sub.textContent = 'Preparing the glass pages…';
+    if (sub) sub.textContent = 'آماده‌سازی صفحه‌های شیشه‌ای…';
   }
 
   function ensureFrame(force) {
@@ -400,14 +405,14 @@
 
     var meta = currentMeta();
     var loaderTitle = $('#loaderTitle');
-    if (loaderTitle) loaderTitle.textContent = 'Opening ' + meta.title;
+    if (loaderTitle) loaderTitle.textContent = 'در حال باز کردن ' + meta.fa;
     var loaderSub = $('#loaderSub');
-    if (loaderSub) loaderSub.textContent = 'Preparing ' + meta.sections.length + ' glass pages…';
+    if (loaderSub) loaderSub.textContent = 'آماده‌سازی ' + meta.sections.length + ' صفحهٔ شیشه‌ای…';
 
     frame = document.createElement('iframe');
     frame.id = 'lessonFrame';
     frame.className = 'lesson-frame';
-    frame.title = meta.title + ' · interactive lesson';
+    frame.title = meta.fa + ' · درس تعاملی';
     frame.setAttribute('allow', 'autoplay');
 
     wrap.appendChild(frame);
@@ -415,8 +420,8 @@
     try {
       frame.srcdoc = decodeLesson(state.lesson);
     } catch (error) {
-      if (loaderTitle) loaderTitle.textContent = 'The lesson could not be decoded';
-      if (loaderSub) loaderSub.textContent = 'Try reloading the page.';
+      if (loaderTitle) loaderTitle.textContent = 'درس قابل بازگشایی نبود';
+      if (loaderSub) loaderSub.textContent = 'صفحه را دوباره بارگذاری کنید.';
       return;
     }
 
@@ -445,13 +450,13 @@
 
     loader.dataset.hinted = '1';
     var sub = loader.querySelector('small');
-    if (sub) sub.textContent = 'Taking longer than usual.';
+    if (sub) sub.textContent = 'بیش از حد معمول طول کشیده است.';
 
     var retry = document.createElement('button');
     retry.type = 'button';
     retry.className = 'btn btn-ghost small loader-retry';
     retry.style.marginTop = '10px';
-    retry.textContent = 'Retry';
+    retry.textContent = 'تلاش دوباره';
     retry.addEventListener('click', retryFrame);
     loader.appendChild(retry);
   }
@@ -505,7 +510,7 @@
       updateProgressUI();
 
       if (state.readerOpen && target > 0) {
-        showToast('Lesson ' + pad(state.lesson) + ' resumed · ' + currentSections()[target].en);
+        showToast('درس ' + pad(state.lesson) + ' ادامه یافت · ' + currentSections()[target].fa);
       }
       return;
     }
@@ -537,7 +542,7 @@
         lastExamSignature = signature;
         state.exam = { score: data.score, total: total, date: Date.now() };
         updateProgressUI();
-        showToast('Lesson ' + pad(state.lesson) + ' exam saved · ' + data.score + ' / ' + total);
+        showToast('آزمون درس ' + pad(state.lesson) + ' ذخیره شد · ' + data.score + ' / ' + total);
       }
       return;
     }

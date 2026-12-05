@@ -83,9 +83,9 @@
       '<summary class="sp-branch-head">' +
         '<span class="sp-branch-node" aria-hidden="true">' + meta.animal + '</span>' +
         '<span class="sp-branch-copy">' +
-          '<span class="sp-branch-kicker">Lesson ' + pad(lesson) + ' · 15 sections</span>' +
-          '<b>' + esc(meta.title) + '</b>' +
-          '<small dir="rtl">' + esc(meta.fa) + '</small>' +
+          '<span class="sp-branch-kicker" lang="fa">درس ' + pad(lesson) + ' · ۱۵ بخش</span>' +
+          '<b lang="fa" dir="rtl">' + esc(meta.fa) + '</b>' +
+          '<small lang="en" dir="ltr">' + esc(meta.title) + '</small>' +
         '</span>' +
         '<span class="sp-branch-meter" aria-hidden="true"><i></i></span>' +
         '<span class="sp-branch-count">0/15</span>' +
@@ -104,9 +104,9 @@
       '<div class="sp-phase-head">' +
         '<span class="sp-phase-node" aria-hidden="true">' + phase.icon + '</span>' +
         '<span class="sp-phase-copy">' +
-          '<span class="sp-phase-no">Phase ' + phase.no + '</span>' +
-          '<b>' + phase.en + '</b>' +
-          '<small dir="rtl">' + phase.fa + '</small>' +
+          '<span class="sp-phase-no" lang="fa">مرحله ' + phase.no + '</span>' +
+          '<b lang="fa" dir="rtl">' + phase.fa + '</b>' +
+          '<small lang="en" dir="ltr">' + phase.en + '</small>' +
         '</span>' +
         '<span class="sp-phase-count">0/' + phase.indices.length + '</span>' +
       '</div>' +
@@ -118,18 +118,18 @@
     if (!section) return '';
     var key = sectionKey(lesson, index);
     var isDone = !!done[key];
-    var action = isDone ? 'Mark as not done' : 'Mark as done';
+    var action = isDone ? 'برداشتن علامت انجام' : 'علامت‌گذاری به‌عنوان انجام‌شده';
 
     return '<li class="sp-leaf' + (isDone ? ' is-done' : '') + '" data-sp-leaf="' + key + '">' +
       '<button type="button" class="sp-check" data-sp-check="' + key + '"' +
-        ' data-sp-name="' + esc(section.en) + ' / ' + esc(section.fa) + '"' +
+        ' data-sp-name="' + esc(section.fa) + ' / ' + esc(section.en) + '"' +
         ' aria-pressed="' + (isDone ? 'true' : 'false') + '"' +
-        ' aria-label="' + action + ': ' + esc(section.en) + ' / ' + esc(section.fa) + '"></button>' +
+        ' aria-label="' + action + ': ' + esc(section.fa) + '"></button>' +
       '<button type="button" class="sp-leaf-main" data-sp-open="' + lesson + '" data-sp-page="' + index + '">' +
         '<span class="sp-leaf-icon" aria-hidden="true">' + section.icon + '</span>' +
         '<span class="sp-leaf-copy">' +
-          '<b>' + esc(section.en) + '</b>' +
-          '<small dir="rtl">' + esc(section.fa) + '</small>' +
+          '<b lang="fa" dir="rtl">' + esc(section.fa) + '</b>' +
+          '<small lang="en" dir="ltr">' + esc(section.en) + '</small>' +
         '</span>' +
         '<span class="sp-leaf-go" aria-hidden="true">→</span>' +
       '</button>' +
@@ -144,10 +144,10 @@
     var html = '<div class="sp-root">' +
       '<span class="sp-root-icon" aria-hidden="true">🌳</span>' +
       '<span class="sp-root-copy">' +
-        '<b>Vision 1 · English learning path</b>' +
-        '<small dir="rtl">مسیر یادگیری انگلیسی · کتاب ویژن ۱</small>' +
+        '<b lang="fa" dir="rtl">مسیر یادگیری انگلیسی · کتاب ویژن ۱</b>' +
+        '<small lang="en" dir="ltr">Vision 1 · English learning path</small>' +
       '</span>' +
-      '<span class="sp-root-meta">4 lessons · 6 phases · 60 sections</span>' +
+      '<span class="sp-root-meta" lang="fa">۴ درس · ۶ مرحله · ۶۰ بخش</span>' +
     '</div><div class="sp-branches">';
 
     LESSON_IDS.forEach(function (id) {
@@ -220,8 +220,8 @@
 
     var pageMain = $('#spPageMain');
     if (pageMain) {
-      pageMain.textContent = complete + ' of ' + total + ' sections · ' +
-        completeLessons + ' of 4 lessons';
+      pageMain.textContent = complete + ' از ' + total + ' بخش · ' +
+        completeLessons + ' از ۴ درس';
     }
 
     LESSON_IDS.forEach(function (id) {
@@ -263,7 +263,7 @@
     if (!button || !tree) return;
     var branches = $$('.sp-branch', tree);
     var allOpen = branches.length > 0 && branches.every(function (branch) { return branch.open; });
-    button.textContent = allOpen ? 'Collapse all · بستن همه' : 'Expand all · باز کردن همه';
+    button.textContent = allOpen ? 'بستن همه' : 'باز کردن همه';
   }
 
   /* ============================================================
@@ -339,7 +339,7 @@
         var leaf = check.closest('.sp-leaf');
         if (leaf) leaf.classList.toggle('is-done', !!done[key]);
         check.setAttribute('aria-pressed', done[key] ? 'true' : 'false');
-        check.setAttribute('aria-label', (done[key] ? 'Mark as not done' : 'Mark as done') + ': ' + check.dataset.spName);
+        check.setAttribute('aria-label', (done[key] ? 'برداشتن علامت انجام' : 'علامت‌گذاری به‌عنوان انجام‌شده') + ': ' + check.dataset.spName);
         refresh();
         return;
       }
@@ -364,19 +364,19 @@
         if (!resetArmed) {
           resetArmed = true;
           reset.classList.add('armed');
-          reset.textContent = 'Tap again · دوباره بزنید';
+          reset.textContent = 'برای بازنشانی دوباره بزنید';
           window.clearTimeout(resetTimer);
           resetTimer = window.setTimeout(function () {
             resetArmed = false;
             reset.classList.remove('armed');
-            reset.textContent = 'Reset · بازنشانی';
+            reset.textContent = 'بازنشانی';
           }, 3200);
           return;
         }
 
         resetArmed = false;
         reset.classList.remove('armed');
-        reset.textContent = 'Reset · بازنشانی';
+        reset.textContent = 'بازنشانی';
         done = {};
         saveDone();
         $$('.sp-leaf', tree).forEach(function (leaf) {
@@ -384,11 +384,11 @@
           var check = $('.sp-check', leaf);
           if (check) {
             check.setAttribute('aria-pressed', 'false');
-            check.setAttribute('aria-label', 'Mark as done: ' + check.dataset.spName);
+            check.setAttribute('aria-label', 'علامت‌گذاری به‌عنوان انجام‌شده: ' + check.dataset.spName);
           }
         });
         refresh();
-        notify('Study plan reset · برنامه مطالعه بازنشانی شد');
+        notify('برنامهٔ مطالعه بازنشانی شد');
       }
     });
 

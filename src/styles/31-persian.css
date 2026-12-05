@@ -1,0 +1,201 @@
+/* ============================================================
+   31. Persian-first interface
+   ------------------------------------------------------------
+   The app is built for Persian-speaking learners, so interface
+   titles, subtitles and controls lead in Persian. English stays
+   as a small secondary label only where it is the thing being
+   learned (lesson and section names).
+   ============================================================ */
+
+[lang="fa"] {
+  font-family: var(--fa) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+[lang="fa"][dir="rtl"] {
+  text-align: left;
+}
+
+/* English names kept under a Persian title as a quiet second line. */
+.en-sub {
+  display: inline-block;
+  margin-top: 3px;
+  color: var(--ink-dim);
+  font-family: var(--display) !important;
+  font-size: .62em;
+  font-weight: 600;
+  letter-spacing: .015em !important;
+  text-transform: none !important;
+  direction: ltr;
+  text-align: left;
+}
+
+/* A smaller Latin line inside a Persian heading. */
+h1 > .en-sub,
+h2 > .en-sub,
+h3 > .en-sub {
+  display: block;
+  margin-top: 7px;
+  color: var(--ink-dim);
+  font-size: .34em;
+  font-weight: 600;
+  letter-spacing: .02em !important;
+}
+
+/* Persian headlines need more breathing room than the Latin ones. */
+.hero h1[lang="fa"] {
+  font-size: clamp(2.35rem, 4.6vw, 4.4rem);
+  line-height: 1.35;
+}
+
+.hero h1[lang="fa"] .grad-text {
+  padding-bottom: .02em;
+}
+
+.section-head h2[lang="fa"],
+.study-plan h2[lang="fa"],
+.exams-head h2[lang="fa"] {
+  line-height: 1.4;
+}
+
+.lock-body h3[lang="fa"],
+.study-page h2[lang="fa"],
+.sp-card-title h2[lang="fa"] {
+  line-height: 1.4;
+}
+
+/* Keep mixed Persian/Latin labels from inheriting uppercase tracking. */
+.eyebrow[lang="fa"],
+.eyebrow-2[lang="fa"],
+.sp-kicker[lang="fa"],
+.sp-page-kicker[lang="fa"],
+.edash-kicker[lang="fa"],
+.er-kicker[lang="fa"],
+.ep-kind[lang="fa"],
+.sp-root-meta[lang="fa"],
+.rd-top[lang="fa"],
+.rd-foot-note[lang="fa"],
+.rb-kicker[lang="fa"] {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* Tiny English secondary labels inside Persian study/exam cards. */
+.sp-branch-copy small[lang="en"],
+.sp-phase-copy small[lang="en"],
+.sp-leaf-copy small[lang="en"],
+.sp-root-copy small[lang="en"] {
+  font-family: var(--font) !important;
+  direction: ltr;
+  text-align: left;
+}
+
+/* Persian buttons keep their icon order even though the text is RTL. */
+.btn[lang="fa"],
+.sp-btn[lang="fa"],
+.sp-enter[lang="fa"],
+.ep-start[lang="fa"],
+.ed-start[lang="fa"],
+.exr-primary[lang="fa"],
+.exr-ghost[lang="fa"],
+.nav-cta[lang="fa"] {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* ---------- Persian-primary labels in generated lists ---------- */
+.toc-copy b[lang="fa"],
+.el-copy b[lang="fa"],
+.et-copy b[lang="fa"],
+.sp-branch-copy b[lang="fa"],
+.sp-phase-copy b[lang="fa"],
+.sp-leaf-copy b[lang="fa"],
+.rd-title[lang="fa"] {
+  font-family: var(--fa);
+  direction: rtl;
+  text-align: left;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+/* English second lines under Persian labels stay Latin and quiet. */
+.toc-copy small[lang="en"],
+.el-copy small[lang="en"],
+.et-copy small[lang="en"],
+.sp-branch-copy small[lang="en"],
+.sp-phase-copy small[lang="en"],
+.sp-leaf-copy small[lang="en"],
+.rd-fa.en-sub {
+  font-family: var(--display);
+  direction: ltr;
+  text-align: left;
+  letter-spacing: .01em;
+}
+
+.rd-fa.en-sub {
+  margin-top: 4px;
+  font-size: .72rem;
+  color: var(--ink-dim);
+}
+
+/* Persian paragraphs in exam and road-map cards. */
+.ep-desc[lang="fa"],
+.ep-focus[lang="fa"],
+.ed-focus[lang="fa"],
+.exr-lead[lang="fa"],
+.exam-note p[lang="fa"],
+.exam-note b[lang="fa"] {
+  font-family: var(--fa);
+  direction: rtl;
+  text-align: left;
+  line-height: 1.9;
+  letter-spacing: 0;
+}
+
+.exr-lead[lang="fa"] b {
+  font-family: var(--fa);
+}
+
+/* Report card heading in Persian. */
+.exr-head-copy h2[lang="fa"] {
+  font-family: var(--fa);
+  line-height: 1.45;
+}
+
+/* Question prompts stay English, but their Persian metadata does not. */
+.ex-flagged[lang="fa"],
+.ex-qtype,
+.ex-qpts,
+.ep-kind[lang="fa"],
+.ed-kicker[lang="fa"],
+.exr-kicker[lang="fa"] {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Persian status stamps should not clip. */
+.ep-stamp,
+.ed-stamp,
+.exr-stamp {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Running notes mix a Persian sentence with an English section name. */
+.resume-note[lang="fa"],
+.lock-desc[lang="fa"],
+.pl-head span[lang="fa"],
+.toc-note[lang="fa"],
+.sp-save-note[lang="fa"],
+.sp-page-intro p[lang="fa"] {
+  direction: rtl;
+  text-align: left;
+}
+
+/* The table-of-contents English second line sits under a Persian title. */
+#tocFa[lang="en"] {
+  direction: ltr;
+  text-align: left;
+  font-family: var(--display);
+}
