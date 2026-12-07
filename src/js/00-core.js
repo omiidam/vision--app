@@ -44,6 +44,7 @@
   var LESSONS = {
     1: {
       number: 1,
+      book: 1,
       title: 'Saving Nature',
       fa: 'حفاظت از طبیعت',
       kicker: 'Lesson 01 · Saving Nature',
@@ -70,6 +71,7 @@
     },
     2: {
       number: 2,
+      book: 1,
       title: 'Wonders of Creation',
       fa: 'شگفتی‌های آفرینش',
       kicker: 'Lesson 02 · Wonders of Creation',
@@ -96,6 +98,7 @@
     },
     3: {
       number: 3,
+      book: 1,
       title: 'The Value of Knowledge',
       fa: 'ارزش دانش',
       kicker: 'Lesson 03 · The Value of Knowledge',
@@ -122,6 +125,7 @@
     },
     4: {
       number: 4,
+      book: 1,
       title: 'Travel in the Earth',
       fa: 'سفر در زمین',
       kicker: 'Lesson 04 · Travel in the Earth',
@@ -145,17 +149,84 @@
         { icon: '⚠️', en: 'Common Mistakes', fa: 'اشتباهات رایج' },
         { icon: '🏆', en: 'Final Exam · 20 questions', fa: 'آزمون نهایی · ۲۰ سوال' }
       ]
+    },
+    5: {
+      number: 2,
+      book: 2,
+      title: 'Having a Healthier and Longer Life',
+      fa: 'زندگی سالم‌تر و طولانی‌تر',
+      kicker: 'Vision 2 · Lesson 02 · A Healthy Life',
+      animal: '🌿',
+      desc: 'عادت‌های سالم، خواندن دقیق، پیشوند و پسوند، زمان حال کامل، افعال چندبخشی و اسم مصدر را در یک درس کشف کنید.',
+      examTotal: 20,
+      phases: [
+        { no: '01', icon: '🌱', en: 'Warm up', fa: 'آماده‌سازی', indices: [0, 1] },
+        { no: '02', icon: '🔎', en: 'Read & discover', fa: 'خواندن و کشف', indices: [2, 3, 4, 5, 6] },
+        { no: '03', icon: '🧱', en: 'Word lab', fa: 'کارگاه واژه', indices: [7, 8] },
+        { no: '04', icon: '⏳', en: 'Grammar lab', fa: 'کارگاه دستور زبان', indices: [9, 10, 11] },
+        { no: '05', icon: '🗣️', en: 'Speak & write', fa: 'گفتن و نوشتن', indices: [12, 13, 14, 15] },
+        { no: '06', icon: '🏁', en: 'Review & prove', fa: 'مرور و سنجش', indices: [16, 17] }
+      ],
+      sections: [
+        { icon: '🌿', en: 'Having a Healthier and Longer Life', fa: 'داشتن زندگی سالم‌تر و طولانی‌تر' },
+        { icon: '🧩', en: 'Get Ready', fa: 'آماده شویم' },
+        { icon: '💬', en: 'Conversation · A healthier lifestyle', fa: 'گفتگو · سبک زندگی سالم‌تر' },
+        { icon: '📘', en: 'New Words and Expressions · A', fa: 'واژه‌ها و عبارت‌های جدید · الف' },
+        { icon: '📗', en: 'New Words and Expressions · B', fa: 'واژه‌ها و عبارت‌های جدید · ب' },
+        { icon: '📖', en: 'Reading · Having a Healthier and Longer Life', fa: 'خواندن · داشتن زندگی سالم‌تر و طولانی‌تر' },
+        { icon: '🔎', en: 'Reading Strategy · Skimming and Scanning', fa: 'راهبرد خواندن · مرور سریع و یافتن اطلاعات' },
+        { icon: '🧱', en: 'Prefixes and Suffixes', fa: 'پیشوندها و پسوندها' },
+        { icon: '💻', en: 'Technology · Two sides of the story', fa: 'فناوری · دو روی یک سکه' },
+        { icon: '⏳', en: 'Grammar · Present Perfect Tense', fa: 'دستور زبان · زمان حال کامل' },
+        { icon: '🧯', en: 'Grammar in Context · A Firefighter’s Life', fa: 'دستور زبان در متن · زندگی یک آتش‌نشان' },
+        { icon: '🔗', en: 'Phrasal Verbs', fa: 'افعال چندبخشی' },
+        { icon: '🗣️', en: 'Speaking Strategy · Talking about Past Experiences', fa: 'راهبرد گفتاری · صحبت درباره تجربه‌های گذشته' },
+        { icon: '🔊', en: 'Pronunciation · Sentence Stress', fa: 'تلفظ · تکیه جمله' },
+        { icon: '✍️', en: 'Grammar · Gerunds', fa: 'دستور زبان · اسم مصدر' },
+        { icon: '📝', en: 'Gerunds · Practice and Production', fa: 'اسم مصدر · تمرین و تولید جمله' },
+        { icon: '📚', en: 'Lesson 2 · Glossary', fa: 'واژه‌نامه درس ۲' },
+        { icon: '🏆', en: 'Final Exam · 20 Questions', fa: 'آزمون نهایی · ۲۰ سؤال' }
+      ]
     }
   };
 
-  var OPEN_LESSONS = [1, 2, 3, 4];
+  var BOOKS = {
+    1: {
+      id: 1,
+      name: 'VISION 1',
+      fa: 'ویژن ۱',
+      grade: 'دهم',
+      subtitle: 'خوانندهٔ شیشه‌ای',
+      lessons: [1, 2, 3, 4]
+    },
+    2: {
+      id: 2,
+      name: 'VISION 2',
+      fa: 'ویژن ۲',
+      grade: 'یازدهم',
+      subtitle: 'خوانندهٔ شیشه‌ای',
+      lessons: [5]
+    }
+  };
+
+  var BOOK_IDS = [1, 2];
   var LAST_LESSON_KEY = 'vision.lastLesson';
+  var BOOK_KEY = 'vision.book';
   var THEME_KEY = { aurora: 'aurora', solar: 'sunset', forest: 'forest' };
   var THEME_COLOR = { aurora: '#0b0520', solar: '#21051d', forest: '#031a17' };
 
   function lessonId(value) {
     var id = Number(value);
     return LESSONS[id] ? id : 0;
+  }
+
+  function lessonsForBook(book) {
+    var meta = BOOKS[book] || BOOKS[1];
+    return meta.lessons.slice();
+  }
+
+  function bookForLesson(id) {
+    return LESSONS[id] ? LESSONS[id].book : 1;
   }
 
   function lessonPrefix(id) {
@@ -204,13 +275,20 @@
     1: readLessonState(1),
     2: readLessonState(2),
     3: readLessonState(3),
-    4: readLessonState(4)
+    4: readLessonState(4),
+    5: readLessonState(5)
   };
+
+  var initialLesson = lessonId(store.get(LAST_LESSON_KEY, 1)) || 1;
+  var savedBook = Number(store.get(BOOK_KEY, bookForLesson(initialLesson)));
+  if (!BOOKS[savedBook]) savedBook = bookForLesson(initialLesson);
+  if (bookForLesson(initialLesson) !== savedBook) initialLesson = BOOKS[savedBook].lessons[0];
 
   var state = {
     palette: store.get('vision.palette', 'aurora'),
     lang: store.get('vision.lang', 'mix'),
-    lesson: lessonId(store.get(LAST_LESSON_KEY, 1)) || 1,
+    lesson: initialLesson,
+    book: bookForLesson(initialLesson),
     frameReady: false,
     readerOpen: false,
     tocOpen: false,
@@ -267,7 +345,48 @@
     }
   });
 
-  store.set(LAST_LESSON_KEY, state.lesson);
+  function rememberLesson(id) {
+    state.lesson = id;
+    store.set(LAST_LESSON_KEY, id);
+    store.set('vision.lastLesson.' + bookForLesson(id), id);
+  }
+
+  function setBook(value, options) {
+    var opts = options || {};
+    var book = Number(value);
+    if (!BOOKS[book] || book === state.book) return;
+
+    var previousLesson = state.lesson;
+    state.book = book;
+    store.set(BOOK_KEY, book);
+
+    var list = lessonsForBook(book);
+    var remembered = lessonId(store.get('vision.lastLesson.' + book, 0));
+    if (!remembered || bookForLesson(remembered) !== book) remembered = 0;
+
+    rememberLesson(remembered || list[0]);
+
+    var lessonChanged = state.lesson !== previousLesson;
+    if (lessonChanged) {
+      /* A preloaded frame for the previous book would otherwise keep showing
+         the wrong lesson until the reader is reopened. */
+      teardownFrame();
+      resetLoader();
+      if (state.readerOpen) ensureFrame();
+    }
+
+    buildToc();
+    updateReaderUI();
+    updateProgressUI();
+
+    document.dispatchEvent(new CustomEvent('vision:book', { detail: { book: book } }));
+
+    if (!opts.silent) {
+      showToast(BOOKS[book].fa + ' · ' + (state.readerOpen ? 'درس ' + pad(currentMeta().number) : 'کتابخانه'));
+    }
+  }
+
+  rememberLesson(state.lesson);
 
   /* ============================================================
      DOM references
@@ -391,7 +510,7 @@
     var total = 0;
     var explored = 0;
 
-    OPEN_LESSONS.forEach(function (id) {
+    lessonsForBook(state.book).forEach(function (id) {
       done += doneFor(id);
       total += LESSONS[id].sections.length;
       explored += LESSON_STATE[id].visited.size;
@@ -405,9 +524,21 @@
     };
   }
 
-  function actionLabel(id, page) {
-    return (page > 0 ? 'ادامهٔ درس ' : 'باز کردن درس ') + pad(id);
+  function lessonNo(id) {
+    return pad((LESSONS[id] || {}).number || id);
   }
+
+  function actionLabel(id, page) {
+    return (page > 0 ? 'ادامهٔ درس ' : 'باز کردن درس ') + lessonNo(id);
+  }
+
+  var CARD_IDS = {
+    1: { open: '#cardOpen', note: '#resumeNote' },
+    2: { open: '#lessonTwoOpen', note: '#resumeNote2' },
+    3: { open: '#lessonThreeOpen', note: '#resumeNote3' },
+    4: { open: '#lessonFourOpen', note: '#resumeNote4' },
+    5: { open: '#lessonFiveOpen', note: '#resumeNote5' }
+  };
 
   function updateLessonRow(id) {
     var meta = LESSONS[id];
@@ -448,11 +579,13 @@
     if (statPages) statPages.textContent = overview.total;
 
     var statLessons = $('#statLessons');
-    if (statLessons) statLessons.textContent = OPEN_LESSONS.length;
+    if (statLessons) statLessons.textContent = lessonsForBook(state.book).length;
 
     var statExams = $('#statExams');
     if (statExams) {
-      statExams.textContent = (window.VisionExamBank && window.VisionExamBank.count) || 31;
+      statExams.textContent = (window.VisionExamBank && window.VisionExamBank.countFor)
+        ? window.VisionExamBank.countFor(state.book)
+        : (state.book === 2 ? 8 : 31);
     }
 
     var tocPct = $('#tocPct');
@@ -464,48 +597,28 @@
     var tocDone = $('#tocDone');
     if (tocDone) tocDone.textContent = done + ' از ' + state.total + ' بخش کامل';
 
-    var resumeNote = $('#resumeNote');
-    if (resumeNote) {
-      var p1 = LESSON_STATE[1].page;
-      resumeNote.textContent = p1 > 0
-        ? 'ادامه از صفحهٔ ' + pad(p1 + 1) + ' · ' + LESSONS[1].sections[p1].en
-        : 'از صفحهٔ ۰۱ شروع کنید';
-    }
+    lessonsForBook(state.book).forEach(function (id) {
+      var card = CARD_IDS[id];
+      if (!card) return;
 
-    var cardOpen = $('#cardOpen');
-    if (cardOpen) {
-      var p1Label = LESSON_STATE[1].page > 0 ? 'ادامهٔ درس' : 'باز کردن درس';
-      cardOpen.innerHTML = p1Label + ' <span>→</span>';
-    }
+      var lessonPage = LESSON_STATE[id].page;
+      var note = $(card.note);
+      if (note) {
+        note.textContent = lessonPage > 0
+          ? 'ادامه از صفحهٔ ' + pad(lessonPage + 1) + ' · ' + LESSONS[id].sections[lessonPage].en
+          : 'از صفحهٔ ۰۱ شروع کنید';
+      }
 
-    var resumeNote2 = $('#resumeNote2');
-    if (resumeNote2) {
-      var p2 = LESSON_STATE[2].page;
-      resumeNote2.textContent = p2 > 0
-        ? 'ادامه از صفحهٔ ' + pad(p2 + 1) + ' · ' + LESSONS[2].sections[p2].en
-        : 'از صفحهٔ ۰۱ شروع کنید';
-    }
-
-    var resumeNote3 = $('#resumeNote3');
-    if (resumeNote3) {
-      var p3 = LESSON_STATE[3].page;
-      resumeNote3.textContent = p3 > 0
-        ? 'ادامه از صفحهٔ ' + pad(p3 + 1) + ' · ' + LESSONS[3].sections[p3].en
-        : 'از صفحهٔ ۰۱ شروع کنید';
-    }
-
-    var resumeNote4 = $('#resumeNote4');
-    if (resumeNote4) {
-      var p4 = LESSON_STATE[4].page;
-      resumeNote4.textContent = p4 > 0
-        ? 'ادامه از صفحهٔ ' + pad(p4 + 1) + ' · ' + LESSONS[4].sections[p4].en
-        : 'از صفحهٔ ۰۱ شروع کنید';
-    }
+      var open = $(card.open);
+      if (open) {
+        open.innerHTML = (lessonPage > 0 ? 'ادامهٔ درس' : 'باز کردن درس') + ' <span>→</span>';
+      }
+    });
 
     var examText = $('#examText');
     if (examText) {
-      examText.textContent = (window.VisionExamSummary && window.VisionExamSummary()) ||
-        'سالن آزمون · ۳۱ برگه';
+      examText.textContent = (window.VisionExamSummary && window.VisionExamSummary(state.book)) ||
+        'سالن آزمون · ' + (state.book === 2 ? 8 : 31) + ' برگه';
     }
 
     var openLesson = $('#openLesson');
@@ -520,32 +633,11 @@
 
     var resumeOpen = $('#resumeOpen');
     if (resumeOpen) {
-      var resumeLabel = state.page > 0 ? 'ادامهٔ درس ' + pad(state.lesson) : 'شروع درس ' + pad(state.lesson);
+      var resumeLabel = state.page > 0 ? 'ادامهٔ درس ' + lessonNo(state.lesson) : 'شروع درس ' + lessonNo(state.lesson);
       resumeOpen.innerHTML = resumeLabel + ' <span>→</span>';
     }
 
-    var lessonTwoOpen = $('#lessonTwoOpen');
-    if (lessonTwoOpen) {
-      var p2Label = LESSON_STATE[2].page > 0 ? 'ادامهٔ درس' : 'باز کردن درس';
-      lessonTwoOpen.innerHTML = p2Label + ' <span>→</span>';
-    }
-
-    var lessonThreeOpen = $('#lessonThreeOpen');
-    if (lessonThreeOpen) {
-      var p3Label = LESSON_STATE[3].page > 0 ? 'ادامهٔ درس' : 'باز کردن درس';
-      lessonThreeOpen.innerHTML = p3Label + ' <span>→</span>';
-    }
-
-    var lessonFourOpen = $('#lessonFourOpen');
-    if (lessonFourOpen) {
-      var p4Label = LESSON_STATE[4].page > 0 ? 'ادامهٔ درس' : 'باز کردن درس';
-      lessonFourOpen.innerHTML = p4Label + ' <span>→</span>';
-    }
-
-    updateLessonRow(1);
-    updateLessonRow(2);
-    updateLessonRow(3);
-    updateLessonRow(4);
+    lessonsForBook(state.book).forEach(updateLessonRow);
   }
 
   function updateTopbarState() {

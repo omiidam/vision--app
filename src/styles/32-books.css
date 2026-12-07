@@ -1,0 +1,182 @@
+/* ============================================================
+   32. Book switcher & Vision 2
+   ------------------------------------------------------------
+   The shell hosts two grades. Vision 1 keeps lessons 1–4 and
+   Vision 2 opens with Lesson 2, so every book-scoped block is
+   marked with data-book-only and toggled by the book state.
+   ============================================================ */
+
+[data-book-only][hidden] {
+  display: none !important;
+}
+
+/* ---------- Topbar switcher ---------- */
+.book-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(10, 3, 22, .42);
+}
+
+.book-seg button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 6px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-dim);
+  font: 800 .62rem/1 var(--font);
+  letter-spacing: .06em;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+}
+
+.book-seg button b {
+  font: 800 .68rem/1 var(--display);
+  letter-spacing: .04em;
+}
+
+.book-seg button small {
+  font: 700 .52rem/1 var(--fa);
+  letter-spacing: 0;
+}
+
+.book-seg button:hover {
+  color: var(--ink);
+  background: rgba(190, 255, 240, .06);
+}
+
+.book-seg button.on {
+  background: var(--grad);
+  color: var(--dark);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--a2) 26%, transparent);
+}
+
+/* ---------- Vision 2 lesson art ---------- */
+.lesson-art.l5 {
+  background:
+    radial-gradient(circle at 72% 22%, rgba(200, 255, 220, .4) 0 1px, transparent 2px),
+    radial-gradient(circle at 86% 40%, rgba(255, 240, 190, .32) 0 1px, transparent 2px),
+    linear-gradient(145deg, #06251c, #0f6247 46%, #2fa46a 76%, #c9e86a);
+}
+
+.lesson-art.l5::before {
+  content: "";
+  position: absolute;
+  right: 12%;
+  top: 12%;
+  width: 78px;
+  height: 78px;
+  border: 1px solid rgba(200, 255, 220, .36);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 13px rgba(200, 255, 220, .06),
+    0 0 30px rgba(110, 240, 170, .26);
+}
+
+/* ---------- Vision 2 card grid ---------- */
+html[data-book="2"] .lesson-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+html[data-book="2"] .lesson-card.course-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Coming soon cards ---------- */
+.lesson-card.locked {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--line) 70%, var(--a4) 30%);
+  background: linear-gradient(155deg, rgba(24, 12, 40, .5), rgba(8, 3, 18, .55));
+  cursor: pointer;
+}
+
+.lesson-card.locked .lesson-art {
+  filter: saturate(.45) brightness(.82);
+  opacity: .78;
+}
+
+.lesson-card.locked .lock-body {
+  opacity: .88;
+}
+
+.soon-badge {
+  background: rgba(10, 3, 22, .55);
+  border-color: color-mix(in srgb, var(--a4) 42%, transparent);
+  color: var(--a4);
+}
+
+.soon-badge i {
+  background: var(--a4);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--a4) 70%, transparent);
+  animation: soonPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes soonPulse {
+  0%, 100% { opacity: .45; transform: scale(.85); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* ---------- Coming soon roadmap stops ---------- */
+.map-stop.is-soon {
+  cursor: pointer;
+  opacity: .72;
+}
+
+.map-stop.is-soon .stop-dot {
+  border-style: dashed;
+  background: #f3e6bd;
+  box-shadow:
+    0 0 0 4px rgba(255, 247, 218, .4),
+    0 8px 18px rgba(80, 48, 8, .16);
+}
+
+.map-stop.is-soon .stop-no {
+  background: #7a521f;
+}
+
+.map-stop.is-soon:hover {
+  opacity: .92;
+}
+
+/* Existing V1 map is a four-stop journey; hide its legend text mismatch cleanly. */
+html[data-book="2"] .rb-legend {
+  opacity: .9;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  html[data-book="2"] .lesson-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  html[data-book="2"] .lesson-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .book-seg button {
+    padding: 5px 8px;
+  }
+
+  .book-seg button small {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .book-seg button {
+    padding: 5px 7px;
+  }
+
+  .book-seg button b {
+    font-size: .6rem;
+  }
+}

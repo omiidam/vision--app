@@ -28,11 +28,46 @@
   };
 
   var LESSON_META = {
-    1: { emoji: '🐆', title: 'Saving Nature', fa: 'حفاظت از طبیعت' },
-    2: { emoji: '🌌', title: 'Wonders of Creation', fa: 'شگفتی‌های آفرینش' },
-    3: { emoji: '💡', title: 'The Value of Knowledge', fa: 'ارزش دانش' },
-    4: { emoji: '🧭', title: 'Travel in the Earth', fa: 'سفر در زمین' }
+    1: { emoji: '🐆', title: 'Saving Nature', fa: 'حفاظت از طبیعت', number: 1 },
+    2: { emoji: '🌌', title: 'Wonders of Creation', fa: 'شگفتی‌های آفرینش', number: 2 },
+    3: { emoji: '💡', title: 'The Value of Knowledge', fa: 'ارزش دانش', number: 3 },
+    4: { emoji: '🧭', title: 'Travel in the Earth', fa: 'سفر در زمین', number: 4 },
+    5: { emoji: '🌿', title: 'Having a Healthier and Longer Life', fa: 'زندگی سالم‌تر و طولانی‌تر', number: 2 }
   };
+
+  function currentBook() {
+    return (window.BookVision && window.BookVision.getBook) ? window.BookVision.getBook() : 1;
+  }
+
+  function lessonMeta(id) {
+    var catalog = (window.BookVision && window.BookVision.lessons) || {};
+    var meta = catalog[id] || LESSON_META[id];
+    if (!meta) return { emoji: '📘', title: '', fa: '', number: id };
+    return {
+      emoji: meta.emoji || meta.animal || '📘',
+      title: meta.title || '',
+      fa: meta.fa || '',
+      number: meta.number || id
+    };
+  }
+
+  function lessonNo(id) {
+    return pad(lessonMeta(id).number);
+  }
+
+  function bookExams(book) {
+    var target = book || currentBook();
+    return EXAMS.filter(function (exam) {
+      return (exam.book || 1) === target;
+    });
+  }
+
+  function bookLessonIds() {
+    if (window.BookVision && window.BookVision.lessonsForBook) {
+      return window.BookVision.lessonsForBook(currentBook());
+    }
+    return [1, 2, 3, 4];
+  }
 
   var TYPE_LABEL = {
     mcq: 'چندگزینه‌ای',
@@ -191,8 +226,10 @@
   }
 
   function draftCount() {
+    var ids = {};
+    bookExams().forEach(function (exam) { ids[exam.id] = true; });
     return Object.keys(drafts).filter(function (id) {
-      return !!BY_ID[id];
+      return !!ids[id];
     }).length;
   }
 
@@ -202,14 +239,18 @@
   }
 
   function attemptedCount() {
+    var ids = {};
+    bookExams().forEach(function (exam) { ids[exam.id] = true; });
     return Object.keys(records).filter(function (id) {
-      return !!BY_ID[id];
+      return !!ids[id];
     }).length;
   }
 
   function averageBest() {
+    var ids = {};
+    bookExams().forEach(function (exam) { ids[exam.id] = true; });
     var values = Object.keys(records).filter(function (id) {
-      return !!BY_ID[id];
+      return !!ids[id];
     }).map(function (id) {
       return Number(records[id].bestPct) || 0;
     });
@@ -218,10 +259,12 @@
     return Math.round(total / values.length);
   }
 
-  function summary() {
+  function summary(book) {
+    var target = book || currentBook();
+    var count = EXAMS.filter(function (exam) { return (exam.book || 1) === target; }).length;
     var attempted = attemptedCount();
     var pending = draftCount();
-    return 'سالن آزمون · ' + EXAMS.length + ' برگه' +
+    return 'سالن آزمون · ' + count + ' برگه' +
       (attempted ? ' · ' + attempted + ' انجام‌شده' : '') +
       (pending ? ' · ' + pending + ' در جریان' : '');
   }
@@ -260,10 +303,11 @@
 
   function examKicker(exam) {
     if (exam.type === 'lesson') {
-      var meta = LESSON_META[exam.lesson];
-      return 'درس ' + pad(exam.lesson) + ' · ' + meta.fa;
+      var meta = lessonMeta(exam.lesson);
+      return 'درس ' + lessonNo(exam.lesson) + ' · ' + meta.fa;
     }
-    return exam.fa + ' · درس‌های ' + String(exam.lesson).replace('-', '–');
+    var covered = coveredLessons(exam.lesson).map(lessonNo);
+    return exam.fa + ' · درس' + (covered.length > 1 ? '‌های ' : ' ') + covered.join('–');
   }
 
   function examTitle(exam) {
@@ -289,7 +333,22 @@
   /* ============================================================
      Section rendering
      ============================================================ */
+  function syncBook() {
+    var ids = bookLessonIds();
+    var list = bookExams();
+    if (ids.indexOf(state.lesson) === -1) state.lesson = ids[0];
+    if (!list.some(function (exam) { return exam.type === state.type; })) {
+      state.type = list.some(function (exam) { return exam.type === 'lesson'; }) ? 'lesson' : 'final';
+    }
+    if (state.type === 'lesson' && !list.some(function (exam) {
+      return exam.type === 'lesson' && exam.lesson === state.lesson;
+    })) {
+      state.lesson = ids[0];
+    }
+  }
+
   function render() {
+    syncBook();
     renderTabs();
     renderDash();
     renderHallChrome();
@@ -302,23 +361,33 @@
     var wrap = $('#examTypeTabs');
     if (!wrap) return;
 
-    wrap.innerHTML = ['lesson', 'midterm', 'final'].map(function (type) {
+    var list = bookExams();
+    var notes = {
+      lesson: list.length + ' برگهٔ مهارت',
+      midterm: 'برگه‌های جامع',
+      final: 'برگهٔ جامع پایانی'
+    };
+
+    wrap.innerHTML = ['lesson', 'midterm', 'final'].filter(function (type) {
+      return list.some(function (exam) { return exam.type === type; });
+    }).map(function (type) {
       var meta = TYPE_META[type];
-      var count = EXAMS.filter(function (exam) { return exam.type === type; }).length;
+      var count = list.filter(function (exam) { return exam.type === type; }).length;
       var on = state.type === type;
       return '<button type="button" class="exam-tab' + (on ? ' on' : '') + '"' +
         ' data-exam-type="' + type + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '">' +
         '<span class="et-icon" aria-hidden="true">' + meta.icon + '</span>' +
         '<span class="et-copy"><b lang="fa">' + meta.fa + '</b><small lang="en">' + meta.label + '</small></span>' +
         '<span class="et-count">' + count + '</span>' +
-        '<span class="et-note" lang="fa">' + meta.note + '</span>' +
+        '<span class="et-note" lang="fa">' + notes[type] + '</span>' +
         '</button>';
     }).join('');
   }
 
   function renderDash() {
+    var total = bookExams().length;
     var attempted = attemptedCount();
-    var pct = Math.round(attempted / EXAMS.length * 100);
+    var pct = total ? Math.round(attempted / total * 100) : 0;
     var ring = $('#examRing');
     var radius = 26;
     var circumference = 2 * Math.PI * radius;
@@ -332,7 +401,7 @@
     if (pctEl) pctEl.textContent = pct + '%';
 
     var main = $('#examDashMain');
-    if (main) main.textContent = attempted + ' of ' + EXAMS.length;
+    if (main) main.textContent = attempted + ' از ' + total;
 
     var sub = $('#examDashSub');
     if (sub) {
@@ -343,16 +412,17 @@
   }
 
   function renderHallChrome() {
+    var total = bookExams().length;
     var attempted = attemptedCount();
     var pending = draftCount();
-    var pct = Math.round(attempted / EXAMS.length * 100);
+    var pct = total ? Math.round(attempted / total * 100) : 0;
 
     var pctEl = $('#hallPct');
     if (pctEl) pctEl.textContent = pct + '%';
 
     var main = $('#hallMain');
     if (main) {
-      main.textContent = attempted + ' از ' + EXAMS.length + ' برگه' +
+      main.textContent = attempted + ' از ' + total + ' برگه' +
         (pending ? ' · ' + pending + ' در جریان' : '');
     }
   }
@@ -365,15 +435,19 @@
     var parts = ['<span lang="fa">سالن آزمون</span>', '<i aria-hidden="true">›</i>', '<span lang="fa">' + meta.fa + '</span>'];
 
     if (state.type === 'lesson') {
-      var lesson = LESSON_META[state.lesson];
+      var lesson = lessonMeta(state.lesson);
       parts.push('<i aria-hidden="true">›</i>');
-      parts.push('<b lang="fa">درس ' + pad(state.lesson) + ' · ' + lesson.fa + '</b>');
+      parts.push('<b lang="fa">درس ' + lessonNo(state.lesson) + ' · ' + lesson.fa + '</b>');
     } else if (state.type === 'midterm') {
       parts.push('<i aria-hidden="true">›</i>');
-      parts.push('<b lang="fa">درس‌های ۰۱–۰۲ و ۰۳–۰۴</b>');
+      parts.push('<b lang="fa">درس‌های ' + bookLessonIds().map(function (id) {
+        return lessonNo(id);
+      }).join('–') + '</b>');
     } else {
       parts.push('<i aria-hidden="true">›</i>');
-      parts.push('<b lang="fa">درس‌های ۰۱–۰۴</b>');
+      parts.push('<b lang="fa">درس‌های ' + bookLessonIds().map(function (id) {
+        return lessonNo(id);
+      }).join('–') + '</b>');
     }
 
     wrap.innerHTML = parts.join('');
@@ -391,13 +465,13 @@
   }
 
   function renderLessonStage() {
-    var papers = EXAMS.filter(function (exam) {
+    var papers = bookExams().filter(function (exam) {
       return exam.type === 'lesson' && exam.lesson === state.lesson;
     });
 
-    var rail = [1, 2, 3, 4].map(function (id) {
-      var meta = LESSON_META[id];
-      var all = EXAMS.filter(function (exam) {
+    var rail = bookLessonIds().map(function (id) {
+      var meta = lessonMeta(id);
+      var all = bookExams().filter(function (exam) {
         return exam.type === 'lesson' && exam.lesson === id;
       });
       var done = all.filter(function (exam) { return !!recordFor(exam.id); }).length;
@@ -407,7 +481,7 @@
         ' data-exam-lesson="' + id + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '">' +
         '<span class="el-emoji" aria-hidden="true">' + meta.emoji + '</span>' +
         '<span class="el-copy"><b lang="fa">' + meta.fa + '</b><small lang="en">' + meta.title + '</small></span>' +
-        '<span class="el-count">' + done + '/7</span>' +
+        '<span class="el-count">' + done + '/' + all.length + '</span>' +
         '<span class="el-progress" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' +
         '</button>';
     }).join('');
@@ -423,7 +497,7 @@
     var draft = draftFor(exam.id);
     var status = draft ? { text: 'در جریان · ذخیره‌شده', cls: 'is-draft' } : statusFor(record);
     var bestPct = record ? Number(record.bestPct) || 0 : 0;
-    var paperNo = EXAMS.filter(function (item) {
+    var paperNo = bookExams().filter(function (item) {
       return item.type === 'lesson' && item.lesson === exam.lesson;
     }).indexOf(exam) + 1;
 
@@ -455,15 +529,17 @@
   }
 
   function renderDossierStage(type) {
-    var list = EXAMS.filter(function (exam) { return exam.type === type; });
+    var list = bookExams().filter(function (exam) { return exam.type === type; });
     var intro = type === 'midterm'
       ? '<div class="exam-note"><span class="en-icon" aria-hidden="true">🧭</span><div>' +
-          '<b lang="fa">دو ایستگاه، یک سفر.</b>' +
-          '<p lang="fa">میان‌ترم الف درس‌های ۰۱–۰۲ و میان‌ترم ب درس‌های ۰۳–۰۴ را پوشش می‌دهد. هر برگه واژه، دستور، خواندن، گفت‌وگو و تلفظ را ترکیب می‌کند.</p>' +
+          '<b lang="fa">ایستگاه‌های میانی.</b>' +
+          '<p lang="fa">برگه‌های میان‌ترم، درس‌های خوانده‌شده را با واژه، دستور، خواندن، گفت‌وگو و تلفظ ترکیب می‌کنند.</p>' +
         '</div></div>'
       : '<div class="exam-note"><span class="en-icon" aria-hidden="true">🎓</span><div>' +
           '<b lang="fa">آزمون پایانی کامل.</b>' +
-          '<p lang="fa">هر چهار درس و هر هفت مهارت، با ۱۸ پرسش نمره‌دار و ۲ پاسخ نوشتاری.</p>' +
+          '<p lang="fa">' + (currentBook() === 2
+            ? 'درس ۲ ویژن ۲ با پرسش‌های نمره‌دار و پاسخ‌های نوشتاری، همهٔ مهارت‌های درس را می‌سنجد.'
+            : 'هر چهار درس و هر هفت مهارت، با ۱۸ پرسش نمره‌دار و ۲ پاسخ نوشتاری.') + '</p>' +
         '</div></div>';
 
     return intro + '<div class="exam-dossier-grid' + (type === 'final' ? ' is-final' : '') + '">' +
@@ -479,28 +555,32 @@
     var lessons = coveredLessons(exam.lesson);
     var accent = exam.type === 'final' ? '#ffd166' : (exam.id === 'mid-b' ? '#36f1cd' : '#8b5cff');
     var sealTop = exam.type === 'final' ? 'پایان' : 'میان‌ترم';
-    var sealBig = exam.type === 'final' ? '04' : exam.title.slice(-1);
+    var sealBig = exam.type === 'final' ? lessonNo(exam.lesson) : exam.title.slice(-1);
 
     var tags = lessons.map(function (id) {
-      var meta = LESSON_META[id];
-      return '<span class="ed-tag" lang="fa">' + meta.emoji + ' درس ' + pad(id) + ' · ' + meta.fa + '</span>';
+      var meta = lessonMeta(id);
+      return '<span class="ed-tag" lang="fa">' + meta.emoji + ' درس ' + lessonNo(id) + ' · ' + meta.fa + '</span>';
     }).join('');
 
     var coverage = exam.type === 'final'
       ? '<div class="ed-coverage" aria-label="پوشش درس‌ها">' +
-          '<span lang="fa"><b>01</b> حفاظت از طبیعت</span>' +
-          '<span lang="fa"><b>02</b> شگفتی‌های آفرینش</span>' +
-          '<span lang="fa"><b>03</b> ارزش دانش</span>' +
-          '<span lang="fa"><b>04</b> سفر در زمین</span>' +
+          lessons.map(function (id) {
+            var meta = lessonMeta(id);
+            return '<span lang="fa"><b>' + lessonNo(id) + '</b> ' + meta.fa + '</span>';
+          }).join('') +
         '</div>'
       : '<p class="ed-focus" lang="fa" dir="rtl">' + esc(exam.focusFa) + '</p>';
+
+    var dossierTitle = exam.type === 'final'
+      ? (currentBook() === 2 ? 'یک درس · یک مسیر' : 'یک کتاب · چهار سفر')
+      : 'درس‌های ' + lessons.map(lessonNo).join('–');
 
     return '<article class="exam-dossier' + (wide ? ' exam-final' : '') + '" style="--ed-accent:' + accent + '">' +
       '<div class="ed-seal" aria-hidden="true"><span>' + sealTop + '</span><b>' + sealBig + '</b></div>' +
       '<div class="ed-body">' +
         '<div class="ed-top"><span class="ed-kicker" lang="fa">' + (exam.type === 'final' ? 'برگهٔ جامع' : 'برگهٔ میان‌ترم ' + sealBig) + '</span>' +
           '<span class="ed-stamp ' + status.cls + '">' + esc(status.text) + '</span></div>' +
-        '<h3 lang="fa" dir="rtl">' + (exam.type === 'final' ? 'یک کتاب · چهار سفر' : 'درس‌های ' + (exam.id === 'mid-a' ? '۰۱–۰۲' : '۰۳–۰۴')) + '</h3>' +
+        '<h3 lang="fa" dir="rtl">' + dossierTitle + '</h3>' +
         '<p class="ed-fa" dir="rtl">' + exam.fa + '</p>' +
         '<div class="ed-tags">' + tags + '</div>' +
         coverage +
@@ -522,14 +602,18 @@
   }
 
   function updateChip() {
-    window.VisionExamBank = { count: EXAMS.length };
+    window.VisionExamBank = {
+      count: EXAMS.length,
+      countFor: function (book) { return bookExams(book).length; },
+      examsFor: function (book) { return bookExams(book); }
+    };
     window.VisionExamSummary = summary;
 
     var chip = $('#examText');
     if (chip) chip.textContent = summary();
 
     var stat = $('#statExams');
-    if (stat) stat.textContent = EXAMS.length;
+    if (stat) stat.textContent = bookExams().length;
   }
 
   /* ============================================================
@@ -1049,7 +1133,7 @@
       '<div class="exr-actions">' +
         '<button type="button" class="exr-primary" data-exam-retake lang="fa">آزمون دوباره <span aria-hidden="true">↻</span></button>' +
         '<button type="button" class="exr-ghost" data-exam-back lang="fa">بازگشت به سالن آزمون</button>' +
-        (singleLesson ? '<button type="button" class="exr-ghost" data-exam-lesson="' + singleLesson + '" lang="fa">باز کردن درس ' + pad(singleLesson) + ' →</button>' : '') +
+        (singleLesson ? '<button type="button" class="exr-ghost" data-exam-lesson="' + singleLesson + '" lang="fa">باز کردن درس ' + lessonNo(singleLesson) + ' →</button>' : '') +
       '</div>' +
       '<div class="exr-review-head"><b lang="fa">مرور پاسخ‌ها</b><span lang="fa">' + result.details.length + ' پرسش</span></div>' +
       '<div class="exr-review">' + review + '</div>' +
@@ -1199,6 +1283,12 @@
      Events
      ============================================================ */
   function bind() {
+    document.addEventListener('vision:book', function () {
+      syncBook();
+      updateChip();
+      if (state.hallOpen) render();
+    });
+
     document.addEventListener('click', function (event) {
       if (event.target.closest('[data-exam-open]')) {
         event.preventDefault();
@@ -1433,6 +1523,17 @@
       if (document.visibilityState === 'hidden') persistDraft();
     });
   }
+
+  window.VisionExamHall = {
+    refresh: function () {
+      syncBook();
+      updateChip();
+      if (state.hallOpen) render();
+    },
+    countFor: function (book) { return bookExams(book).length; },
+    open: openHall,
+    close: closeHall
+  };
 
   /* ============================================================
      Boot

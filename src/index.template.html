@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-palette="aurora">
+<html lang="en" data-palette="aurora" data-book="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -25,11 +25,11 @@ __STYLES__
 <div class="spotlight" id="spotlight" aria-hidden="true"></div>
 
 <header class="topbar" id="topbar">
-  <a class="brand" href="#top" aria-label="خانهٔ کتاب ویژن ۱">
-    <span class="brand-mark">V<span>1</span></span>
+  <a class="brand" href="#top" aria-label="خانهٔ کتاب ویژن">
+    <span class="brand-mark" id="brandMark">V<span>1</span></span>
     <span class="brand-copy">
-      <b>BOOK VISION 1</b>
-      <small lang="fa">خوانندهٔ شیشه‌ای</small>
+      <b id="brandName">BOOK VISION 1</b>
+      <small lang="fa" id="brandSub">خوانندهٔ شیشه‌ای</small>
     </span>
   </a>
 
@@ -42,6 +42,10 @@ __STYLES__
   </nav>
 
   <div class="nav-actions">
+    <div class="book-seg" id="bookSeg" role="group" aria-label="انتخاب کتاب">
+      <button type="button" data-book="1" class="on" aria-pressed="true"><b>V1</b><small lang="fa">دهم</small></button>
+      <button type="button" data-book="2" aria-pressed="false"><b>V2</b><small lang="fa">یازدهم</small></button>
+    </div>
     <div class="palette" id="homePalette" role="group" aria-label="پالت رنگ">
       <button type="button" data-palette="aurora" class="on" aria-label="پالت شفق" aria-pressed="true"></button>
       <button type="button" data-palette="solar" aria-label="پالت خورشید" aria-pressed="false"></button>
@@ -54,8 +58,8 @@ __STYLES__
 <main id="top">
   <section class="hero">
     <div class="hero-copy">
-      <div class="eyebrow" lang="fa"><span class="pulse"></span> کتاب اول · درس‌های ۰۱ تا ۰۴</div>
-      <h1 lang="fa" dir="rtl">دنیا را بخوان.<br><span class="grad-text">شگفتی‌هایش را کشف کن.</span></h1>
+      <div class="eyebrow" id="heroEyebrow" lang="fa"><span class="pulse"></span> کتاب اول · درس‌های ۰۱ تا ۰۴</div>
+      <h1 id="heroTitle" lang="fa" dir="rtl">دنیا را بخوان.<br><span class="grad-text">شگفتی‌هایش را کشف کن.</span></h1>
       <div class="hero-cta">
         <button type="button" class="btn btn-primary" id="openLesson">
           <span lang="fa">شروع درس ۰۱</span> <span class="btn-arrow">↗</span>
@@ -75,20 +79,20 @@ __STYLES__
         <div class="cover">
           <span class="cover-spine"></span>
           <div class="cover-inner">
-            <div class="cover-kicker"><span lang="fa">کتاب</span><b>VISION 1</b></div>
+            <div class="cover-kicker"><span lang="fa">کتاب</span><b id="coverBook">VISION 1</b></div>
             <div class="cover-art">
-              <span class="ghost-num">1–4</span>
+              <span class="ghost-num" id="coverGhost">1–4</span>
               <span class="sun"></span>
               <span class="ring"></span>
               <span class="hill hill-a"></span>
               <span class="hill hill-b"></span>
-              <span class="animal">🐆 🌌 💡 🧭</span>
+              <span class="animal" id="coverAnimal">🐆 🌌 💡 🧭</span>
               <span class="leaf leaf-a">🍃</span>
               <span class="leaf leaf-b">🌿</span>
             </div>
-            <div class="cover-title" lang="fa" dir="rtl">خوانندهٔ<br><em>شیشه‌ای</em></div>
-            <div class="cover-fa" lang="fa">کتاب ۱ · درس ۱ تا ۴</div>
-            <div class="cover-foot"><span lang="fa">۶۰ بخش تعاملی</span><span class="barcode"></span></div>
+            <div class="cover-title" id="coverTitle" lang="fa" dir="rtl">خوانندهٔ<br><em>شیشه‌ای</em></div>
+            <div class="cover-fa" id="coverFa" lang="fa">کتاب ۱ · درس ۱ تا ۴</div>
+            <div class="cover-foot"><span lang="fa" id="coverFoot">۶۰ بخش تعاملی</span><span class="barcode"></span></div>
           </div>
         </div>
         <div class="book-pages"></div>
@@ -98,7 +102,7 @@ __STYLES__
 
       <span class="float-chip chip-a"><b>EN + فا</b> <span lang="fa">دوزبانه</span></span>
       <span class="float-chip chip-b" lang="fa">🔊 برای شنیدن بزن</span>
-      <span class="float-chip chip-c"><i>4</i> <span lang="fa">درس باز</span></span>
+      <span class="float-chip chip-c"><i id="floatLessons">4</i> <span lang="fa">درس باز</span></span>
     </div>
   </section>
 
@@ -106,7 +110,7 @@ __STYLES__
     <div class="section-head">
       <div>
         <span class="eyebrow-2" lang="fa">کتابخانه</span>
-        <h2 lang="fa" dir="rtl">سفر شما در ویژن ۱</h2>
+        <h2 id="libraryTitle" lang="fa" dir="rtl">سفر شما در ویژن ۱</h2>
       </div>
     </div>
 
@@ -128,21 +132,25 @@ __STYLES__
       </div>
 
       <div class="progress-lessons">
-        <button type="button" class="progress-lesson" data-open-lesson="1">
+        <button type="button" class="progress-lesson" data-book-only="1" data-open-lesson="1">
           <span class="pl-head"><b>01</b><span lang="fa">حفاظت از طبیعت</span><em id="plPct1">0%</em></span>
           <span class="pl-meter"><i id="plBar1"></i></span>
         </button>
-        <button type="button" class="progress-lesson" data-open-lesson="2">
+        <button type="button" class="progress-lesson" data-book-only="1" data-open-lesson="2">
           <span class="pl-head"><b>02</b><span lang="fa">شگفتی‌های آفرینش</span><em id="plPct2">0%</em></span>
           <span class="pl-meter"><i id="plBar2"></i></span>
         </button>
-        <button type="button" class="progress-lesson" data-open-lesson="3">
+        <button type="button" class="progress-lesson" data-book-only="1" data-open-lesson="3">
           <span class="pl-head"><b>03</b><span lang="fa">ارزش دانش</span><em id="plPct3">0%</em></span>
           <span class="pl-meter"><i id="plBar3"></i></span>
         </button>
-        <button type="button" class="progress-lesson" data-open-lesson="4">
+        <button type="button" class="progress-lesson" data-book-only="1" data-open-lesson="4">
           <span class="pl-head"><b>04</b><span lang="fa">سفر در زمین</span><em id="plPct4">0%</em></span>
           <span class="pl-meter"><i id="plBar4"></i></span>
+        </button>
+        <button type="button" class="progress-lesson" data-book-only="2" data-open-lesson="5">
+          <span class="pl-head"><b>02</b><span lang="fa">زندگی سالم‌تر و طولانی‌تر</span><em id="plPct5">0%</em></span>
+          <span class="pl-meter"><i id="plBar5"></i></span>
         </button>
       </div>
 
@@ -158,7 +166,7 @@ __STYLES__
     </aside>
 
     <div class="lesson-grid">
-      <article class="lesson-card course-card reveal" id="lessonOneCard" tabindex="0" role="button" aria-label="باز کردن درس 1، حفاظت از طبیعت">
+      <article class="lesson-card course-card reveal" data-book-only="1" id="lessonOneCard" tabindex="0" role="button" aria-label="باز کردن درس 1، حفاظت از طبیعت">
         <div class="lesson-art l1" aria-hidden="true">
           <span class="lock-num">01</span>
           <span class="lock-icon">🐆</span>
@@ -181,7 +189,7 @@ __STYLES__
         </div>
       </article>
 
-      <article class="lesson-card course-card reveal" id="lessonTwoCard" tabindex="0" role="button" aria-label="باز کردن درس 2، شگفتی‌های آفرینش">
+      <article class="lesson-card course-card reveal" data-book-only="1" id="lessonTwoCard" tabindex="0" role="button" aria-label="باز کردن درس 2، شگفتی‌های آفرینش">
         <div class="lesson-art l2" aria-hidden="true">
           <span class="lock-num">02</span>
           <span class="lock-icon">🌌</span>
@@ -204,7 +212,7 @@ __STYLES__
         </div>
       </article>
 
-      <article class="lesson-card course-card reveal" id="lessonThreeCard" tabindex="0" role="button" aria-label="باز کردن درس 3، ارزش دانش">
+      <article class="lesson-card course-card reveal" data-book-only="1" id="lessonThreeCard" tabindex="0" role="button" aria-label="باز کردن درس 3، ارزش دانش">
         <div class="lesson-art l3" aria-hidden="true">
           <span class="lock-num">03</span>
           <span class="lock-icon">💡</span>
@@ -227,7 +235,7 @@ __STYLES__
         </div>
       </article>
 
-      <article class="lesson-card course-card reveal" id="lessonFourCard" tabindex="0" role="button" aria-label="باز کردن درس 4، سفر در زمین">
+      <article class="lesson-card course-card reveal" data-book-only="1" id="lessonFourCard" tabindex="0" role="button" aria-label="باز کردن درس 4، سفر در زمین">
         <div class="lesson-art l4" aria-hidden="true">
           <span class="lock-num">04</span>
           <span class="lock-icon">🧭</span>
@@ -249,6 +257,92 @@ __STYLES__
           </div>
         </div>
       </article>
+
+      <article class="lesson-card course-card reveal locked" data-book-only="2" id="lessonOneSoonCard" tabindex="0" role="button" aria-label="درس ۱ ویژن ۲ به‌زودی">
+        <div class="lesson-art l1" aria-hidden="true">
+          <span class="lock-num">01</span>
+          <span class="lock-icon">🚀</span>
+          <span class="open-badge soon-badge" lang="fa"><i></i> به‌زودی</span>
+        </div>
+        <div class="lock-body">
+          <div class="pill-row">
+            <span class="pill" lang="fa">درس ۰۱</span>
+            <span class="pill">VISION 2</span>
+          </div>
+          <h3 lang="fa" dir="rtl">درس نخست ویژن ۲</h3>
+          <p class="en-sub" lang="en">Vision 2 · Lesson 1</p>
+          <p class="lock-desc" lang="fa" dir="rtl">به‌زودی با همان ساختار خواننده، نقشهٔ راه، درخت مطالعه و سالن آزمون اضافه می‌شود.</p>
+          <div class="lesson-meta"><span lang="fa">🔒 در راه</span><span lang="fa">EN + فا</span></div>
+          <div class="lesson-actions">
+            <button type="button" class="btn btn-ghost small" data-soon="1" lang="fa">به‌زودی <span>✦</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card course-card reveal" data-book-only="2" id="lessonFiveCard" tabindex="0" role="button" aria-label="باز کردن درس 2 ویژن ۲، زندگی سالم‌تر و طولانی‌تر">
+        <div class="lesson-art l5" aria-hidden="true">
+          <span class="lock-num">02</span>
+          <span class="lock-icon">🌿</span>
+          <span class="open-badge" lang="fa"><i></i> باز</span>
+        </div>
+        <div class="lock-body">
+          <div class="pill-row">
+            <span class="pill live"><i></i> <span lang="fa">در دسترس</span></span>
+            <span class="pill" lang="fa">درس ۰۲</span>
+            <span class="pill">A2–B1</span>
+          </div>
+          <h3 lang="fa" dir="rtl">زندگی سالم‌تر و طولانی‌تر</h3>
+          <p class="en-sub" lang="en">Having a Healthier and Longer Life</p>
+          <p class="lock-desc" lang="fa" dir="rtl">عادت‌های سالم، خواندن دقیق، پیشوند و پسوند، حال کامل، افعال چندبخشی و اسم مصدر را در یک درس کشف کنید.</p>
+          <div class="lesson-meta"><span lang="fa">📖 ۱۸ بخش</span><span lang="fa">🎧 صدا</span><span lang="fa">🏆 ۸ برگهٔ آزمون</span></div>
+          <div class="lesson-actions">
+            <button type="button" class="btn btn-primary small" id="lessonFiveOpen" lang="fa">باز کردن درس <span>→</span></button>
+            <span class="resume-note" id="resumeNote5" lang="fa">از صفحهٔ ۰۱ شروع کنید</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card course-card reveal locked" data-book-only="2" tabindex="0" role="button" aria-label="درس ۳ ویژن ۲ به‌زودی">
+        <div class="lesson-art l3" aria-hidden="true">
+          <span class="lock-num">03</span>
+          <span class="lock-icon">🧠</span>
+          <span class="open-badge soon-badge" lang="fa"><i></i> به‌زودی</span>
+        </div>
+        <div class="lock-body">
+          <div class="pill-row">
+            <span class="pill" lang="fa">درس ۰۳</span>
+            <span class="pill">VISION 2</span>
+          </div>
+          <h3 lang="fa" dir="rtl">درس سوم ویژن ۲</h3>
+          <p class="en-sub" lang="en">Vision 2 · Lesson 3</p>
+          <p class="lock-desc" lang="fa" dir="rtl">ایستگاه بعدی همین مسیر؛ پس از آماده‌شدن محتوا، آزمون‌ها و برنامهٔ مطالعه نیز هم‌زمان اضافه می‌شوند.</p>
+          <div class="lesson-meta"><span lang="fa">🔒 در راه</span><span lang="fa">EN + فا</span></div>
+          <div class="lesson-actions">
+            <button type="button" class="btn btn-ghost small" data-soon="3" lang="fa">به‌زودی <span>✦</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="lesson-card course-card reveal locked" data-book-only="2" tabindex="0" role="button" aria-label="درس ۴ ویژن ۲ به‌زودی">
+        <div class="lesson-art l4" aria-hidden="true">
+          <span class="lock-num">04</span>
+          <span class="lock-icon">🌍</span>
+          <span class="open-badge soon-badge" lang="fa"><i></i> به‌زودی</span>
+        </div>
+        <div class="lock-body">
+          <div class="pill-row">
+            <span class="pill" lang="fa">درس ۰۴</span>
+            <span class="pill">VISION 2</span>
+          </div>
+          <h3 lang="fa" dir="rtl">درس چهارم ویژن ۲</h3>
+          <p class="en-sub" lang="en">Vision 2 · Lesson 4</p>
+          <p class="lock-desc" lang="fa" dir="rtl">پایان مسیر ویژن ۲؛ همان تجربهٔ شیشه‌ای، همان دوزبانگی و همان پیگیری پیشرفت.</p>
+          <div class="lesson-meta"><span lang="fa">🔒 در راه</span><span lang="fa">EN + فا</span></div>
+          <div class="lesson-actions">
+            <button type="button" class="btn btn-ghost small" data-soon="4" lang="fa">به‌زودی <span>✦</span></button>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -264,9 +358,9 @@ __STYLES__
     <div class="roadmap-book reveal">
       <div class="rb-pages">
         <div class="rb-page rb-left">
-          <span class="rb-kicker" lang="fa">کتاب ویژن ۱ · اطلس درس‌ها</span>
+          <span class="rb-kicker" id="roadmapKicker" lang="fa">کتاب ویژن ۱ · اطلس درس‌ها</span>
           <h3 lang="fa" dir="rtl">مسیر</h3>
-          <p class="rb-sub" lang="fa" dir="rtl">از حفاظت از طبیعت تا سفر در زمین — هر ایستگاه یک درس کامل است.</p>
+          <p class="rb-sub" id="roadmapSub" lang="fa" dir="rtl">از حفاظت از طبیعت تا سفر در زمین — هر ایستگاه یک درس کامل است.</p>
 
           <div class="rb-map" id="roadmapMap" role="group" aria-label="نقشهٔ چهار درس کتاب ویژن ۱">
             <svg class="map-svg" viewBox="0 0 600 380" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -285,25 +379,45 @@ __STYLES__
             <span class="map-note map-start" lang="fa">شروع</span>
             <span class="map-note map-finish" lang="fa">پایان</span>
 
-            <button type="button" class="map-stop" data-roadmap-lesson="1" style="--x:10%;--y:66%" aria-controls="roadmapDetail" aria-label="درس ۱، حفاظت از طبیعت">
+            <button type="button" class="map-stop" data-book-only="1" data-roadmap-lesson="1" style="--x:10%;--y:66%" aria-controls="roadmapDetail" aria-label="درس ۱، حفاظت از طبیعت">
               <span class="stop-dot"><span class="stop-emoji">🐆</span><span class="stop-no">01</span></span>
               <span class="stop-label"><b lang="fa">حفاظت از طبیعت</b><small lang="fa">صص. ۱۵–۴۱ · ۱۵ بخش</small></span>
             </button>
 
-            <button type="button" class="map-stop" data-roadmap-lesson="2" style="--x:34%;--y:30%" aria-controls="roadmapDetail" aria-label="درس ۲، شگفتی‌های آفرینش">
+            <button type="button" class="map-stop" data-book-only="1" data-roadmap-lesson="2" style="--x:34%;--y:30%" aria-controls="roadmapDetail" aria-label="درس ۲، شگفتی‌های آفرینش">
               <span class="stop-dot"><span class="stop-emoji">🌌</span><span class="stop-no">02</span></span>
               <span class="stop-label"><b lang="fa">شگفتی‌های آفرینش</b><small lang="fa">صص. ۴۳–۶۹ · ۱۵ بخش</small></span>
             </button>
 
-            <button type="button" class="map-stop" data-roadmap-lesson="3" style="--x:58%;--y:62%" aria-controls="roadmapDetail" aria-label="درس ۳، ارزش دانش">
+            <button type="button" class="map-stop" data-book-only="1" data-roadmap-lesson="3" style="--x:58%;--y:62%" aria-controls="roadmapDetail" aria-label="درس ۳، ارزش دانش">
               <span class="stop-dot"><span class="stop-emoji">💡</span><span class="stop-no">03</span></span>
               <span class="stop-label"><b lang="fa">ارزش دانش</b><small lang="fa">صص. ۷۱–۹۵ · ۱۵ بخش</small></span>
             </button>
 
-            <button type="button" class="map-stop map-stop-end" data-roadmap-lesson="4" style="--x:80%;--y:24%" aria-controls="roadmapDetail" aria-label="درس ۴، سفر در زمین">
+            <button type="button" class="map-stop map-stop-end" data-book-only="1" data-roadmap-lesson="4" style="--x:80%;--y:24%" aria-controls="roadmapDetail" aria-label="درس ۴، سفر در زمین">
               <span class="stop-dot"><span class="stop-emoji">🧭</span><span class="stop-no">04</span></span>
               <span class="stop-label"><b lang="fa">سفر در زمین</b><small lang="fa">صص. ۹۷–۱۱۹ · ۱۵ بخش</small></span>
             </button>
+
+            <span class="map-stop is-soon" data-book-only="2" data-roadmap-soon="1" style="--x:10%;--y:66%" aria-hidden="true">
+              <span class="stop-dot"><span class="stop-emoji">🚀</span><span class="stop-no">01</span></span>
+              <span class="stop-label"><b lang="fa">به‌زودی</b><small lang="fa">درس نخست ویژن ۲</small></span>
+            </span>
+
+            <button type="button" class="map-stop" data-book-only="2" data-roadmap-lesson="5" style="--x:34%;--y:30%" aria-controls="roadmapDetail" aria-label="درس ۲، زندگی سالم‌تر و طولانی‌تر">
+              <span class="stop-dot"><span class="stop-emoji">🌿</span><span class="stop-no">02</span></span>
+              <span class="stop-label"><b lang="fa">زندگی سالم‌تر و طولانی‌تر</b><small lang="fa">درس ۲ · ۱۸ بخش</small></span>
+            </button>
+
+            <span class="map-stop is-soon" data-book-only="2" data-roadmap-soon="3" style="--x:58%;--y:62%" aria-hidden="true">
+              <span class="stop-dot"><span class="stop-emoji">🧠</span><span class="stop-no">03</span></span>
+              <span class="stop-label"><b lang="fa">به‌زودی</b><small lang="fa">درس سوم ویژن ۲</small></span>
+            </span>
+
+            <span class="map-stop is-soon map-stop-end" data-book-only="2" data-roadmap-soon="4" style="--x:80%;--y:24%" aria-hidden="true">
+              <span class="stop-dot"><span class="stop-emoji">🌍</span><span class="stop-no">04</span></span>
+              <span class="stop-label"><b lang="fa">به‌زودی</b><small lang="fa">درس چهارم ویژن ۲</small></span>
+            </span>
 
             <svg class="map-compass" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
               <circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/>
@@ -316,7 +430,7 @@ __STYLES__
           <div class="rb-legend" aria-hidden="true">
             <span lang="fa"><i class="legend-stop"></i> ایستگاه درس</span>
             <span lang="fa"><i class="legend-route"></i> مسیر خواندن</span>
-            <span class="rb-scale" lang="fa">صفحات ۱۵–۱۱۹</span>
+            <span class="rb-scale" id="roadmapScale" lang="fa">صفحات ۱۵–۱۱۹</span>
           </div>
         </div>
 
@@ -329,7 +443,7 @@ __STYLES__
     </div>
 
     <div class="rb-foot">
-      <span lang="fa">۹ گام در هر درس · ۱۵ بخش کتاب · سالن آزمون با ۳۱ برگه</span>
+      <span id="roadmapFoot" lang="fa">۹ گام در هر درس · ۱۵ بخش کتاب · سالن آزمون با ۳۱ برگه</span>
       <button type="button" data-scroll="#library" lang="fa">کاوش در کتابخانه ←</button>
     </div>
   </section>
@@ -340,12 +454,12 @@ __STYLES__
         <div class="sp-card-title">
           <span class="sp-kicker" lang="fa"><i aria-hidden="true"></i> برنامهٔ مطالعه</span>
           <h2 id="studyPlanTitle" lang="fa" dir="rtl">درخت یادگیری</h2>
-          <p lang="fa" dir="rtl"><b>از نخستین واژه‌ها تا تسلط پایانی.</b> مسیر کامل و دوزبانهٔ هر چهار درس — درخت مطالعه را باز کنید تا هر مرحله و بخش را به ترتیب ببینید.</p>
+          <p id="studyPlanDesc" lang="fa" dir="rtl"><b>از نخستین واژه‌ها تا تسلط پایانی.</b> مسیر کامل و دوزبانهٔ هر چهار درس — درخت مطالعه را باز کنید تا هر مرحله و بخش را به ترتیب ببینید.</p>
 
           <div class="sp-facts">
-            <span lang="fa"><b>۴</b> درس</span>
-            <span lang="fa"><b>۶</b> مرحله</span>
-            <span lang="fa"><b>۶۰</b> بخش</span>
+            <span lang="fa"><b id="spFactLessons">۴</b> درس</span>
+            <span lang="fa"><b id="spFactPhases">۶</b> مرحله</span>
+            <span lang="fa"><b id="spFactSections">۶۰</b> بخش</span>
             <span lang="fa"><b>EN + فا</b> دوزبانه</span>
           </div>
 
@@ -363,7 +477,7 @@ __STYLES__
           </div>
           <div class="sp-progress-copy">
             <b lang="fa"><span id="spDone">0</span> / <span id="spTotal">60</span> بخش</b>
-            <small lang="fa"><span id="spLessons">0</span> از ۴ درس کامل</small>
+            <small lang="fa"><span id="spLessons">0</span> از <span id="spLessonsTotal">۴</span> درس کامل</small>
           </div>
         </div>
       </div>
@@ -383,9 +497,9 @@ __STYLES__
         <span class="edash-kicker" lang="fa"><i aria-hidden="true"></i> دفتر پیشرفت</span>
         <h3 lang="fa" dir="rtl">سفر آزمون شما</h3>
         <div class="exam-dash-facts">
-          <span lang="fa"><b>۳۱</b> برگه</span>
+          <span lang="fa"><b id="examFactPapers">۳۱</b> برگه</span>
           <span lang="fa"><b>۷</b> مهارت</span>
-          <span lang="fa"><b>۴</b> درس</span>
+          <span lang="fa"><b id="examFactLessons">۴</b> درس</span>
           <span lang="fa"><b>EN + فا</b> پشتیبانی</span>
         </div>
         <p class="exam-save-note" lang="fa"><span aria-hidden="true">◈</span> بهترین نمرات و برگه‌های نیمه‌تمام روی این دستگاه ذخیره می‌شوند.</p>
@@ -457,8 +571,8 @@ __STYLES__
 </main>
 
 <footer class="site-footer">
-  <div class="footer-brand" lang="fa"><span class="brand-mark">V<span>1</span></span> کتاب ویژن ۱</div>
-  <p lang="fa" dir="rtl">ساخته‌شده برای کتاب ویژن ۱ · درس‌های ۱ تا ۴ · حفاظت از طبیعت، شگفتی‌های آفرینش، ارزش دانش و سفر در زمین</p>
+  <div class="footer-brand" id="footerBrand" lang="fa"><span class="brand-mark">V<span>1</span></span> کتاب ویژن ۱</div>
+  <p id="footerText" lang="fa" dir="rtl">ساخته‌شده برای کتاب ویژن ۱ · درس‌های ۱ تا ۴ · حفاظت از طبیعت، شگفتی‌های آفرینش، ارزش دانش و سفر در زمین</p>
   <div class="footer-links">
     <button type="button" id="footerOpen" lang="fa">باز کردن کتاب</button>
     <span>·</span>
@@ -478,12 +592,7 @@ __STYLES__
       <span class="reader-kicker"><i></i> <span id="readerKicker" lang="fa">درس ۰۱ · حفاظت از طبیعت</span></span>
       <strong id="readerSection" lang="fa">شروع</strong>
     </div>
-    <div class="lesson-switch reader-lesson-switch" id="readerLessonSwitch" role="group" aria-label="تغییر درس">
-      <button type="button" data-lesson-switch="1" class="on">01</button>
-      <button type="button" data-lesson-switch="2">02</button>
-      <button type="button" data-lesson-switch="3">03</button>
-      <button type="button" data-lesson-switch="4">04</button>
-    </div>
+    <div class="lesson-switch reader-lesson-switch" id="readerLessonSwitch" role="group" aria-label="تغییر درس"></div>
     <div class="reader-actions">
       <div class="seg lang-seg" id="langSeg" role="group" aria-label="زبان خواندن">
         <button type="button" data-lang="en">EN</button>
@@ -541,12 +650,7 @@ __STYLES__
 
     <div class="toc-lessons">
       <span lang="fa">درس · Lesson</span>
-      <div class="lesson-switch" id="tocLessonSwitch" role="group" aria-label="تغییر درس">
-        <button type="button" data-lesson-switch="1" class="on"><b>01</b><small lang="fa">حفاظت از طبیعت</small></button>
-        <button type="button" data-lesson-switch="2"><b>02</b><small lang="fa">شگفتی‌های آفرینش</small></button>
-        <button type="button" data-lesson-switch="3"><b>03</b><small lang="fa">ارزش دانش</small></button>
-        <button type="button" data-lesson-switch="4"><b>04</b><small lang="fa">سفر در زمین</small></button>
-      </div>
+      <div class="lesson-switch" id="tocLessonSwitch" role="group" aria-label="تغییر درس"></div>
     </div>
 
     <div class="toc-progress">
@@ -614,7 +718,7 @@ __STYLES__
     <div class="sp-page-inner">
       <div class="sp-page-intro">
         <div>
-          <span class="sp-page-eyebrow" lang="fa">۴ درس · ۶ مرحله · ۶۰ بخش · دوزبانه</span>
+          <span class="sp-page-eyebrow" id="spPageEyebrow" lang="fa">۴ درس · ۶ مرحله · ۶۰ بخش · دوزبانه</span>
           <h2 lang="fa" dir="rtl">شاخه‌ها را یکی‌یکی دنبال کنید</h2>
           <p lang="fa" dir="rtl">هر بخش را که تمام کردید علامت بزنید. برای مطالعه، روی عنوان بخش بزنید.</p>
         </div>
@@ -659,7 +763,7 @@ __STYLES__
       <div class="eh-intro">
         <div>
           <span class="eyebrow-2" lang="fa">برگهٔ خود را انتخاب کنید</span>
-          <h2 lang="fa" dir="rtl">۳۱ برگه. یک مسیر روشن.</h2>
+          <h2 id="hallTitle" lang="fa" dir="rtl">۳۱ برگه. یک مسیر روشن.</h2>
         </div>
         <p lang="fa" dir="rtl">درس‌به‌درس، میان‌ترم و پایانی. همه‌چیز همان‌طور که پیش می‌روید ذخیره می‌شود.</p>
       </div>

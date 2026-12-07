@@ -2,7 +2,6 @@
   'use strict';
 
   var STORE_KEY = 'vision.studyPlan.v1';
-  var LESSON_IDS = [1, 2, 3, 4];
 
   /* Every section of the book belongs to exactly one phase. */
   var PHASES = [
@@ -55,6 +54,25 @@
     return (window.BookVision && window.BookVision.lessons) || {};
   }
 
+  function currentBook() {
+    return (window.BookVision && window.BookVision.getBook) ? window.BookVision.getBook() : 1;
+  }
+
+  function books() {
+    return (window.BookVision && window.BookVision.books) || {};
+  }
+
+  function lessonIds() {
+    if (window.BookVision && window.BookVision.lessonsForBook) {
+      return window.BookVision.lessonsForBook(currentBook());
+    }
+    return [1, 2, 3, 4];
+  }
+
+  function phasesFor(meta) {
+    return meta && Array.isArray(meta.phases) && meta.phases.length ? meta.phases : PHASES;
+  }
+
   function notify(message) {
     if (window.BookVision && window.BookVision.showToast) {
       window.BookVision.showToast(message);
@@ -74,21 +92,21 @@
     return 'l' + lesson + '-s' + index;
   }
 
-  function branchHtml(lesson, meta) {
-    var phases = PHASES.map(function (phase) {
+  function branchHtml(lesson, meta, first) {
+    var phases = phasesFor(meta).map(function (phase) {
       return phaseHtml(lesson, meta.sections, phase);
     }).join('');
 
-    return '<details class="sp-branch" data-sp-branch="' + lesson + '"' + (lesson === 1 ? ' open' : '') + '>' +
+    return '<details class="sp-branch" data-sp-branch="' + lesson + '"' + (first ? ' open' : '') + '>' +
       '<summary class="sp-branch-head">' +
         '<span class="sp-branch-node" aria-hidden="true">' + meta.animal + '</span>' +
         '<span class="sp-branch-copy">' +
-          '<span class="sp-branch-kicker" lang="fa">درس ' + pad(lesson) + ' · ۱۵ بخش</span>' +
+          '<span class="sp-branch-kicker" lang="fa">درس ' + pad(meta.number) + ' · ' + meta.sections.length + ' بخش</span>' +
           '<b lang="fa" dir="rtl">' + esc(meta.fa) + '</b>' +
           '<small lang="en" dir="ltr">' + esc(meta.title) + '</small>' +
         '</span>' +
         '<span class="sp-branch-meter" aria-hidden="true"><i></i></span>' +
-        '<span class="sp-branch-count">0/15</span>' +
+        '<span class="sp-branch-count">0/' + meta.sections.length + '</span>' +
         '<span class="sp-branch-chevron" aria-hidden="true">▾</span>' +
       '</summary>' +
       '<div class="sp-branch-body">' + phases + '</div>' +
@@ -140,18 +158,26 @@
     tree = $('#studyPlanTree');
     if (!tree) return;
 
-    var books = lessons();
+    var catalog = lessons();
+    var list = lessonIds();
+    var metaBook = books()[currentBook()] || { fa: 'ویژن ۱', name: 'VISION 1' };
+    var firstMeta = catalog[list[0]];
+    var phases = phasesFor(firstMeta).length;
+    var sections = list.reduce(function (sum, id) {
+      return sum + (catalog[id] ? catalog[id].sections.length : 0);
+    }, 0);
+
     var html = '<div class="sp-root">' +
       '<span class="sp-root-icon" aria-hidden="true">🌳</span>' +
       '<span class="sp-root-copy">' +
-        '<b lang="fa" dir="rtl">مسیر یادگیری انگلیسی · کتاب ویژن ۱</b>' +
-        '<small lang="en" dir="ltr">Vision 1 · English learning path</small>' +
+        '<b lang="fa" dir="rtl">مسیر یادگیری انگلیسی · ' + esc(metaBook.fa) + '</b>' +
+        '<small lang="en" dir="ltr">' + esc(metaBook.name) + ' · English learning path</small>' +
       '</span>' +
-      '<span class="sp-root-meta" lang="fa">۴ درس · ۶ مرحله · ۶۰ بخش</span>' +
+      '<span class="sp-root-meta" lang="fa">' + list.length + ' درس · ' + phases + ' مرحله · ' + sections + ' بخش</span>' +
     '</div><div class="sp-branches">';
 
-    LESSON_IDS.forEach(function (id) {
-      if (books[id]) html += branchHtml(id, books[id]);
+    list.forEach(function (id, index) {
+      if (catalog[id]) html += branchHtml(id, catalog[id], index === 0);
     });
 
     html += '</div>';
@@ -164,25 +190,28 @@
      Progress
      ============================================================ */
   function totalSections() {
-    var books = lessons();
-    return LESSON_IDS.reduce(function (sum, id) {
-      return sum + (books[id] ? books[id].sections.length : 0);
+    var catalog = lessons();
+    return lessonIds().reduce(function (sum, id) {
+      return sum + (catalog[id] ? catalog[id].sections.length : 0);
     }, 0);
   }
 
   function validDoneCount() {
-    var books = lessons();
+    var catalog = lessons();
+    var ids = lessonIds();
     return Object.keys(done).filter(function (key) {
       var match = /^l(\d+)-s(\d+)$/.exec(key);
       if (!match) return false;
       var id = Number(match[1]);
       var index = Number(match[2]);
-      return !!books[id] && index >= 0 && index < books[id].sections.length;
+      if (ids.indexOf(id) === -1) return false;
+      return !!catalog[id] && index >= 0 && index < catalog[id].sections.length;
     }).length;
   }
 
   function refresh() {
-    var books = lessons();
+    var catalog = lessons();
+    var list = lessonIds();
     var total = totalSections();
     var complete = validDoneCount();
     var pct = total ? Math.round(complete / total * 100) : 0;
@@ -210,8 +239,8 @@
     var pageBar = $('#spPageBar');
     if (pageBar) pageBar.style.width = pct + '%';
 
-    var completeLessons = LESSON_IDS.filter(function (id) {
-      var meta = books[id];
+    var completeLessons = list.filter(function (id) {
+      var meta = catalog[id];
       if (!meta) return false;
       return meta.sections.every(function (section, index) {
         return !!done[sectionKey(id, index)];
@@ -221,11 +250,11 @@
     var pageMain = $('#spPageMain');
     if (pageMain) {
       pageMain.textContent = complete + ' از ' + total + ' بخش · ' +
-        completeLessons + ' از ۴ درس';
+        completeLessons + ' از ' + list.length + ' درس';
     }
 
-    LESSON_IDS.forEach(function (id) {
-      var meta = books[id];
+    list.forEach(function (id) {
+      var meta = catalog[id];
       if (!meta) return;
       var branch = $('[data-sp-branch="' + id + '"]', tree);
       if (!branch) return;
@@ -242,7 +271,7 @@
 
       branch.classList.toggle('is-complete', lessonDone === meta.sections.length);
 
-      PHASES.forEach(function (phase) {
+      phasesFor(meta).forEach(function (phase) {
         var phaseEl = $('[data-sp-phase="' + id + '-' + phase.no + '"]', branch);
         if (!phaseEl) return;
         var phaseDone = phase.indices.reduce(function (sum, index) {
@@ -377,7 +406,11 @@
         resetArmed = false;
         reset.classList.remove('armed');
         reset.textContent = 'بازنشانی';
-        done = {};
+        var active = lessonIds().map(String);
+        Object.keys(done).forEach(function (key) {
+          var match = /^l(\d+)-s(\d+)$/.exec(key);
+          if (match && active.indexOf(match[1]) !== -1) delete done[key];
+        });
         saveDone();
         $$('.sp-leaf', tree).forEach(function (leaf) {
           leaf.classList.remove('is-done');
@@ -395,6 +428,10 @@
     page.addEventListener('toggle', function (event) {
       if (event.target.classList && event.target.classList.contains('sp-branch')) updateExpandButton();
     }, true);
+
+    document.addEventListener('vision:book', function () {
+      render();
+    });
 
     window.addEventListener('pagehide', saveDone);
   }

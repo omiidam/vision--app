@@ -45,18 +45,45 @@
   }
 
   function nextLessonId() {
-    var index = OPEN_LESSONS.indexOf(state.lesson);
-    if (index === -1 || index >= OPEN_LESSONS.length - 1) return 0;
-    return OPEN_LESSONS[index + 1];
+    var list = lessonsForBook(state.book);
+    var index = list.indexOf(state.lesson);
+    if (index === -1 || index >= list.length - 1) return 0;
+    return list[index + 1];
   }
 
   function resetLabel() {
-    return 'بازنشانی پیشرفت درس ' + pad(state.lesson);
+    return 'بازنشانی پیشرفت درس ' + lessonNo(state.lesson);
   }
 
   function lessonStorageKey(id) {
     /* Each lesson keeps its own completion list. */
+    if (id === 5) return 'lesson2done';
     return id === 4 ? 'dn4' : id === 3 ? 'dn3' : id === 2 ? 'dn2' : 'dn';
+  }
+
+  function renderLessonSwitches() {
+    var list = lessonsForBook(state.book);
+
+    var compact = $('#readerLessonSwitch');
+    if (compact) {
+      compact.innerHTML = list.map(function (id) {
+        var on = id === state.lesson;
+        return '<button type="button" data-lesson-switch="' + id + '"' +
+          (on ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' +
+          lessonNo(id) + '</button>';
+      }).join('');
+    }
+
+    var full = $('#tocLessonSwitch');
+    if (full) {
+      full.innerHTML = list.map(function (id) {
+        var meta = LESSONS[id];
+        var on = id === state.lesson;
+        return '<button type="button" data-lesson-switch="' + id + '"' +
+          (on ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' +
+          '<b>' + lessonNo(id) + '</b><small lang="fa">' + meta.fa + '</small></button>';
+      }).join('');
+    }
   }
 
   /* ============================================================
@@ -77,14 +104,18 @@
 
     if (reader) {
       reader.dataset.lesson = String(state.lesson);
+      reader.dataset.book = String(state.book);
       reader.setAttribute('aria-label', meta.fa + ' — خوانندهٔ درس');
     }
 
     var turnSheet = $('#turnSheet');
-    if (turnSheet) turnSheet.dataset.label = 'ویژن ۱ · درس ' + pad(state.lesson);
+    if (turnSheet) turnSheet.dataset.label = BOOKS[state.book].name + ' · درس ' + lessonNo(state.lesson);
 
     var readerKicker = $('#readerKicker');
-    if (readerKicker) readerKicker.textContent = 'درس ' + pad(state.lesson) + ' · ' + meta.fa;
+    if (readerKicker) {
+      readerKicker.textContent = 'درس ' + lessonNo(state.lesson) + ' · ' + meta.fa;
+      readerKicker.title = BOOKS[state.book].fa + ' · ' + meta.title;
+    }
 
     var readerSection = $('#readerSection');
     if (readerSection) {
@@ -145,6 +176,7 @@
       resetButton.textContent = resetLabel();
     }
 
+    renderLessonSwitches();
     updateLessonSwitches();
     updateToc();
   }
@@ -260,13 +292,13 @@
     if (state.frameReady) {
       sendToLesson({ type: 'goto', page: page });
       if (page > 0) {
-        showToast('درس ' + pad(state.lesson) + ' ادامه یافت · ' + currentSections()[page].fa);
+        showToast('درس ' + lessonNo(state.lesson) + ' ادامه یافت · ' + currentSections()[page].fa);
       }
     }
   }
 
   function openLesson(value, page) {
-    var id = lessonId(value) || 1;
+    var id = lessonId(value) || lessonsForBook(state.book)[0];
 
     if (state.lesson !== id) {
       switchLesson(id, { silent: true, closeToc: true });
@@ -281,9 +313,11 @@
     var id = lessonId(value);
     if (!id) return;
 
+    var targetBook = bookForLesson(id);
+    if (targetBook !== state.book) setBook(targetBook, { silent: true });
+
     if (id !== state.lesson) {
-      state.lesson = id;
-      store.set(LAST_LESSON_KEY, id);
+      rememberLesson(id);
       teardownFrame();
       buildToc();
       updateReaderUI();
@@ -298,7 +332,7 @@
     if (opts.closeToc) closeToc(false);
 
     if (!opts.silent) {
-      showToast('درس ' + pad(id) + ' · ' + LESSONS[id].fa);
+      showToast('درس ' + lessonNo(id) + ' · ' + LESSONS[id].fa);
     }
 
     if (opts.open) {
@@ -510,7 +544,7 @@
       updateProgressUI();
 
       if (state.readerOpen && target > 0) {
-        showToast('درس ' + pad(state.lesson) + ' ادامه یافت · ' + currentSections()[target].fa);
+        showToast('درس ' + lessonNo(state.lesson) + ' ادامه یافت · ' + currentSections()[target].fa);
       }
       return;
     }
@@ -542,7 +576,7 @@
         lastExamSignature = signature;
         state.exam = { score: data.score, total: total, date: Date.now() };
         updateProgressUI();
-        showToast('آزمون درس ' + pad(state.lesson) + ' ذخیره شد · ' + data.score + ' / ' + total);
+        showToast('آزمون درس ' + lessonNo(state.lesson) + ' ذخیره شد · ' + data.score + ' / ' + total);
       }
       return;
     }

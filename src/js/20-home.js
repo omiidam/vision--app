@@ -23,6 +23,7 @@
   bindClick('#lessonTwoOpen', function () { openLesson(2); });
   bindClick('#lessonThreeOpen', function () { openLesson(3); });
   bindClick('#lessonFourOpen', function () { openLesson(4); });
+  bindClick('#lessonFiveOpen', function () { openLesson(5); });
   bindClick('#browseToc', openReaderToc);
 
   var examChip = $('#examChip');
@@ -67,6 +68,7 @@
   bindLessonCard('#lessonTwoCard', 2);
   bindLessonCard('#lessonThreeCard', 3);
   bindLessonCard('#lessonFourCard', 4);
+  bindLessonCard('#lessonFiveCard', 5);
 
   var nextLessonButton = $('#tocNextLesson');
   if (nextLessonButton) {
@@ -91,6 +93,12 @@
 
   /* Theme, language and lesson switches (delegated) */
   document.addEventListener('click', function (event) {
+    var bookButton = event.target.closest('.book-seg [data-book]');
+    if (bookButton) {
+      setBook(bookButton.dataset.book);
+      return;
+    }
+
     var paletteButton = event.target.closest('.palette [data-palette]');
     if (paletteButton) {
       setPalette(paletteButton.dataset.palette);
@@ -213,7 +221,7 @@
 
     updateProgressUI();
     updateToc();
-    showToast('پیشرفت درس ' + pad(state.lesson) + ' پاک شد');
+    showToast('پیشرفت درس ' + lessonNo(state.lesson) + ' پاک شد');
   }
 
   if (resetButton) {
@@ -306,41 +314,76 @@
     var lessonEl = $('#quoteLesson');
     var dots = $$('#quoteDots [data-quote]');
 
-    var QUOTES = [
-      {
-        en: 'We made from water<br>every living thing.',
-        fa: '«و هر چیز زنده‌ای را از آب پدید آوردیم»',
-        credit: 'انبیا · ۳۰',
-        lesson: 'درس ۰۱ · حفاظت از طبیعت'
-      },
-      {
-        en: 'And of Allah’s Signs of Power is<br>the creation of the heavens and the Earth.',
-        fa: '«و از نشانه‌های او آفرینش آسمان‌ها و زمین است»',
-        credit: 'روم · ۲۲',
-        lesson: 'درس ۰۲ · شگفتی‌های آفرینش'
-      },
-      {
-        en: 'Seek knowledge from<br>the cradle to the grave.',
-        fa: '«از گهواره تا گور دانش بجویید»',
-        credit: 'پیامبر اکرم (ص)',
-        lesson: 'درس ۰۳ · ارزش دانش'
-      },
-      {
-        en: 'And see how He makes<br>the first creation.',
-        fa: '«و به آفرینش نخستین بنگرید»',
-        credit: 'عنکبوت · ۲۰',
-        lesson: 'درس ۰۴ · سفر در زمین'
-      }
-    ];
+    var QUOTES_BY_BOOK = {
+      1: [
+        {
+          en: 'We made from water<br>every living thing.',
+          fa: '«و هر چیز زنده‌ای را از آب پدید آوردیم»',
+          credit: 'انبیا · ۳۰',
+          lesson: 'درس ۰۱ · حفاظت از طبیعت'
+        },
+        {
+          en: 'And of Allah’s Signs of Power is<br>the creation of the heavens and the Earth.',
+          fa: '«و از نشانه‌های او آفرینش آسمان‌ها و زمین است»',
+          credit: 'روم · ۲۲',
+          lesson: 'درس ۰۲ · شگفتی‌های آفرینش'
+        },
+        {
+          en: 'Seek knowledge from<br>the cradle to the grave.',
+          fa: '«از گهواره تا گور دانش بجویید»',
+          credit: 'پیامبر اکرم (ص)',
+          lesson: 'درس ۰۳ · ارزش دانش'
+        },
+        {
+          en: 'And see how He makes<br>the first creation.',
+          fa: '«و به آفرینش نخستین بنگرید»',
+          credit: 'عنکبوت · ۲۰',
+          lesson: 'درس ۰۴ · سفر در زمین'
+        }
+      ],
+      2: [
+        {
+          en: 'The greatest wealth<br>is health.',
+          fa: '«بزرگ‌ترین ثروت، سلامتی است»',
+          credit: 'ویرژیل',
+          lesson: 'درس ۰۲ · زندگی سالم‌تر و طولانی‌تر'
+        },
+        {
+          en: 'Laughter is the best<br>medicine for your health.',
+          fa: '«خنده بهترین دارو برای سلامتی شماست»',
+          credit: 'درس ۲ · زندگی سالم',
+          lesson: 'درس ۰۲ · زندگی سالم‌تر و طولانی‌تر'
+        }
+      ]
+    };
 
+    var quotes = QUOTES_BY_BOOK[state.book] || QUOTES_BY_BOOK[1];
+    var dotsWrap = $('#quoteDots');
     var index = 0;
     var rotateTimer = 0;
     var swapTimer = 0;
     var visible = true;
 
+    function buildDots() {
+      if (!dotsWrap) return;
+      dotsWrap.innerHTML = quotes.map(function (quote, i) {
+        return '<button type="button" data-quote="' + i + '"' +
+          (i === 0 ? ' class="on" aria-current="true"' : '') +
+          ' aria-label="نقل‌قول ' + (i + 1) + '"></button>';
+      }).join('');
+      dots = $$('#quoteDots [data-quote]');
+      dots.forEach(function (dot, d) {
+        dot.addEventListener('click', function () {
+          stop();
+          show(d);
+          start();
+        });
+      });
+    }
+
     function paint(i) {
       index = i;
-      var quote = QUOTES[i];
+      var quote = quotes[i];
       enEl.innerHTML = quote.en;
       faEl.textContent = quote.fa;
       creditEl.textContent = quote.credit;
@@ -368,7 +411,7 @@
     }
 
     function next() {
-      show((index + 1) % QUOTES.length);
+      show((index + 1) % quotes.length);
     }
 
     function start() {
@@ -381,12 +424,12 @@
       rotateTimer = 0;
     }
 
-    dots.forEach(function (dot, d) {
-      dot.addEventListener('click', function () {
-        stop();
-        show(d);
-        start();
-      });
+    document.addEventListener('vision:book', function () {
+      quotes = QUOTES_BY_BOOK[state.book] || QUOTES_BY_BOOK[1];
+      stop();
+      buildDots();
+      paint(0);
+      start();
     });
 
     section.addEventListener('mouseenter', stop);
@@ -403,6 +446,7 @@
       observer.observe(section);
     }
 
+    buildDots();
     paint(0);
     start();
   }
@@ -474,6 +518,22 @@
         ['نوشتن', 'قید', ['ساخت قیدهای -ly', 'قیدهای بی‌قاعده']],
         ['آنچه آموختید', 'مرور درس ۴']
       ]
+    },
+    {
+      id: 5,
+      pages: 'درس ۲ · ۱۸ بخش',
+      theme: 'حال کامل · پیشوند و پسوند · اسم مصدر',
+      rows: [
+        ['آماده شویم', 'مقدمهٔ درس و اهداف یادگیری'],
+        ['گفتگو', 'سبک زندگی سالم‌تر · سینا و بهزاد'],
+        ['واژه‌های تازه', 'واژه‌ها و عبارت‌های جدید · الف و ب'],
+        ['خواندن', 'زندگی سالم‌تر و طولانی‌تر', ['درک مطلب', 'مرور سریع و یافتن اطلاعات']],
+        ['دستور', 'زمان حال کامل', ['حال کامل در متن']],
+        ['واژه‌سازی', 'پیشوندها و پسوندها', ['افعال چندبخشی']],
+        ['شنیدن و صحبت کردن', 'صحبت دربارهٔ تجربه‌های گذشته'],
+        ['تلفظ و نوشتن', 'تکیهٔ جمله', ['اسم مصدر', 'تمرین اسم مصدر']],
+        ['آنچه آموختید', 'واژه‌نامه و آزمون پایانی']
+      ]
     }
   ];
 
@@ -494,7 +554,7 @@
     var map = $('#roadmapMap');
     if (!detail || !map) return;
 
-    var stops = $$('.map-stop', map);
+    var stops = $$('.map-stop[data-roadmap-lesson]', map);
     if (!stops.length) return;
 
     var current = 0;
@@ -520,7 +580,7 @@
 
       detail.innerHTML =
         '<div class="rd">' +
-          '<div class="rd-top"><span>ایستگاه ' + pad(id) + ' / ۰۴</span>' +
+          '<div class="rd-top"><span>ایستگاه ' + lessonNo(id) + ' / ' + pad(lessonsForBook(state.book).length) + '</span>' +
             '<span class="rd-pages">' + data.pages + '</span></div>' +
           '<div class="rd-head">' +
             '<span class="rd-icon" aria-hidden="true">' + meta.animal + '</span>' +
@@ -531,9 +591,11 @@
           '</div>' +
           '<p class="rd-theme">' + data.theme + '</p>' +
           '<ul class="rd-stages">' + data.rows.map(roadmapRow).join('') + '</ul>' +
-          '<p class="rd-foot-note" lang="fa">۹ گام · ۱۵ بخش کتاب · ۳۱ برگهٔ آزمون</p>' +
+          '<p class="rd-foot-note" lang="fa">۹ گام · ' + meta.sections.length + ' بخش کتاب · ' +
+            ((window.VisionExamBank && window.VisionExamBank.countFor) ? window.VisionExamBank.countFor(state.book) : (state.book === 2 ? 8 : 31)) +
+            ' برگهٔ آزمون</p>' +
           '<button type="button" class="rd-open" data-roadmap-open="' + id + '">' +
-            'باز کردن درس ' + pad(id) + ' <span>→</span></button>' +
+            'باز کردن درس ' + lessonNo(id) + ' <span>→</span></button>' +
         '</div>';
 
       if (moveFocus) stop.focus();
@@ -567,11 +629,203 @@
       openLesson(Number(button.dataset.roadmapOpen));
     });
 
+    map.addEventListener('click', function (event) {
+      var soon = event.target.closest('[data-roadmap-soon]');
+      if (!soon) return;
+      showToast('درس ' + soon.dataset.roadmapSoon + ' ویژن ۲ به‌زودی آماده می‌شود.');
+    });
+
+    document.addEventListener('vision:book', function () {
+      var nextIndex = stops.findIndex(function (stop) {
+        return bookForLesson(Number(stop.dataset.roadmapLesson)) === state.book;
+      });
+      select(nextIndex >= 0 ? nextIndex : 0);
+    });
+
     var startIndex = stops.findIndex(function (stop) {
       return Number(stop.dataset.roadmapLesson) === state.lesson;
     });
     select(startIndex >= 0 ? startIndex : 0);
   }
+
+  /* ============================================================
+     Book chrome — the landing page follows the selected grade
+     ============================================================ */
+  var BOOK_CHROME = {
+    1: {
+      brand: 'BOOK VISION 1',
+      brandSub: 'خوانندهٔ شیشه‌ای',
+      heroEyebrow: 'کتاب اول · درس‌های ۰۱ تا ۰۴',
+      heroTitle: 'دنیا را بخوان.<br><span class="grad-text">شگفتی‌هایش را کشف کن.</span>',
+      coverBook: 'VISION 1',
+      coverGhost: '1–4',
+      coverAnimal: '🐆 🌌 💡 🧭',
+      coverTitle: 'خوانندهٔ<br><em>شیشه‌ای</em>',
+      coverFa: 'کتاب ۱ · درس ۱ تا ۴',
+      coverFoot: '۶۰ بخش تعاملی',
+      libraryTitle: 'سفر شما در ویژن ۱',
+      roadmapKicker: 'کتاب ویژن ۱ · اطلس درس‌ها',
+      roadmapTitle: 'یک کتاب، چهار سفر',
+      roadmapSub: 'از حفاظت از طبیعت تا سفر در زمین — هر ایستگاه یک درس کامل است.',
+      roadmapScale: 'صفحات ۱۵–۱۱۹',
+      roadmapLabel: 'نقشهٔ چهار درس کتاب ویژن ۱',
+      studyDesc: 'مسیر کامل و دوزبانهٔ هر چهار درس — درخت مطالعه را باز کنید تا هر مرحله و بخش را به ترتیب ببینید.',
+      examTitle: '۳۱ برگه. یک مسیر روشن.',
+      browse: 'کاوش در چهار درس',
+      docTitle: 'ویژن ۱ · خوانندهٔ شیشه‌ای | کتاب انگلیسی برای فارسی‌زبانان',
+      metaDesc: 'خوانندهٔ دوزبانه و شیشه‌ای کتاب ویژن ۱ برای فارسی‌زبانان: چهار درس، شصت بخش تعاملی، صدای واژه‌ها و سی‌ویک برگهٔ آزمون.'
+    },
+    2: {
+      brand: 'BOOK VISION 2',
+      brandSub: 'پایهٔ یازدهم · خوانندهٔ شیشه‌ای',
+      heroEyebrow: 'کتاب دوم · درس ۰۲ · زندگی سالم',
+      heroTitle: 'سالم زندگی کن.<br><span class="grad-text">طولانی‌تر بمان.</span>',
+      coverBook: 'VISION 2',
+      coverGhost: '02',
+      coverAnimal: '🌿 🥗 🏃 ❤️',
+      coverTitle: 'زندگی<br><em>سالم</em>',
+      coverFa: 'کتاب ۲ · درس ۲',
+      coverFoot: '۱۸ بخش تعاملی',
+      libraryTitle: 'سفر شما در ویژن ۲',
+      roadmapKicker: 'کتاب ویژن ۲ · اطلس درس‌ها',
+      roadmapTitle: 'یک کتاب، یک سفر',
+      roadmapSub: 'درس ۲ اکنون باز است؛ ایستگاه‌های دیگر ویژن ۲ به‌زودی به مسیر اضافه می‌شوند.',
+      roadmapScale: 'درس ۲ · ۱۸ بخش',
+      roadmapLabel: 'نقشهٔ درس‌های کتاب ویژن ۲',
+      studyDesc: 'درخت مطالعهٔ درس ۲ با شش مرحلهٔ روشن، از آماده‌سازی تا سنجش پایانی — همراه با واژه‌نامه و آزمون.',
+      examTitle: '۸ برگه. یک مسیر روشن.',
+      browse: 'کاوش در درس ۲',
+      docTitle: 'ویژن ۲ · زندگی سالم‌تر و طولانی‌تر | خوانندهٔ شیشه‌ای',
+      metaDesc: 'درس ۲ کتاب ویژن ۲ پایهٔ یازدهم با هجده بخش تعاملی، واژه‌نامهٔ دوزبانه، درخت مطالعه و هشت برگهٔ آزمون.'
+    }
+  };
+
+  function applyBookChrome() {
+    var chrome = BOOK_CHROME[state.book] || BOOK_CHROME[1];
+    var book = BOOKS[state.book];
+
+    document.body.dataset.book = String(state.book);
+    document.documentElement.dataset.book = String(state.book);
+
+    $$('[data-book-only]').forEach(function (el) {
+      el.hidden = Number(el.dataset.bookOnly) !== state.book;
+    });
+
+    $$('.book-seg [data-book]').forEach(function (button) {
+      var on = Number(button.dataset.book) === state.book;
+      button.classList.toggle('on', on);
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    var brandMark = $('#brandMark');
+    if (brandMark) brandMark.innerHTML = 'V<span>' + state.book + '</span>';
+    var brandName = $('#brandName');
+    if (brandName) brandName.textContent = chrome.brand;
+    var brandSub = $('#brandSub');
+    if (brandSub) brandSub.textContent = chrome.brandSub;
+
+    var heroEyebrow = $('#heroEyebrow');
+    if (heroEyebrow) heroEyebrow.innerHTML = '<span class="pulse"></span> ' + chrome.heroEyebrow;
+    var heroTitle = $('#heroTitle');
+    if (heroTitle) heroTitle.innerHTML = chrome.heroTitle;
+    var browseToc = $('#browseToc');
+    if (browseToc) browseToc.textContent = chrome.browse;
+
+    document.title = chrome.docTitle;
+    var metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', chrome.metaDesc);
+
+    var coverBook = $('#coverBook');
+    if (coverBook) coverBook.textContent = chrome.coverBook;
+    var coverGhost = $('#coverGhost');
+    if (coverGhost) coverGhost.textContent = chrome.coverGhost;
+    var coverAnimal = $('#coverAnimal');
+    if (coverAnimal) coverAnimal.textContent = chrome.coverAnimal;
+    var coverTitle = $('#coverTitle');
+    if (coverTitle) coverTitle.innerHTML = chrome.coverTitle;
+    var coverFa = $('#coverFa');
+    if (coverFa) coverFa.textContent = chrome.coverFa;
+    var coverFoot = $('#coverFoot');
+    if (coverFoot) coverFoot.textContent = chrome.coverFoot;
+
+    var libraryTitle = $('#libraryTitle');
+    if (libraryTitle) libraryTitle.textContent = chrome.libraryTitle;
+    var roadmapKicker = $('#roadmapKicker');
+    if (roadmapKicker) roadmapKicker.textContent = chrome.roadmapKicker;
+    var roadmapTitle = $('#roadmapTitle');
+    if (roadmapTitle) roadmapTitle.textContent = chrome.roadmapTitle;
+    var roadmapSub = $('#roadmapSub');
+    if (roadmapSub) roadmapSub.textContent = chrome.roadmapSub;
+    var roadmapScale = $('#roadmapScale');
+    if (roadmapScale) roadmapScale.textContent = chrome.roadmapScale;
+    var roadmapMap = $('#roadmapMap');
+    if (roadmapMap) roadmapMap.setAttribute('aria-label', chrome.roadmapLabel);
+
+    var studyDesc = $('#studyPlanDesc');
+    if (studyDesc) studyDesc.textContent = chrome.studyDesc;
+
+    var examsTitle = $('#examsTitle');
+    if (examsTitle) examsTitle.textContent = chrome.examTitle;
+
+    var footerBrand = $('#footerBrand');
+    if (footerBrand) footerBrand.innerHTML = '<span class="brand-mark">V<span>' + state.book + '</span></span> ' + book.fa;
+
+    var footerText = $('#footerText');
+    if (footerText) {
+      footerText.textContent = state.book === 2
+        ? 'ساخته‌شده برای کتاب ویژن ۲ پایهٔ یازدهم · درس ۲: زندگی سالم‌تر و طولانی‌تر · ۱۸ بخش تعاملی'
+        : 'ساخته‌شده برای کتاب ویژن ۱ · درس‌های ۱ تا ۴ · حفاظت از طبیعت، شگفتی‌های آفرینش، ارزش دانش و سفر در زمین';
+    }
+
+    var list = lessonsForBook(state.book);
+    var sections = list.reduce(function (sum, id) { return sum + LESSONS[id].sections.length; }, 0);
+    var phaseCount = (LESSONS[list[0]] && LESSONS[list[0]].phases) ? LESSONS[list[0]].phases.length : 6;
+    var examCount = (window.VisionExamBank && window.VisionExamBank.countFor)
+      ? window.VisionExamBank.countFor(state.book)
+      : (state.book === 2 ? 8 : 31);
+
+    var statLessons = $('#statLessons');
+    if (statLessons) statLessons.textContent = list.length;
+    var statPages = $('#statPages');
+    if (statPages) statPages.textContent = sections;
+    var floatLessons = $('#floatLessons');
+    if (floatLessons) floatLessons.textContent = list.length;
+
+    var spFactLessons = $('#spFactLessons');
+    if (spFactLessons) spFactLessons.textContent = list.length;
+    var spFactPhases = $('#spFactPhases');
+    if (spFactPhases) spFactPhases.textContent = phaseCount;
+    var spFactSections = $('#spFactSections');
+    if (spFactSections) spFactSections.textContent = sections;
+    var spLessonsTotal = $('#spLessonsTotal');
+    if (spLessonsTotal) spLessonsTotal.textContent = list.length;
+    var spPageEyebrow = $('#spPageEyebrow');
+    if (spPageEyebrow) spPageEyebrow.textContent = list.length + ' درس · ' + phaseCount + ' مرحله · ' + sections + ' بخش · دوزبانه';
+
+    var examFactPapers = $('#examFactPapers');
+    if (examFactPapers) examFactPapers.textContent = examCount;
+    var examFactLessons = $('#examFactLessons');
+    if (examFactLessons) examFactLessons.textContent = list.length;
+    var hallTitle = $('#hallTitle');
+    if (hallTitle) hallTitle.textContent = examCount + ' برگه. یک مسیر روشن.';
+
+    var roadmapFoot = $('#roadmapFoot');
+    if (roadmapFoot) {
+      roadmapFoot.textContent = '۹ گام در هر درس · ' + sections + ' بخش کتاب · سالن آزمون با ' + examCount + ' برگه';
+    }
+
+    var quoteDots = $('#quoteDots');
+    if (quoteDots) {
+      quoteDots.setAttribute('aria-label', state.book === 2
+        ? 'نقل‌قول‌هایی از درس ۲ ویژن ۲'
+        : 'نقل‌قول‌هایی از درس‌های ۱ تا ۴');
+    }
+
+    if (window.VisionStudyPlan && window.VisionStudyPlan.refresh) window.VisionStudyPlan.refresh();
+    if (window.VisionExamHall && window.VisionExamHall.refresh) window.VisionExamHall.refresh();
+  }
+
+  document.addEventListener('vision:book', applyBookChrome);
 
   /* ============================================================
      Public bridge for the exam hall
@@ -580,12 +834,19 @@
     openLesson: openLesson,
     showToast: showToast,
     lessons: LESSONS,
-    pad: pad
+    books: BOOKS,
+    bookIds: BOOK_IDS,
+    pad: pad,
+    lessonNo: lessonNo,
+    getBook: function () { return state.book; },
+    lessonsForBook: lessonsForBook,
+    setBook: setBook
   };
 
   /* ============================================================
      Boot
      ============================================================ */
+  applyBookChrome();
   buildToc();
   setPalette(state.palette, { broadcast: false });
   setLang(state.lang, { broadcast: false });

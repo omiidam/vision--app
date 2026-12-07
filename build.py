@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Build the single-file Book Vision 1 reader.
+"""Build the single-file Book Vision reader.
 
-Every lesson HTML is embedded as UTF-8 base64 in one JSON payload, together
-with the shell CSS/JS. The result works from a local folder or any static host.
+Vision 1 (lessons 1–4) and Vision 2 (lesson 5) are embedded as UTF-8 base64
+in one JSON payload, together with the shell CSS/JS. The result works from a
+local folder or any static host.
 """
 
 from __future__ import annotations
@@ -22,10 +23,11 @@ OUTPUT = ROOT / "index.html"
 DEBUG_DIR = ROOT / "src"
 
 LESSONS = {
-    "1": CONTENT_DIR / "lesson-1.html",
-    "2": CONTENT_DIR / "lesson-2.html",
-    "3": CONTENT_DIR / "lesson-3.html",
-    "4": CONTENT_DIR / "lesson-4.html",
+    "1": (CONTENT_DIR / "lesson-1.html", "v1"),
+    "2": (CONTENT_DIR / "lesson-2.html", "v1"),
+    "3": (CONTENT_DIR / "lesson-3.html", "v1"),
+    "4": (CONTENT_DIR / "lesson-4.html", "v1"),
+    "5": (CONTENT_DIR / "lesson-5.html", "v2"),
 }
 
 
@@ -36,8 +38,12 @@ def read_many(directory: Path, pattern: str) -> str:
     return "\n\n".join(parts)
 
 
-def prepare_lesson(path: Path, embed_css: str, bridge_js: str) -> str:
+def prepare_lesson(path: Path, embed_css: str, bridge_js: str, theme_family: str) -> str:
     lesson = path.read_text(encoding="utf-8")
+
+    # Each book uses its own lesson theme names. Tell the bridge which family
+    # it is inside so the shell palette can be translated correctly.
+    lesson = lesson.replace("<body ", f'<body data-vision-theme="{theme_family}" ', 1)
 
     # The app is deliberately white-free. Soften the two pure-white highlights
     # in the original lessons so their glass sheen matches the new palette.
@@ -68,10 +74,10 @@ def main() -> None:
     scripts = read_many(SCRIPT_DIR, "*.js")
 
     payloads: dict[str, str] = {}
-    for number, source in LESSONS.items():
+    for number, (source, theme_family) in LESSONS.items():
         if not source.exists():
             raise SystemExit(f"Missing lesson source: {source}")
-        lesson = prepare_lesson(source, embed_css, bridge_js)
+        lesson = prepare_lesson(source, embed_css, bridge_js, theme_family)
         payloads[number] = base64.b64encode(lesson.encode("utf-8")).decode("ascii")
         debug = DEBUG_DIR / f"lesson-{number}.embedded.html"
         debug.write_text(lesson, encoding="utf-8")

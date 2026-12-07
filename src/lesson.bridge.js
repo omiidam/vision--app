@@ -42,13 +42,23 @@
   }
 
   function setTheme(value) {
-    document.body.dataset.t = value;
-    try { localStorage.setItem('th', value); } catch (e) {}
+    /* Vision 1 calls its themes sunset/forest while Vision 2 calls them
+       ocean/coral/lavender. Translate the shell palette to the local family. */
+    var family = document.body.dataset.visionTheme === 'v2';
+    var map = family
+      ? { aurora: 'ocean', solar: 'coral', forest: 'lavender', sunset: 'coral', ocean: 'ocean', coral: 'coral', lavender: 'lavender' }
+      : { aurora: '', solar: 'sunset', forest: 'forest', ocean: '', coral: 'sunset', lavender: 'forest' };
+    var local = Object.prototype.hasOwnProperty.call(map, value) ? map[value] : value;
+
+    if (local) document.body.dataset.t = local;
+    else document.body.removeAttribute('data-t');
+
+    try { localStorage.setItem('th', local || 'ocean'); } catch (e) {}
   }
 
   function resetProgress(key) {
     DN = [];
-    /* Lesson 1 stores its own progress in "dn", Lesson 2 in "dn2". */
+    /* Every lesson keeps its own completion key: dn, dn2… or lesson2done. */
     try { localStorage.removeItem(key || 'dn'); } catch (e) {}
     if (typeof rd === 'function') rd();
     if (typeof mountExam === 'function') {

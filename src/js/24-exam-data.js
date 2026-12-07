@@ -967,6 +967,318 @@
         desc('What is the key to success? Write two sentences.', 'The key to success is hard work and belief in yourself. If you never give up, you can reach your goal.'),
         desc('Why is Iran a true paradise for tourists? Write two sentences.', 'Iran is a four-season country with historical sites and amazing nature. Its people are hospitable, and there are many holy shrines to visit.')
       ]
+    },
+
+    /* ==========================================================
+       VISION 2 · LESSON 02 · A HEALTHY LIFE
+       ========================================================== */
+    {
+      id: 'v2-l2-conversation',
+      type: 'lesson',
+      book: 2,
+      lesson: 5,
+      skill: 'conversation',
+      minutes: 6,
+      focus: 'Sina and Behzad · healthy lifestyle · an invitation to Darband',
+      focusFa: 'سینا و بهزاد · سبک زندگی سالم · دعوت به دربند',
+      items: [
+        mcq('Why does Behzad call Sina?', [
+          'To invite him to Darband',
+          'To borrow a computer',
+          'To ask about a book'
+        ], 0, 'Behzad calls to invite Sina to go climbing and walking in Darband.'),
+        mcq('What does Sina usually do at home?', [
+          'He surfs the net and plays computer games',
+          'He exercises every morning',
+          'He visits his relatives'
+        ], 0, 'Sina says he surfs the net and plays computer games.'),
+        tf('Sina has seen Behzad since Norooz.', false, 'They have not seen each other since Norooz.'),
+        fill('Sina has gained ___ kilos in three months.', [['five', '5']], 'Sina says he has gained five kilos.'),
+        mcq('What does “couch potato” describe?', [
+          'A person who sits a lot and does not exercise',
+          'An active sportsperson',
+          'A person who grows vegetables'
+        ], 0, 'A couch potato is someone who spends a lot of time sitting, often watching TV.')
+      ]
+    },
+    {
+      id: 'v2-l2-words',
+      type: 'lesson',
+      book: 2,
+      lesson: 5,
+      skill: 'words',
+      minutes: 6,
+      focus: 'Health vocabulary · habits · word meaning in context',
+      focusFa: 'واژه‌های سلامت · عادت‌ها · معنی واژه در جمله',
+      items: [
+        mcq('“Rarely” means…', [
+          'Not often',
+          'Every day',
+          'Very quickly'
+        ], 0, 'Rarely means not often.'),
+        fill('To become heavier is to gain ___.', [['weight']], 'Gain weight means to become heavier.'),
+        mcq('A person who is “depressed” is…', [
+          'Unhappy and without hope',
+          'Very excited',
+          'Physically strong'
+        ], 0, 'Depressed means unhappy and without hope.'),
+        tf('A harmful habit is good for your health.', false, 'Harmful means causing damage, so it is not good for health.'),
+        mcq('Which word means “the food a person usually eats”?', [
+          'Diet',
+          'Heartbeat',
+          'Serving'
+        ], 0, 'Diet means the food that a person usually eats.')
+      ]
+    },
+    {
+      id: 'v2-l2-reading',
+      type: 'lesson',
+      book: 2,
+      lesson: 5,
+      skill: 'reading',
+      minutes: 7,
+      focus: 'Having a Healthier and Longer Life · main idea · details',
+      focusFa: 'زندگی سالم‌تر و طولانی‌تر · ایدهٔ اصلی · جزئیات',
+      items: [
+        mcq('What is the main idea of the reading?', [
+          'A healthy and long life needs a careful plan',
+          'Smoking is the only health problem',
+          'Technology is always bad'
+        ], 0, 'The text says the key point is having a plan to take care of physical and emotional health.'),
+        mcq('Which is the most important general health check?', [
+          'Measuring blood pressure and heartbeat',
+          'Buying a new phone',
+          'Watching more television'
+        ], 0, 'The text says measuring blood pressure and heartbeat is the most important thing to do.'),
+        fill('Eating junk food increases the risk of ___ attack.', [['heart']], 'Junk food increases the risk of heart attack.'),
+        tf('Recent research shows that a good social life decreases the risk of death.', true, 'This is stated in paragraph four.'),
+        mcq('According to the text, what decreases stress?', [
+          'Praying',
+          'Smoking',
+          'Sitting all day'
+        ], 0, 'The text says praying decreases stress and gives a calm, balanced life.')
+      ]
+    },
+    {
+      id: 'v2-l2-grammar',
+      type: 'lesson',
+      book: 2,
+      lesson: 5,
+      skill: 'grammar',
+      minutes: 7,
+      focus: 'Present perfect · since / for · past simple contrast',
+      focusFa: 'حال کامل · since / for · تقابل با گذشتهٔ ساده',
+      items: [
+        mcq('She ___ a letter to her teacher.', [
+          'has written',
+          'have written',
+          'has wrote'
+        ], 0, 'She + has + past participle (written).'),
+        fill('They ___ finished their homework yet.', [['haven’t', 'have not']], 'They have not / haven’t finished.'),
+        mcq('___ you ever been to Paris?', [
+          'Have',
+          'Has',
+          'Did'
+        ], 0, 'With you, use have: Have you ever been…?'),
+        fill('We have lived here ___ 2010.', [['since']], 'Since is used with a starting point: since 2010.'),
+        mcq('Which sentence uses the simple past for a finished time?', [
+          'I visited my grandparents last Friday.',
+          'I have visited my grandparents.',
+          'I have never visited my grandparents.'
+        ], 0, 'Last Friday is a finished past time, so the simple past is used.')
+      ]
+    },
+    {
+      id: 'v2-l2-listening',
+      type: 'lesson',
+      book: 2,
+      lesson: 5,
+      skill: 'listening',
+      minutes: 7,
+      focus: 'A short health story · present perfect experiences',
+      focusFa: 'یک داستان کوتاه سلامت · تجربه‌های حال کامل',
+      items: [
+        listen(mcq('How long has Neda lived in Tehran?', [
+          'For ten years',
+          'For two years',
+          'Since last week'
+        ], 0, 'Neda says she has lived in Tehran for ten years.'),
+          'Hello. My name is Neda. I have lived in Tehran for ten years. I have just quit eating fast food, and I have started walking to work. I have not watched TV for a week. Have you ever tried a healthy week?'),
+        listen(mcq('What has Neda just quit?', [
+          'Eating fast food',
+          'Walking to work',
+          'Living in Tehran'
+        ], 0, 'She has just quit eating fast food.'),
+          'Hello. My name is Neda. I have lived in Tehran for ten years. I have just quit eating fast food, and I have started walking to work. I have not watched TV for a week. Have you ever tried a healthy week?'),
+        listen(tf('Neda has watched TV every day this week.', false), 'She says she has not watched TV for a week.'),
+        listen(mcq('What has Neda started doing?', [
+          'Walking to work',
+          'Watching more TV',
+          'Eating fast food'
+        ], 0, 'She has started walking to work.'),
+          'Hello. My name is Neda. I have lived in Tehran for ten years. I have just quit eating fast food, and I have started walking to work. I have not watched TV for a week. Have you ever tried a healthy week?'),
+        listen(mcq('Which tense does Neda use most?', [
+          'Present perfect',
+          'Simple future',
+          'Past progressive'
+        ], 0, 'She uses have/has + past participle: have lived, have quit, have started.'),
+          'Hello. My name is Neda. I have lived in Tehran for ten years. I have just quit eating fast food, and I have started walking to work. I have not watched TV for a week. Have you ever tried a healthy week?')
+      ]
+    },
+    {
+      id: 'v2-l2-pronunciation',
+      type: 'lesson',
+      book: 2,
+      lesson: 5,
+      skill: 'pronunciation',
+      minutes: 6,
+      focus: 'Sentence stress · emergencies · short commands',
+      focusFa: 'تکیهٔ جمله · موقعیت‌های اضطراری · جمله‌های کوتاه',
+      items: [
+        mcq('In an emergency, important words can carry…', [
+          'Stress',
+          'A suffix',
+          'A prefix'
+        ], 0, 'All important words can carry stress in an emergency.'),
+        tf('In “Get away!”, all words can be stressed.', true, 'In short emergency commands, every word can carry stress.'),
+        mcq('Which phrase is a warning?', [
+          'Watch out!',
+          'Take care of your health.',
+          'I have watched that movie.'
+        ], 0, '“Watch out!” is a warning used in an emergency.'),
+        mcq('Where is the strongest stress in “Hurry up!”?', [
+          'On both words',
+          'Only on “up”',
+          'Nowhere'
+        ], 0, 'Both words are important in this short command.'),
+        tf('Sentence stress can change meaning and urgency.', true, 'Stress shows which words are most important.')
+      ]
+    },
+    {
+      id: 'v2-l2-writing',
+      type: 'lesson',
+      book: 2,
+      lesson: 5,
+      skill: 'writing',
+      minutes: 7,
+      focus: 'Word formation · gerunds · present perfect',
+      focusFa: 'واژه‌سازی · اسم مصدر · حال کامل',
+      items: [
+        fill('Add a suffix to “happy” to make a noun: ___.', [['happiness']], 'Happy → happiness.'),
+        mcq('Which word contains the prefix re- meaning “again”?', [
+          'Rewrite',
+          'Useful',
+          'Dangerous'
+        ], 0, 'Rewrite means write again.'),
+        mcq('Which sentence uses a gerund as the subject?', [
+          'Swimming is useful for everyone.',
+          'I am swimming now.',
+          'I swim every day.'
+        ], 0, 'Swimming works as the subject of the sentence.'),
+        fill('She enjoys ___ (read) before bed.', [['reading']], 'Enjoy is followed by a gerund: reading.'),
+        desc('Write two sentences about a healthy habit you have started. Use the present perfect.', 'I have started walking every morning. I have also quit drinking sugary drinks.')
+      ]
+    },
+    {
+      id: 'v2-l2-final',
+      type: 'final',
+      book: 2,
+      lesson: 5,
+      title: 'Vision 2 Final',
+      fa: 'پایان‌ترم ویژن ۲',
+      minutes: 30,
+      focus: 'Lesson 2 · vocabulary, reading, grammar, pronunciation, gerunds',
+      focusFa: 'درس ۲ · واژه، خواندن، دستور، تلفظ و اسم مصدر',
+      items: [
+        mcq('“Rarely” means…', [
+          'Not often',
+          'Always',
+          'Very fast'
+        ], 0, 'Rarely means not often.'),
+        mcq('A couch potato is someone who…', [
+          'sits a lot',
+          'runs daily',
+          'eats only vegetables'
+        ], 0, 'A couch potato spends a lot of time sitting.'),
+        mcq('How much weight has Sina gained?', [
+          'Five kilos',
+          'Two kilos',
+          'Ten kilos'
+        ], 0, 'Sina has gained five kilos.'),
+        mcq('A balanced diet contains…', [
+          'different food groups in correct amounts',
+          'only rice',
+          'only fruit'
+        ], 0, 'A balanced diet has all food groups in the right amounts.'),
+        mcq('A heartbeat is…', [
+          'the regular movement of the heart',
+          'blood pressure',
+          'a food habit'
+        ], 0, 'Heartbeat is the regular movement of the heart.'),
+        mcq('Prevent means…', [
+          'stop something from happening',
+          'make something happen',
+          'measure something'
+        ], 0, 'Prevent means stop something from happening.'),
+        mcq('Which is a prefix?', [
+          're-',
+          '-ness',
+          '-ful'
+        ], 0, 'Re- comes at the beginning of a word.'),
+        mcq('The suffix -ly can make an…', [
+          'adverb',
+          'noun',
+          'pronoun'
+        ], 0, 'Slow → slowly (adverb).'),
+        mcq('Which sentence is present perfect?', [
+          'I have watched that movie.',
+          'I watched it yesterday.',
+          'I watch movies.'
+        ], 0, 'Have + past participle forms the present perfect.'),
+        mcq('Choose the correct form.', [
+          'She has written a letter.',
+          'She have written a letter.',
+          'She has wrote a letter.'
+        ], 0, 'She + has + written.'),
+        fill('We have lived here ___ 2010.', [['since']], 'Use since with a starting point.'),
+        mcq('“Look after” means…', [
+          'take care of',
+          'call again',
+          'wake up'
+        ], 0, 'Look after means take care of.'),
+        mcq('Which question asks about experience?', [
+          'Have you ever played golf?',
+          'Did you play yesterday?',
+          'Are you playing now?'
+        ], 0, '“Have you ever…?” asks about experience.'),
+        mcq('In an emergency, all important words can carry…', [
+          'stress',
+          'a suffix',
+          'a prefix'
+        ], 0, 'Important words can all be stressed in an emergency.'),
+        mcq('A gerund is…', [
+          'verb + -ing working as a noun',
+          'a past verb',
+          'a prefix'
+        ], 0, 'A gerund is a verb + -ing used as a noun.'),
+        mcq('Which is a gerund as a subject?', [
+          'Swimming is useful.',
+          'I am swimming now.',
+          'I swim every day.'
+        ], 0, 'Swimming is the subject.'),
+        mcq('Which verb is commonly followed by a gerund?', [
+          'enjoy',
+          'must',
+          'can'
+        ], 0, 'Enjoy is followed by a gerund: enjoy swimming.'),
+        mcq('Choose the correct phrase.', [
+          'interested in playing tennis',
+          'interested in play tennis',
+          'interested to playing tennis'
+        ], 0, 'After a preposition, use a gerund: in playing.'),
+        desc('Write two sentences about how to have a healthier lifestyle.', 'People should eat balanced meals and exercise every day. They should also build healthy relationships and avoid harmful habits.'),
+        desc('Write two sentences about an experience you have had. Use the present perfect.', 'I have visited the National Museum twice. I have also learned how to swim this year.')
+      ]
     }
   ];
 

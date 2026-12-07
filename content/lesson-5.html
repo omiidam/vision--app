@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 2 · Having a Healthier and Longer Life</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Sora:wght@600;800&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--b1:#071b2c;--b2:#087e8b;--b3:#2457a7;--b4:#16a085;--ink:#e7f5ff;--mute:#a9c5d8;--acc:#45e0c1;--acc2:#ffd166;--bad:#fb7185;--good:#34d399;--pnl:rgba(5,25,43,.68);--ln:rgba(145,210,235,.22);box-sizing:border-box}
+body[data-t=coral]{--b1:#2a1020;--b2:#b83b5e;--b3:#f08a5d;--b4:#6a2c70;--ink:#fff0e8;--mute:#e7b9b0;--acc:#ffb36b;--acc2:#ffd6a5;--pnl:rgba(48,13,35,.68);--ln:rgba(255,190,170,.24)}
+body[data-t=lavender]{--b1:#17152f;--b2:#51458f;--b3:#9b72cf;--b4:#3f7c85;--ink:#f2edff;--mute:#c2b9df;--acc:#c6a7ff;--acc2:#8de0d0;--pnl:rgba(26,21,55,.7);--ln:rgba(205,185,255,.24)}
+
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font:15.5px/1.65 Manrope,Tahoma,sans-serif;color:var(--ink);background:var(--b1);overflow:hidden}
+.bg{position:fixed;inset:0;background:radial-gradient(55% 55% at 10% 10%,var(--b2),transparent 70%),radial-gradient(50% 50% at 95% 20%,var(--b3),transparent 70%),radial-gradient(60% 60% at 80% 100%,var(--b4),transparent 70%),var(--b1);transition:background .6s}
+.app{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;bottom:0;overflow:hidden}.tools{display:flex;gap:12px;align-items:center}#gear{display:none;border:1px solid var(--ln);background:none;color:var(--ink);border-radius:10px;padding:6px 10px;font-size:1.1rem}
+.top{position:absolute;top:0;left:0;right:0;height:60px;min-width:0;display:flex;align-items:center;gap:10px;padding:0 16px;background:var(--pnl);backdrop-filter:blur(18px);border-bottom:1px solid var(--ln);z-index:6}
+.brand{font:800 1.05rem Sora,sans-serif;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brand small{color:var(--acc);font-family:Vazirmatn}
+.seg{display:flex;background:rgba(0,0,0,.28);border:1px solid var(--ln);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;color:var(--mute);font:600 .8rem Manrope,Vazirmatn;padding:6px 11px;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--acc);color:#04141f}
+.sw{width:22px!important;height:22px;padding:0!important;border-radius:50%!important;margin:3px 2px}.sw.on{outline:2px solid var(--ink);outline-offset:1px}
+#menu{display:none;border:1px solid var(--ln);background:none;color:var(--ink);border-radius:10px;padding:6px 10px;font-size:1.1rem}
+.side{position:absolute;top:60px;left:0;bottom:0;width:250px;z-index:5;background:var(--pnl);backdrop-filter:blur(18px);border-right:1px solid var(--ln);overflow:auto;padding:12px 10px}
+.side button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;border:0;background:none;color:var(--ink);padding:9px 10px;border-radius:12px;cursor:pointer;font:600 .86rem Manrope,Vazirmatn;margin-bottom:2px}
+.side button:hover{background:rgba(255,255,255,.07)}.side button.on{background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 34%,transparent),transparent);box-shadow:inset 3px 0 var(--acc)}
+.side i{font-style:normal;font-size:1.15rem;width:26px;text-align:center}.side .n{margin-left:auto;color:var(--mute);font-size:.72rem}
+.stage{position:absolute;top:60px;left:250px;right:0;bottom:0;perspective:2200px;overflow:hidden}
+.pg{position:absolute;top:14px;bottom:78px;left:0;right:0;max-width:1060px;margin:0 auto;transform-origin:left center;transition:transform .85s cubic-bezier(.65,.05,.25,1),opacity .6s,visibility 0s;overflow:auto;padding:26px 30px;border-radius:26px;background:var(--pnl);border:1px solid var(--ln);backdrop-filter:blur(26px) saturate(1.6);-webkit-backdrop-filter:blur(26px) saturate(1.6);box-shadow:0 30px 90px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+.pg.bf{transform:rotateY(-100deg);opacity:0;pointer-events:none;visibility:hidden;transition-delay:0s,0s,.85s}.pg.af{transform:translateX(70px) scale(.96);opacity:0;pointer-events:none;visibility:hidden;transition-delay:0s,0s,.85s}
+@media(prefers-reduced-motion:reduce){.pg{transition:none}}
+.hd{display:flex;align-items:center;gap:16px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--ln)}
+.hd .ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:1.9rem;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 8px 24px rgba(0,0,0,.35)}
+h1,h2,h3{font-family:Sora,sans-serif;margin:0}h2{font-size:1.65rem;line-height:1.2}h3{font-size:1rem;color:var(--acc);margin-bottom:8px}
+.hd .pn{margin-left:auto;color:var(--mute);font-size:.8rem;border:1px solid var(--ln);border-radius:99px;padding:3px 12px;white-space:nowrap}
+.f,.e{display:inline}.f{display:none}
+body[data-l=mix] .f,body[data-l=fa] .f{display:block;direction:rtl;text-align:right;font-family:Vazirmatn,Tahoma,sans-serif;color:var(--acc2);font-size:.95em;line-height:1.9}
+body[data-l=fa] .e{display:none}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start}.wide{grid-column:1/-1}
+.cd{background:rgba(0,0,0,.24);border:1px solid var(--ln);border-radius:18px;padding:16px 18px}
+.cd.tip{border-left:4px solid var(--acc)}.cd.wr{border-left:4px solid var(--bad)}.cd.ok{border-left:4px solid var(--good)}
+.chip{display:inline-flex;gap:6px;align-items:center;background:color-mix(in srgb,var(--acc) 20%,transparent);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);border-radius:99px;padding:2px 12px;margin:3px 4px 3px 0;font-size:.86rem}
+.w{color:var(--acc2);font-weight:700;border-bottom:2px solid var(--acc2);background:color-mix(in srgb,var(--acc2) 16%,transparent);cursor:pointer;border-radius:4px 4px 0 0;padding:0 3px}.w:hover{background:color-mix(in srgb,var(--acc2) 36%,transparent)}
+.fm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:700 1.02rem Sora,sans-serif;margin:8px 0}.fm span{background:rgba(0,0,0,.35);border:1px solid var(--ln);padding:6px 14px;border-radius:12px}.fm .k{color:#04141f;background:var(--acc);border-color:var(--acc)}
+table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--ln);border-radius:14px;overflow:hidden;font-size:.9rem}th{background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc);text-align:left}td,th{padding:8px 12px;border-bottom:1px solid var(--ln);vertical-align:top}tr:last-child td{border-bottom:0}
+.q{padding:10px 0;border-bottom:1px dashed var(--ln)}.q:last-child{border:0}.o{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.o button,.btn{border:1px solid var(--ln);background:rgba(0,0,0,.3);color:var(--ink);padding:6px 14px;border-radius:11px;cursor:pointer;font:600 .88rem Manrope,Vazirmatn}.o button:hover,.btn:hover{border-color:var(--acc)}
+.o .ok{background:#0f7a54;border-color:var(--good)}.o .no{background:#9f1d44;border-color:var(--bad)}.ex{margin-top:6px;color:var(--mute);font-size:.86rem}
+input{font:600 .9rem Manrope;background:rgba(0,0,0,.4);color:var(--ink);border:1px solid var(--acc2);border-radius:8px;padding:2px 8px;width:9.5em}input.ok{background:#0f7a54}input.bad{background:#9f1d44}
+details{margin:8px 0}summary{cursor:pointer;color:var(--acc);font-weight:700}
+.fcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.fc{perspective:700px;height:140px;border:0;background:none;padding:0;cursor:pointer;color:var(--ink);font:inherit}
+.fc div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:10px;border-radius:16px;border:1px solid var(--ln);backface-visibility:hidden;transition:transform .6s}.fc{position:relative}
+.fc .a{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 35%,#06122e),rgba(0,0,0,.35));font:800 1.05rem Sora}.fc .b{background:rgba(0,0,0,.5);transform:rotateY(180deg);font-size:.82rem}.fc.fl .a{transform:rotateY(-180deg)}.fc.fl .b{transform:none}
+.bub{max-width:88%;padding:10px 14px;border-radius:18px;margin:8px 0;border:1px solid var(--ln)}.bub.l{background:color-mix(in srgb,var(--acc) 22%,transparent);border-bottom-left-radius:4px}.bub.r{margin-left:auto;background:color-mix(in srgb,var(--acc2) 18%,transparent);border-bottom-right-radius:4px}.bub b{display:block;font-size:.75rem;color:var(--mute)}
+.pop{position:fixed;top:72px;left:calc(50% + 125px);width:min(440px,92vw);transform:translate(-50%,-24px);opacity:0;visibility:hidden;pointer-events:none;background:var(--pnl);backdrop-filter:blur(24px);border:1px solid var(--acc2);border-radius:20px;padding:16px 20px;z-index:9;transition:transform .35s;box-shadow:0 20px 60px rgba(0,0,0,.5)}.pop.on{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto}.pop b{font:800 1.3rem Sora;color:var(--acc2)}
+.dock{position:fixed;bottom:16px;left:calc(50% + 125px);transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:var(--pnl);backdrop-filter:blur(18px);border:1px solid var(--ln);border-radius:99px;padding:6px;z-index:7}
+.dock button{border:0;border-radius:99px;background:var(--acc);color:#04141f;font:800 .88rem Manrope;padding:9px 20px;cursor:pointer}.dock button:disabled{opacity:.35}.dock span{padding:0 12px;color:var(--mute);font-size:.84rem;min-width:70px;text-align:center}
+.bar{position:absolute;left:0;top:0;height:3px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .6s;z-index:8}
+.hero{text-align:center;padding:4vh 0}.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.go{cursor:pointer;transition:transform .2s}.go:hover{transform:translateY(-3px);border-color:var(--acc)}
+.sc{font:800 2rem Sora;color:var(--acc2)}.rb{height:10px;border-radius:9px;background:rgba(0,0,0,.4);overflow:hidden}.rb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .5s}
+.spk{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:50%;border:1px solid var(--ln);background:rgba(0,0,0,.3);cursor:pointer;font-size:.85rem;margin-right:6px;vertical-align:middle}.spk:hover{border-color:var(--acc)}p>.spk,.bub>.spk{float:left}.bub::after{content:'';display:block;clear:both}input[type=checkbox]{width:auto}label{display:block;padding:3px 0}.side button.dn .n::after{content:' ✓';color:var(--good)}.fc .a small{display:block}@media(max-width:860px){.stage{left:0;perspective:none}.tools{display:none;position:absolute;top:64px;right:8px;flex-direction:column;align-items:stretch;gap:10px;padding:12px;background:var(--b1);border:1px solid var(--ln);border-radius:16px;z-index:30}.tools.on{display:flex}#gear{display:block}.top .brand{min-width:0}.pg{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(160deg,color-mix(in srgb,var(--b2) 38%,var(--b1)),var(--b1));max-width:none;transform-origin:center}.pg.bf{transform:translateX(-30px)}.pg.af{transform:translateX(30px)}.cols{grid-template-columns:minmax(0,1fr)}.cols>*,.cd{min-width:0}.cd{overflow-x:auto}.side{position:fixed;top:60px;bottom:0;left:0;width:260px;z-index:20;transform:translateX(-105%);transition:transform .3s;background:var(--b1)}.side.on{transform:none}#menu{display:block}.dock{left:50%}.pop{left:50%}#fz{display:none}.pg{padding:16px;left:6px;right:6px;border-radius:20px}.cols{grid-template-columns:1fr}.brand small{display:none}.seg button{padding:6px 8px}}
+</style></head>
+<body data-l="mix" data-t="ocean"><div class="bg"></div>
+<div class="app">
+ <div class="top">
+  <button id="menu">☰</button><div class="brand">🌿 Lesson 2 · A Healthy Life <small>· زندگی سالم</small></div>
+  <button id="gear">⚙</button>
+  <div class="tools" id="tl">
+   <div class="seg" id="lg"><button data-v="en">English</button><button data-v="mix" class="on">EN + فا</button><button data-v="fa">فارسی</button></div>
+   <div class="seg" id="th">
+    <button class="sw on" data-v="ocean" style="background:linear-gradient(135deg,#45e0c1,#2457a7)" title="Ocean"></button>
+    <button class="sw" data-v="coral" style="background:linear-gradient(135deg,#ffb36b,#b83b5e)" title="Coral"></button>
+    <button class="sw" data-v="lavender" style="background:linear-gradient(135deg,#c6a7ff,#3f7c85)" title="Lavender"></button>
+   </div><div class="seg" id="fz"><button data-v="-1">A−</button><button data-v="1">A+</button></div>
+  </div>
+ </div>
+ <nav class="side" id="sd"></nav><main class="stage" id="st"><div class="bar" id="br"></div></main>
+</div>
+<div class="dock"><button id="pv">◀</button><span id="ct"></span><button id="nx">▶</button></div><div class="pop" id="pop"></div>
+<script>
+const W={
+"rarely":["not often","به‌ندرت","I rarely go out and hang out with my friends."],
+"couch potato":["a person who spends a lot of time sitting and watching TV","فرد تنبل و کم‌تحرک","Stop being a couch potato!"],
+"gain weight":["to become heavier","وزن اضافه کردن","I’ve gained five kilos in three months."],
+"depressed":["unhappy and without hope","افسرده","Working with computers for a long time makes people sick and depressed."],
+"diet":["the food that a person usually eats","رژیم غذایی","Eating vegetables is an important part of a healthy diet."],
+"heartbeat":["the regular movement of the heart","ضربان قلب","The doctor is listening to my grandfather’s heartbeat."],
+"blood pressure":["the force of blood against the walls of the blood vessels","فشار خون","My uncle has high blood pressure."],
+"measure":["to find the size, amount, or level of something","اندازه‌گیری کردن","My sister measures herself every month."],
+"heart attack":["a sudden serious problem with the heart","حمله قلبی","Our neighbor had a heart attack yesterday."],
+"serving":["an amount of food for one person","وعده / سهم غذا","One serving of rice is not enough for them."],
+"harmful":["causing damage or injury","مضر","Smoking is harmful to everyone."],
+"habit":["something that you do regularly","عادت","Arash has a bad eating habit."],
+"addiction":["a strong need to do or use something","اعتیاد","Today, addiction to technology is a big problem."],
+"physical":["relating to the body","جسمی","Swimming is a physical sport."],
+"calm":["without worry or excitement","آرام","My teacher has a very calm manner."],
+"balanced":["with all parts in the correct amounts","متعادل","A balanced diet contains lots of fruits and green vegetables."],
+"recent":["happening or starting a short time ago","اخیر","The price of bananas has increased in recent weeks."],
+"emotional":["relating to feelings","عاطفی / احساسی","Her doctor said the problem was more emotional than physical."],
+"prevent":["to stop something from happening","جلوگیری کردن","Daily exercise can prevent diseases."],
+"relationship":["the way people feel and behave towards each other","رابطه","She has a very good relationship with her aunt."],
+"lifestyle":["the way a person lives","سبک زندگی","People can do many things to have a healthier lifestyle."],
+"research":["careful study to discover facts","پژوهش","Recent research has shown that a good social life decreases the risk of death."],
+"technology":["scientific knowledge used for practical purposes","فناوری","Addiction to technology can be harmful."],
+"quit":["to stop doing something","ترک کردن","Some people have quit good habits."],
+"experience":["something that happens to you","تجربه","We use the present perfect to talk about past experiences."],
+"retire":["to stop working, usually because of age","بازنشسته شدن","I am going to retire this week."],
+"look after":["to take care of someone or something","مراقبت کردن","Sara looked after us very well."],
+"wake up":["to stop sleeping","بیدار شدن","James usually wakes up early."],
+"give up":["to stop trying or doing something","دست کشیدن / ترک کردن","Has your father given up smoking?"],
+"turn off":["to stop a machine or light","خاموش کردن","Turn off the washing machine."],
+"check in":["to register at a hotel or airport","پذیرش گرفتن","Have you checked in?"],
+"call back":["to telephone someone again","دوباره تماس گرفتن","No, I’ll call back later."],
+"take care":["to be careful; look after yourself","مراقب بودن","Take care!"],
+"gerund":["a verb ending in -ing that works as a noun","اسم مصدر","Swimming is useful for everyone."],
+"prefix":["a letter or group of letters added to the beginning of a word","پیشوند","re- means again."],
+"suffix":["a letter or group of letters added to the end of a word","پسوند","-ness can make a noun."]
+};
+const PH={"rarely":"رِرلی","couch potato":"کاچ پِتِیتو","gain weight":"گِین وِیت","depressed":"دیپرِست","diet":"دایِت","heartbeat":"هارت‌بیت","blood pressure":"بلاد پِرِشِر","physical":"فیزیکَل","balanced":"بَلِنست","emotional":"ایموشِنَل","prevent":"پریوِنت","relationship":"ریلِیشِنشیپ","lifestyle":"لایف‌استایل","technology":"تِکنالِجی","experience":"اکسپیریِنس","retire":"ریتایِر","look after":"لوک اَفتِر","wake up":"وِیک اَپ","give up":"گیو اَپ","turn off":"تِرن آف","check in":"چِک این","call back":"کال بَک","gerund":"جِرَند","prefix":"پریفیکس","suffix":"سافیکس"};
+function speak(s){try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(s);u.lang='en-US';u.rate=.88;speechSynthesis.speak(u)}catch(e){}}
+let DN=[],fs=15.5;try{DN=JSON.parse(localStorage.getItem('lesson2done')||'[]')}catch(e){}
+const T=(e,f)=>`<span class=e>${e}</span><span class=f>${f}</span>`;
+const k=s=>s.replace(/\{([^}|]+)(?:\|([^}]+))?\}/g,(m,a,b)=>`<span class=w data-k="${a.toLowerCase()}">${b||a}</span>`);
+const Q=(q,o,a,x)=>`<div class=q data-a="${a}" data-x="${x||''}"><div>${q}</div><div class=o>${o.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')}</div></div>`;
+const R=(s,t)=>`<details><summary>${s}</summary>${t}</details>`;
+const C=(h,b,c)=>`<div class="cd ${c||''}">${h?`<h3>${h}</h3>`:''}${b}</div>`;
+const chips=a=>a.map(x=>`<span class=chip>${x}</span>`).join('');
+const P=[];
+P.push(["🌿","Start",T("Having a Healthier and Longer Life","داشتن زندگی سالم‌تر و طولانی‌تر"),`
+<div class=hero><div style="font-size:3rem">🥗 🏃‍♀️ ❤️ 🧠</div><h1>A Healthy Life</h1><p style="color:var(--mute)">Lesson 2 · English for Schools</p><div style="font-size:1.05rem">“Laughter is the best medicine for your health.”</div><span class=f>«خنده بهترین دارو برای سلامتی شماست.»</span></div>
+<div class=cols>${C(T("Interesting facts","دانستنی‌های جالب"),`<ul><li>People with higher education usually live longer.</li><li>Our health improves when we visit friends and family members.</li><li>Sitting a lot increases health risks.</li><li>Laughter is the best medicine for your health.</li></ul><span class=f>افراد با تحصیلات بالاتر معمولاً عمر طولانی‌تری دارند. دیدار دوستان و خانواده برای سلامتی مفید است. زیاد نشستن خطرات سلامتی را افزایش می‌دهد.</span>`)}${C(T("Learning goals","اهداف یادگیری"),`<div>✔ Talk about healthy and unhealthy habits</div><div>✔ Read for topic, main idea and details</div><div>✔ Understand prefixes and suffixes</div><div>✔ Use the present perfect tense</div><div>✔ Understand phrasal verbs and sentence stress</div><div>✔ Use gerunds as subjects and objects</div><span class=f>عادت‌های سالم، درک مطلب، پیشوند و پسوند، حال کامل، افعال چندبخشی، تکیه و اسم مصدر</span>`)}${C(T("How to use this lesson","راهنمای استفاده"),`Use the side menu or ◀ ▶ to move between sections. Tap highlighted words for meanings, 🔊 to listen, and open the answer panels when you are ready. Switch language and theme from the top bar. <span class=f>برای جابه‌جایی از منو یا دکمه‌های ورق‌زدن استفاده کنید. روی واژه‌های رنگی بزنید تا معنی آن‌ها را ببینید.</span>`,'tip')}</div>
+<div class=cd style="margin-top:16px"><b>${T("Your progress","پیشرفت شما")}: <span id=dc>0</span> / ${0+1}</b><div class=rb style="margin-top:8px"><i id=dp></i></div></div><h3 style="margin-top:18px">${T("Jump to a section","رفتن به بخش")}</h3><div class=cols id=jump></div>`]);
+P.push(["🧩","Get Ready",T("Get Ready","آماده شویم"),`<div class=cols>
+${C(T("A. Healthy or unhealthy?","الف) سالم یا ناسالم؟"),`Look at each activity and decide whether it is good for health. Then compare your answers.<div class=f>به هر فعالیت نگاه کنید و مشخص کنید برای سلامتی مفید است یا مضر.</div>`+[
+["🏃","Jogging every morning",0],["👬","Hanging out with friends",0],["🍔","Eating junk food while watching TV",1],["🥾","Climbing a mountain",0],["💻","Surfing the net for many hours",1]
+].map(x=>Q(x[0]+" "+x[1],["Good for health","Bad for health"],x[2])).join(''))}
+${C(T("B. Match the words and sentences","ب) واژه‌ها و جمله‌ها را وصل کنید"),`<div class=chip>worked</div><div class=chip>jog</div><div class=chip>hangs out</div><div class=chip>eating</div><div class=chip>surfing</div><div class=chip>climbed</div>`+
+Q("1. Behzad likes ___ junk food when he’s watching TV.",["worked","eating","climbed"],1)+Q("2. Reza is ___ the net.",["surfing","jog","hangs out"],0)+Q("3. I go out and ___ every morning at 6.",["climbed","jog","eating"],1)+Q("4. Mahdi ___ with his friends on Fridays.",["hangs out","worked","surfing"],0)+Q("5. They ___ Mount Damavand last year.",["climbed","jog","eating"],0))}
+${C(T("C. Adverbs of frequency","پ) قیدهای تکرار"),`Use never, sometimes, often, usually or always to describe how often you do these activities.`+`<table><tr><th>Activity</th><th>Frequency adverbs</th></tr>${["I work on my computer.","I watch TV in the afternoon.","I go out and play with my friends.","I eat fast food.","I walk to school."].map(x=>`<tr><td>${x}</td><td><input placeholder="e.g. usually"></td></tr>`).join('')}</table><span class=f>از never (هرگز)، sometimes (گاهی)، often (اغلب)، usually (معمولاً) یا always (همیشه) استفاده کنید.</span>`,'tip')}
+${C(T("D. Food pyramid","ت) هرم غذایی"),`<div class=cols><div class=cd><div class=sc>🥦</div><b>Vegetables & fruit</b><p>tomato · carrot · onion · apple · orange · banana · quince</p></div><div class=cd><div class=sc>🍞</div><b>Grains</b><p>rice · bread · spaghetti</p></div><div class=cd><div class=sc>🥚</div><b>Protein & dairy</b><p>egg · meat · fish · chicken · milk · cheese</p></div><div class=cd><div class=sc>🍬</div><b>Eat less</b><p>oil · candy · ice-cream</p></div></div><p>Do you think you have a healthy diet? How do you know?</p><span class=f>آیا فکر می‌کنید رژیم غذایی سالمی دارید؟ از کجا می‌دانید؟</span>`)}
+</div>`]);
+P.push(["💬","Conversation",T("Conversation · A healthier lifestyle","گفتگو · سبک زندگی سالم‌تر"),`
+${C(T("Before you read","پیش از خواندن"),`Sina and Behzad are old friends. They have not seen each other for about three months. Behzad has called Sina.<span class=f>سینا و بهزاد دوستان قدیمی هستند. حدود سه ماه است یکدیگر را ندیده‌اند و بهزاد با سینا تماس گرفته است.</span>`)}
+<div class=cols><div>${[
+["Behzad","Hi Sina. How is it going? I haven’t seen you since Norooz.","سلام سینا. اوضاع چطور است؟ از نوروز تو را ندیده‌ام."],
+["Sina","Hi Behzad. Thanks for calling. I am home most of the time. I do different things like surfing the net and playing computer games.","سلام بهزاد. ممنون که زنگ زدی. بیشتر اوقات خانه هستم و کارهایی مثل گشتن در اینترنت و بازی رایانه‌ای انجام می‌دهم."],
+["Behzad","How about your free time? Going out, jogging, playing football,...?","اوقات فراغتت چطور؟ بیرون رفتن، دویدن، فوتبال بازی کردن و...؟"],
+["Sina","Nope. I rarely go out and hang out with my friends.","نه. به‌ندرت بیرون می‌روم و با دوستانم وقت می‌گذرانم."],
+["Behzad","I see. Reza and I are going to Darband for climbing and walking this Thursday. We really like to see you. Will you come with us?","فهمیدم. من و رضا پنجشنبه برای کوهنوردی و پیاده‌روی به دربند می‌رویم. دوست داریم تو را ببینیم. با ما می‌آیی؟"],
+["Sina","What?! Oh, no, I haven’t been there for a long time. I prefer to stay home and watch my movies on the weekend. I’ve bought lots of things to eat, too.","چی؟ نه، مدت زیادی است آنجا نرفته‌ام. ترجیح می‌دهم آخر هفته خانه بمانم و فیلم ببینم. کلی خوراکی هم خریده‌ام."],
+["Behzad","Come on! Stop being a couch potato! I guess you haven’t exercised for a long time. I think you are a bit fat now.","بی‌خیال! این‌قدر تنبل و کم‌تحرک نباش! فکر کنم مدت زیادی ورزش نکرده‌ای. به نظرم کمی چاق شده‌ای."],
+["Sina","Um… actually, you’re right. I’ve gained five kilos in three months. I really do not like to move!","اِم... راستش حق با توست. در سه ماه پنج کیلو اضافه کرده‌ام. واقعاً دوست ندارم تحرک داشته باشم!"],
+["Behzad","See? I told you. Working with computers for a long time makes people sick and depressed. I’ve read about this somewhere.","دیدی؟ به تو گفته بودم. کار طولانی با رایانه مردم را بیمار و افسرده می‌کند. جایی درباره‌اش خوانده‌ام."],
+["Sina","All right. You won!… When and where should we meet?","باشد، تو بردی! چه زمانی و کجا همدیگر را ببینیم؟"]
+].map((x,i)=>`<div class="bub ${i%2?'r':'l'}"><b>${x[0]}</b>${x[1]}<span class=f>${x[2]}</span></div>`).join('')}</div><div>
+${C(T("Oral questions","پرسش‌های شفاهی"),`1. What does Sina do at home? ${R("Suggested answer","He surfs the net and plays computer games.")}2. Is Sina a sportsperson? ${R("Suggested answer","No, he isn’t. He rarely goes out or exercises.")}3. What is your favorite sport? ${R("Sample answer","My favorite sport is swimming.")}`)}
+${C(T("Check understanding","درک مطلب"),Q("Why does Behzad call Sina?",["To invite him to Darband","To borrow a computer","To ask about a book"],0)+Q("How much weight has Sina gained?",["Two kilos","Five kilos","Ten kilos"],1)+Q("What does “couch potato” describe?",["An active person","A person who sits a lot","A sportsperson"],1))}
+${C(T("Useful expressions","عبارت‌های کاربردی"),chips(["How is it going?","How about…?","Come on!","I see.","Actually…","You won!"]),'tip')}
+</div></div>`]);
+P.push(["📘","New Words A",T("New Words and Expressions · A","واژه‌ها و عبارت‌های جدید · الف"),`
+<div class=cols>
+${C(T("Look, read and practice","نگاه کنید، بخوانید و تمرین کنید"),[
+["🥗","Eating vegetables is an important part of a healthy {diet}.","خوردن سبزیجات بخش مهمی از یک رژیم غذایی سالم است."],
+["🩺","The doctor is listening to my grandfather’s {heartbeat}.","پزشک به ضربان قلب پدربزرگم گوش می‌دهد."],
+["🩺","My uncle has high {blood pressure}.","عموی من فشار خون بالا دارد."],
+["⚖️","My sister {measures} herself every month.","خواهرم هر ماه خودش را اندازه‌گیری می‌کند."],
+["❤️","Our neighbor had a {heart attack} yesterday.","همسایه ما دیروز دچار حمله قلبی شد."],
+["🍚","One {serving} of rice is not enough for them.","یک وعده برنج برای آن‌ها کافی نیست."],
+["🚭","Smoking is {harmful} to everyone.","سیگار کشیدن برای همه مضر است."],
+["🍔","Arash has a bad eating {habit}.","آرش عادت غذایی بدی دارد."],
+["📱","Today, {addiction} to technology is a big problem.","امروزه اعتیاد به فناوری مشکل بزرگی است."]
+].map(x=>`<div class=cd><div style="font-size:1.7rem">${x[0]}</div>${x[1]}<span class=f>${x[2]}</span></div>`).join(''))}
+${C(T("Tap a highlighted word","برای معنی روی واژه بزنید"),`Highlighted vocabulary opens a bilingual meaning card with an example sentence. Use the speaker icon to listen.<span class=f>با لمس واژه‌های رنگی، معنی فارسی و توضیح انگلیسی نمایش داده می‌شود.</span>`,'tip')}
+</div>`]);
+P.push(["📗","New Words B",T("New Words and Expressions · B","واژه‌ها و عبارت‌های جدید · ب"),`
+${C(T("Read and practice","بخوانید و تمرین کنید"),Object.entries({
+physical:["relating to the body","Swimming is a physical sport.","جسمی؛ مربوط به بدن"],
+calm:["without worry","My teacher has a very calm manner.","آرام؛ بدون نگرانی"],
+balanced:["with all parts existing in the correct amounts","A balanced diet contains lots of fruits and green vegetables.","متعادل؛ دارای اجزای مناسب"],
+recent:["happening or starting a short time ago","The price of bananas has increased in recent weeks.","اخیر؛ مربوط به زمان نزدیک"],
+emotional:["relating to the emotions","Her doctor said the problem was more emotional than physical.","عاطفی؛ مربوط به احساسات"],
+prevent:["to stop something from happening","Daily exercise can prevent diseases.","جلوگیری کردن"],
+relationship:["the way in which two or more people feel and behave towards each other","She has a very good relationship with her aunt.","رابطه؛ نحوه احساس و رفتار افراد با یکدیگر"]
+}).map(([w,a])=>`<div class=q><b class=w data-k="${w}">${w}</b> <span>${a[0]}</span><div class=ex>${a[1]}</div><span class=f>${a[2]}</span></div>`).join(''))}
+${C(T("Practice","تمرین"),Q("Which word means “relating to the body”?",["physical","emotional","recent"],0)+Q("Which word means “to stop something from happening”?",["relationship","prevent","balanced"],1)+Q("A diet with the correct amounts of food is…",["calm","recent","balanced"],2))}
+`]);
+P.push(["📖","Reading",T("Reading · Having a Healthier and Longer Life","خواندن · داشتن زندگی سالم‌تر و طولانی‌تر"),`
+${C(T("Before reading","پیش از خواندن"),`Have you ever thought of a healthy lifestyle to live longer? Look at the title and predict what the text will discuss.<span class=f>آیا تا به حال به سبک زندگی سالم برای عمر طولانی‌تر فکر کرده‌اید؟ با توجه به عنوان پیش‌بینی کنید متن درباره چیست.</span>`,'tip')}
+${C("Having a Healthier and Longer Life",`
+<p>Have you ever thought of a healthy lifestyle to live longer? People can do many things to have a healthier life. Most people have a special diet or do lots of exercise; however, without a careful plan they may hurt themselves.</p>
+<p>To have a healthier lifestyle, people need to do certain things. First they should check their general health. Measuring blood pressure and heartbeat is the most important thing to do. They also need to check their family health history. In this way, they understand if anyone in the family has had a special illness.</p>
+<p>Another thing is paying attention to physical health. For example, eating healthy food helps people live longer and prevents diseases. Eating junk food makes people gain weight, and increases the risk of heart attack. Eating balanced servings of bread, vegetables, fruits, protein, and oil is necessary for everyone. Also, daily exercises improve people’s health condition.</p>
+<p>An effective way to enjoy a better lifestyle is having healthy relationships with others. Recent research has shown that a good social life decreases the risk of death. Sadly, some people do not visit their relatives very often these days. They are really busy with their work and usually use technology to communicate.</p>
+<p>Bad habits and addiction can be harmful to health. One day of smoking can take around 5 hours away from the smoker’s life. Addiction to technology such as using computers for a long time is also dangerous.</p>
+<p>Above all, the most important thing to enjoy a good life is having emotional health. Praying decreases stress and gives people a calm and balanced life. People with this lifestyle have had a better life.</p>
+<p>There are many other things people can do to live healthier and longer. The key point, however, is having a plan for the way they want to live and take care of their physical and emotional health.</p>
+<span class=f>آیا تا به حال به داشتن سبک زندگی سالم برای عمر طولانی‌تر فکر کرده‌اید؟ مردم می‌توانند کارهای زیادی برای زندگی سالم‌تر انجام دهند. بیشتر افراد رژیم غذایی خاصی دارند یا ورزش زیادی می‌کنند؛ با این حال، بدون برنامه‌ریزی دقیق ممکن است به خود آسیب بزنند. برای داشتن سبک زندگی سالم‌تر، ابتدا باید سلامت عمومی و سابقه بیماری‌های خانوادگی بررسی شود. توجه به سلامت جسمی، تغذیه متعادل و ورزش روزانه ضروری است. روابط اجتماعی سالم، دوری از عادت‌های مضر و توجه به سلامت عاطفی نیز اهمیت دارند. نکته اصلی داشتن برنامه‌ای برای مراقبت از سلامت جسمی و عاطفی است.</span>`)}
+${C(T("Key ideas","ایده‌های کلیدی"),chips(["General health check","Balanced food","Daily exercise","Healthy relationships","Avoid addiction","Emotional health","Careful plan"]),'ok')}
+`]);
+P.push(["🔎","Reading Skills",T("Reading Strategy · Skimming and Scanning","راهبرد خواندن · مرور سریع و یافتن اطلاعات"),`
+<div class=cols>
+${C(T("Skimming","خواندن اجمالی"),`You can skim a passage to identify the topic and understand the writer’s main idea, or message. When you skim, you can also predict and guess what the reading is about. Skimming a passage before you fully and carefully read it can help you understand it better.<ol><li>Read the title.</li><li>Look at photos.</li><li>Read the first and the last lines of each paragraph.</li><li>Read quickly. Don’t read every word. Details are not important.</li><li>Find and write the main idea.</li></ol><b>Topic:</b> What is the passage about?<br><b>Main idea:</b> What are the most important things the writer says about the topic?<span class=f>برای یافتن موضوع و ایده اصلی، عنوان و تصاویر را ببینید، ابتدا و انتهای پاراگراف‌ها را بخوانید و سریع مطالعه کنید. لازم نیست همه واژه‌ها را بخوانید.</span>`,'tip')}
+${C(T("Scanning","یافتن سریع اطلاعات"),`Scanning means looking quickly through a text to find a particular fact, number, name or detail. Do not read every sentence carefully; search for the information you need.<span class=f>در scanning متن را سریع مرور می‌کنیم تا اطلاعات مشخصی مانند عدد، نام یا جزئیات را پیدا کنیم.</span>`)}
+${C(T("A. Find the paragraph","الف) شماره پاراگراف را پیدا کنید"),Q("Having a healthy relationship with others makes our lives better.",["Paragraph 2","Paragraph 4","Paragraph 6"],1)+Q("Addiction is a harmful habit.",["Paragraph 1","Paragraph 5","Paragraph 6"],1)+Q("Paying attention to food is necessary for physical health.",["Paragraph 3","Paragraph 5","Paragraph 6"],0))}
+${C(T("B. Choose the main idea","ب) ایده اصلی را انتخاب کنید"),Q("What is the main idea of the reading?",["Smoking is harmful to health.","Having a healthy and long life needs a careful plan.","Praying gives people a healthy life."],1)+Q("Which question is answered by paragraph 2?",["What increases heart attack risk?","How can we check general health?","What is the most important factor?"],1))}
+${C(T("C. Scan for details","پ) جزئیات را پیدا کنید"),Q("What increases the risk of heart attack?",["Eating junk food","Visiting relatives","Praying"],0)+Q("What decreases stress?",["Smoking","Praying","Sitting"],1)+Q("What should people check besides general health?",["Family health history","Their phones","Their school grades"],0))}
+</div>`]);
+P.push(["🧱","Word Formation",T("Prefixes and Suffixes","پیشوندها و پسوندها"),`
+<div class=cols>
+${C(T("Prefixes","پیشوندها"),`A prefix is a letter or a group of letters that comes at the beginning of a word. Each prefix has a meaning.<table><tr><th>Prefix</th><th>Meaning</th><th>Example</th></tr><tr><td>re-</td><td>again</td><td>rewrite = write again</td></tr><tr><td>un-</td><td>not</td><td>unimportant = not important</td></tr><tr><td>im-</td><td>not</td><td>impossible = not possible</td></tr><tr><td>in-</td><td>not / opposite of</td><td>incorrect = not correct</td></tr><tr><td>dis-</td><td>not / opposite of</td><td>dislike = not like</td></tr><tr><td>mid-</td><td>middle</td><td>midday = middle of the day</td></tr></table><span class=f>پیشوند به ابتدای واژه اضافه می‌شود و معنی آن را تغییر می‌دهد.</span>`)}
+${C(T("Suffixes","پسوندها"),`A suffix is a letter or a group of letters added to the end of a word to make a different word.<table><tr><th>Suffix</th><th>Function</th><th>Example</th></tr><tr><td>-er / -or</td><td>noun maker</td><td>write → writer; translate → translator</td></tr><tr><td>-ness</td><td>noun maker</td><td>happy → happiness</td></tr><tr><td>-ion / -tion / -sion</td><td>noun maker</td><td>create → creation</td></tr><tr><td>-ful</td><td>adjective maker</td><td>use → useful</td></tr><tr><td>-ous</td><td>adjective maker</td><td>danger → dangerous</td></tr><tr><td>-y</td><td>adjective maker</td><td>rain → rainy</td></tr><tr><td>-al</td><td>adjective maker</td><td>nature → natural</td></tr><tr><td>-ly</td><td>adverb maker</td><td>slow → slowly</td></tr></table><span class=f>پسوند به انتهای واژه اضافه می‌شود و می‌تواند نقش دستوری آن را تغییر دهد.</span>`)}
+${C(T("Practice A · Circle the prefix","تمرین الف · پیشوند را مشخص کنید"),Q("Which part is the prefix in “disagree”?",["dis-","-agree","-ee"],0)+Q("Which word contains the prefix mid-?",["midterm","image","paper"],0)+Q("Which word contains a prefix meaning “again”?",["rewrite","unsafe","disorder"],0)+Q("Which word contains the prefix in-?",["incomplete","family","scanner"],0))}
+${C(T("Practice B · Identify suffixes","تمرین ب · پسوند را مشخص کنید"),Q("Which is the suffix in “powerful”?",["-ful","pow-","-er"],0)+Q("Which word ends in -ness?",["homeless","happiness","replay"],1)+Q("Which word ends in -tion?",["invitation","cultural","famous"],0))}
+${C(T("Practice C & D","تمرین پ و ت"),`Find five suffixes in paragraph four of the reading. Then find the adjective forms in the reading:<table><tr><th>Noun</th><th>Adjective form</th></tr><tr><td>care</td><td><details><summary>Answer</summary>careful</details></td></tr><tr><td>health</td><td><details><summary>Answer</summary>healthy</details></td></tr><tr><td>danger</td><td><details><summary>Answer</summary>dangerous</details></td></tr><tr><td>emotion</td><td><details><summary>Answer</summary>emotional</details></td></tr></table>`,'tip')}
+</div>`]);
+P.push(["💻","Technology Texts",T("Technology · Two sides of the story","فناوری · دو روی یک سکه"),`
+<div class=cols>
+${C(T("Text 1 · Unhealthy use","متن اول · استفاده ناسالم"),`Technology has influenced the lives of people in this century. Working with computers and mobile phones has changed people’s habits and lifestyles. Some people use their laptops and especially their mobile phones everywhere for no good reason. Some of them have not read a book for months. Some have not visited their relatives for a long time. Some even have not slept well or have not eaten properly for a long time. Some of these people have quit good habits like doing daily exercises or attending social events. They have chosen an unhealthy lifestyle. To live longer, they need to rethink the way they live, work, and use technology.<span class=f>فناوری زندگی مردم را تغییر داده است. استفاده بیش از حد از تلفن و رایانه ممکن است باعث کنار گذاشتن مطالعه، دیدار خانواده، خواب مناسب، تغذیه درست و ورزش شود. افراد باید در شیوه استفاده از فناوری تجدیدنظر کنند.</span>`)}
+${C(T("Text 2 · Benefits of technology","متن دوم · فواید فناوری"),`Technology has helped the researchers and scientists of our time. New medicines and medical inventions have saved the lives of many people. They have let people have a happy life and live longer. New medicines such as anti-cancer drugs and new antibiotics have cured many patients. Some technological inventions have helped doctors to check people’s health condition. They have found keys to the secrets of the human body. New technologies have helped doctors to understand how diseases develop. They have found ways to fight and stop diseases in their early stages. Technology, as some people may think, is not a bad thing at all. The way we use technology, is important.<span class=f>فناوری به پژوهشگران و دانشمندان کمک کرده است. داروها و اختراعات پزشکی جان بسیاری را نجات داده‌اند و به پزشکان در بررسی سلامت و شناخت بیماری‌ها کمک کرده‌اند. خود فناوری بد نیست؛ شیوه استفاده از آن اهمیت دارد.</span>`)}
+${C(T("Compare the two texts","دو متن را مقایسه کنید"),`<table><tr><th>Unhealthy use</th><th>Helpful use</th></tr><tr><td>Too much screen time</td><td>Medical inventions</td></tr><tr><td>Less exercise and social contact</td><td>New medicines and antibiotics</td></tr><tr><td>Unhealthy lifestyle</td><td>Early detection of diseases</td></tr></table>`,'ok')}
+</div>`]);
+P.push(["⏳","Present Perfect",T("Grammar · Present Perfect Tense","دستور زبان · زمان حال کامل"),`
+${C(T("Form","ساختار"),`<div class=fm><span>Subject</span><span class=k>have / has</span><span>past participle (V3)</span></div><table><tr><th>Subject</th><th>Auxiliary</th><th>Example</th></tr><tr><td>I / You / We / They</td><td>have</td><td>I have watched that movie.</td></tr><tr><td>He / She / It</td><td>has</td><td>Amir has written a letter.</td></tr></table><span class=f>فاعل + have/has + قسمت سوم فعل. برای he/she/it از has و برای سایر فاعل‌ها از have استفاده می‌کنیم.</span>`,'tip')}
+<div class=cols>
+${C(T("Affirmative","جمله مثبت"),`<ul><li>Amir <b>has written</b> a letter.</li><li>I <b>have watched</b> that movie.</li><li>We <b>have lived</b> here for 20 years.</li></ul>`)}
+${C(T("Negative","جمله منفی"),`<ul><li>My mother <b>has not made</b> a cake.</li><li>The students <b>haven’t finished</b> their homework.</li><li>He <b>hasn’t got</b> a job yet.</li></ul><b>have not = haven’t · has not = hasn’t</b>`)}
+${C(T("Interrogative","جمله پرسشی"),`<div class=fm><span class=k>Have / Has</span><span>subject</span><span>V3?</span></div><ul><li><b>Have</b> you been to Paris?</li><li><b>Has</b> Mr. Ahmadi produced that movie?</li></ul>`)}
+${C(T("Common time expressions","قیدهای زمانی رایج"),chips(["since 2008","for 20 years","yet","ever","recently","last Monday"])+`<p><b>since</b> + starting point · <b>for</b> + period of time</p><p>Have they ever traveled to Madrid? / He hasn’t got a job yet.</p><span class=f>since برای نقطه شروع و for برای مدت زمان به‌کار می‌رود.</span>`)}
+${C(T("Past simple or present perfect?","گذشته ساده یا حال کامل؟"),`Use the present perfect for experiences or situations connected to the present. Use the simple past for a finished time in the past.<ul><li>I <b>have visited</b> Paris. (experience)</li><li>I <b>visited</b> Paris last year. (finished past time)</li></ul>`,'tip')}
+${C(T("Practice","تمرین"),Q("She ___ a letter.",["has written","have written","writes"],0)+Q("They ___ finished their homework.",["hasn’t","haven’t","didn’t"],1)+Q("___ you ever been to Paris?",["Have","Has","Did"],0)+Q("We have lived here ___ 2010.",["for","since","yet"],1)+Q("He hasn’t called me ___.",["ever","yet","since"],1))}
+</div>`]);
+P.push(["🧯","Retirement",T("Grammar in Context · A Firefighter’s Life","دستور زبان در متن · زندگی یک آتش‌نشان"),`
+${C(T("Read the paragraph","متن را بخوانید"),`I am 55 years old now and I am going to retire this week. When I look back and read the book of my life, I see that I have had a very interesting life. I was born into a good family. My father was a teacher and my mother was a nurse. They always worked very hard and gave me a normal and healthy life. When I was a kid, I wanted to become a firefighter. After university, I joined the Fire Service. I have worked there for 30 years. It is a really difficult but exciting job. I worked very hard to become a good firefighter. I have been in many missions for the past 25 years. But honestly, I don’t remember how many lives I have saved and how many people I have made happy. Of course one thing I know for sure: I have enjoyed every minute of my life as a firefighter.<span class=f>اکنون ۵۵ سال دارم و این هفته بازنشسته می‌شوم. وقتی به زندگی‌ام نگاه می‌کنم، می‌بینم زندگی جالبی داشته‌ام... سی سال در آتش‌نشانی کار کرده‌ام و از هر دقیقه زندگی‌ام به‌عنوان آتش‌نشان لذت برده‌ام.</span>`)}
+${C(T("Choose the correct verb form","شکل درست فعل را انتخاب کنید"),Q("I ___ a very interesting life.",["have had","have","had had"],0)+Q("When I was a kid, I ___ to become a firefighter.",["have wanted","wanted","want"],1)+Q("After university, I ___ the Fire Service.",["join","joined","have joined"],1)+Q("I ___ there for 30 years.",["have worked","worked","work"],0)+Q("I ___ in many missions for the past 25 years.",["have been","was","am"],0)+Q("I ___ every minute of my life as a firefighter.",["have enjoyed","enjoy","enjoyed"],0))}
+${C(T("Talk about your experiences","درباره تجربه‌هایتان صحبت کنید"),`Use the present perfect to describe experiences. Add a finished time expression only when you use the simple past.<ul><li>I have learned English.</li><li>I visited my grandparents last Friday.</li><li>I have never traveled abroad.</li></ul>`,'tip')}
+`]);
+P.push(["🔗","Phrasal Verbs",T("Phrasal Verbs","افعال چندبخشی"),`
+${C(T("Read and check the meaning","بخوانید و معنی را بررسی کنید"),`<table><tr><th>Expression</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>call back</td><td>telephone again</td><td>I’ll call back later.</td></tr>
+<tr><td>check in</td><td>register at a hotel / airport</td><td>Have you checked in?</td></tr>
+<tr><td>get up</td><td>leave your bed</td><td>When did you get up?</td></tr>
+<tr><td>give up</td><td>stop doing something</td><td>Has your father given up smoking?</td></tr>
+<tr><td>grow up</td><td>become an adult</td><td>She grew up in Lavasan.</td></tr>
+<tr><td>hurry up</td><td>do something more quickly</td><td>Hurry up! We’re late.</td></tr>
+<tr><td>look after</td><td>take care of</td><td>Sara looked after us very well.</td></tr>
+<tr><td>turn off</td><td>switch off a machine / light</td><td>Turn off the washing machine.</td></tr>
+<tr><td>wake up</td><td>stop sleeping</td><td>James usually wakes up early.</td></tr>
+</table><span class=f>فعل چندبخشی از فعل و یک یا چند حرف اضافه/قید ساخته می‌شود و معنای ویژه‌ای دارد.</span>`)}
+${C(T("Practice","تمرین"),Q("“Look after” means…",["take care of","call again","switch off"],0)+Q("“Turn off the washing machine” means…",["start it","switch it off","repair it"],1)+Q("“Hurry up!” means…",["be quick","be quiet","go away"],0)+Q("“Give up smoking” means…",["start smoking","stop smoking","smoke less"],1))}
+`]);
+P.push(["🗣️","Speaking",T("Speaking Strategy · Talking about Past Experiences","راهبرد گفتاری · صحبت درباره تجربه‌های گذشته"),`
+${C(T("Model conversation","گفتگوی نمونه"),`A: Have you ever played the game “Travel to Mars”?<br>B: Oh, yes. I have learned to play it recently. But I don’t want to play it again.<br>A: Really? Why?<br>B: It takes a lot of my time. I have attended a Spanish class since last Monday. I like to spend my time on that.<br>A: I see. But you can play it in your free time.<br>B: I don’t know. I haven’t thought about that yet.<span class=f>آیا تا به حال بازی سفر به مریخ را انجام داده‌ای؟ بله، اخیراً یاد گرفته‌ام... از دوشنبه گذشته در کلاس اسپانیایی شرکت کرده‌ام.</span>`)}
+${C(T("Useful patterns","الگوهای کاربردی"),`<div class=fm><span class=k>Have you ever</span><span>…?</span></div><p>Yes, I have. I have done it once / recently / before.</p><p>No, I haven’t. Maybe I’ll try it later.</p><span class=f>آیا تا به حال ...؟ بله، یک بار / اخیراً انجام داده‌ام. خیر، هنوز انجام نداده‌ام.</span>`,'tip')}
+<div class=cols>
+${C(T("Ask about experiences","درباره تجربه‌ها سؤال کنید"),`Use: play golf · climb Mount Everest · travel to the moon · take part in the Olympics`+Q("Have you ever climbed Mount Everest?",["Yes, I have.","No, I haven’t."],1))}
+${C(T("Talk about experiences","درباره تجربه‌ها صحبت کنید"),`Use: watch the Amir Kabir TV series · read poems of Hafez · play football · make a paper boat · travel to the South`+Q("Have you ever read poems of Hafez?",["Yes, I have.","No, I haven’t."],0))}
+${C(T("Listening task · Conversation 1","تمرین شنیداری · گفتگوی اول"),`The PDF asks learners to listen and complete: <ol><li>Hamid is on a ___ team.</li><li>He has quit the team to ___.</li></ol><span class=f>فایل صوتی در PDF بارگذاری نشده است؛ جای خالی‌ها را هنگام گوش دادن به فایل کتاب تکمیل کنید.</span>`,'tip')}
+${C(T("Listening task · Conversation 2","تمرین شنیداری · گفتگوی دوم"),`Complete while listening: <ol><li>Farideh wants to ___.</li><li>Farideh has tried ___.</li></ol><span class=f>متن فایل صوتی در صفحات PDF موجود نیست.</span>`,'tip')}
+</div>`]);
+P.push(["🔊","Stress",T("Pronunciation · Sentence Stress","تلفظ · تکیه جمله"),`
+${C(T("When all words are important","وقتی همه واژه‌ها مهم هستند"),`In some situations, emergencies for example, all of the words are important. In that case, all words carry stress.<span class=f>در بعضی موقعیت‌ها، مثلاً شرایط اضطراری، همه واژه‌ها مهم هستند و همگی با تکیه بیان می‌شوند.</span>`)}
+<div class=cols>${C(T("A. Listen and repeat","الف) گوش دهید و تکرار کنید"),["Get away!","Turn round!","Wake up!","Hurry up!","Take care!"].map(x=>`<div class=q><b>${x}</b><button class=spk data-sp="${x}">🔊</button></div>`).join(''))}
+${C(T("B. Say with appropriate stress","ب) با تکیه مناسب بیان کنید"),["Watch out!","Come back!","Sit down!","Go away!","Take care!"].map(x=>`<div class=q><b>${x}</b><button class=spk data-sp="${x}">🔊</button></div>`).join(''))}
+</div>`]);
+P.push(["✍️","Gerunds",T("Grammar · Gerunds","دستور زبان · اسم مصدر"),`
+${C(T("What is a gerund?","اسم مصدر چیست؟"),`A gerund is a verb + -ing that works like a noun. A gerund can be a subject or an object in a sentence.<div class=fm><span>verb</span><span class=k>+ ing</span><span>→ noun function</span></div><ul><li><b>Swimming</b> is useful for everyone. (subject)</li><li><b>Reading</b> helps us learn English. (subject)</li><li>Vahid enjoys <b>cycling</b>. (object)</li></ul><span class=f>اسم مصدر از فعل + ing ساخته می‌شود و نقش اسم دارد؛ می‌تواند فاعل یا مفعول باشد.</span>`,'tip')}
+<div class=cols>
+${C(T("Gerund as a subject","اسم مصدر به‌عنوان فاعل"),`A gerund is always singular.<ul><li>Walking <b>makes</b> me happy.</li><li>Playing football <b>was</b> his fun.</li><li>Taking photos <b>is</b> her hobby.</li><li>Learning a language <b>takes</b> time.</li></ul>But two gerunds as a subject take a plural verb: <b>Cycling and jogging are</b> my favorite sports.`)}
+${C(T("Gerund as an object","اسم مصدر به‌عنوان مفعول"),`We can use a gerund after these verbs:<div class=chip>enjoy</div><div class=chip>finish</div><div class=chip>give up</div><div class=chip>imagine</div><div class=chip>keep on</div><div class=chip>practice</div><div class=chip>quit</div><div class=chip>love</div><p>I enjoy swimming. / Maryam loves reading.</p>`)}
+${C(T("Go + gerund","ساختار go + ing"),`We usually use <b>go + gerund</b> to describe recreational activities.<ul><li>Let’s go shopping.</li><li>Yesterday, we went biking.</li><li>go fishing · go skating · go sailing · go skiing · go jogging · go running · go swimming</li></ul>`)}
+${C(T("Gerund after a preposition","اسم مصدر پس از حرف اضافه"),`Use a gerund after a preposition:<ul><li>good <b>at speaking</b></li><li>interested <b>in playing</b> tennis</li><li>think <b>about living</b> in a village</li><li>plans <b>for doing</b> homework</li><li>tired <b>of washing</b> the dishes</li></ul><span class=f>پس از حرف اضافه، فعل به شکل ing می‌آید.</span>`,'tip')}
+${C(T("Do not confuse gerunds and present progressive","اسم مصدر را با حال استمراری اشتباه نگیرید"),`<table><tr><th>Gerund (noun)</th><th>Present progressive (verb)</th></tr><tr><td>Maryam’s hobby is <b>writing</b> poems.</td><td>Maryam is <b>writing</b> an email now.</td></tr><tr><td>My favorite sport is <b>hiking</b>.</td><td>Saeed is <b>cycling</b> now.</td></tr></table>`,'wr')}
+</div>`]);
+P.push(["📝","Gerund Practice",T("Gerunds · Practice and Production","اسم مصدر · تمرین و تولید جمله"),`
+<div class=cols>
+${C(T("A. Change verbs into gerunds","الف) فعل‌ها را به اسم مصدر تبدیل کنید"),Q("___ fast food makes you fat.",["Eating","Eat","Ate"],0)+Q("___ by train is cheap and safe.",["Travel","Traveling","Traveled"],1)+Q("___ English well is one of my goals.",["Write","Writing","Wrote"],1)+Q("___ regular exercise is useful for everyone.",["Do","Doing","Did"],1))}
+${C(T("B. Complete with gerunds","ب) جمله‌ها را کامل کنید"),Q("My sister enjoys ___ in the rain.",["walk","walking","walked"],1)+Q("Mehran loves ___ volleyball.",["playing","play","played"],0)+Q("My dad goes ___ on Fridays.",["fish","fishing","fished"],1)+Q("Has she finished ___ her homework?",["doing","do","did"],0))}
+${C(T("C. Write five sentences","پ) پنج جمله بنویسید"),`Use gerunds as subjects and objects to write about yourself, your family or your friends.<textarea rows=6 placeholder="1. Swimming is...&#10;2. I enjoy...&#10;3. My friend loves..."></textarea>`)}
+${C(T("D. Identify the gerund","ت) اسم مصدر را مشخص کنید"),Q("They were watching a football match when I called.",["watching","called","were"],0)+Q("Saeed is cycling in the park right now.",["cycling","park","right"],0)+Q("Farzaneh enjoys watching scientific movies.",["enjoys","watching","scientific"],1)+Q("My favorite sport is hiking.",["favorite","sport","hiking"],2))}
+${C(T("Notices with NO + -ing","تابلوهای ممنوعیت"),`In notices, NO before an -ing form means that the activity is forbidden here.<div class=cols><div class=cd style="text-align:center"><div class=sc>🚫 PARKING</div>NO PARKING</div><div class=cd style="text-align:center"><div class=sc>🚫 FISHING</div>NO FISHING</div><div class=cd style="text-align:center"><div class=sc>🚭</div>NO SMOKING</div></div><span class=f>در تابلوها NO + ing یعنی انجام آن کار ممنوع است.</span>`)}
+${C(T("E. Prepositions + gerunds","ث) حروف اضافه + اسم مصدر"),`Complete the rule: A verb after a preposition is usually in the ___ form.<br>${Q("Choose the correct answer.",["-ing","base form","past form"],0)}Examples: at speaking · in playing · about living · for doing · of washing`,'tip')}
+</div>`]);
+P.push(["📚","Glossary",T("Lesson 2 · Glossary","واژه‌نامه درس ۲"),`<input id=gs placeholder="Search English or Persian · جستجو" style="width:100%;padding:11px 16px;font-size:1rem" oninput="glr(this.value)"><table style="margin-top:12px"><tr><th>Word / phrase</th><th>Meaning and example</th><th>فارسی</th></tr><tbody id=gl></tbody></table>`]);
+const EX=[
+["Which activity is mentioned as good for health?",["Jogging","Smoking","Sitting all day"],0],
+["Sina rarely…",["goes out","reads books","visits Behzad"],0],
+["How much weight has Sina gained?",["Five kilos","Two kilos","Ten kilos"],0],
+["“Couch potato” describes someone who…",["sits a lot","runs daily","eats vegetables"],0],
+["A balanced diet contains…",["different food groups in correct amounts","only rice","only fruit"],0],
+["A heartbeat is…",["the regular movement of the heart","blood pressure","a food habit"],0],
+["Physical means…",["relating to the body","relating to feelings","recent"],0],
+["Prevent means…",["stop something from happening","make something happen","measure something"],0],
+["Which is a prefix?",["re-","-ness","-ful"],0],
+["The suffix -ly can make an…",["adverb","noun","pronoun"],0],
+["Which sentence is present perfect?",["I have watched that movie.","I watched it yesterday.","I watch movies."],0],
+["Choose the correct form.",["She has written a letter.","She have written a letter.","She has wrote a letter."],0],
+["We have lived here ___ 2010.",["since","for","yet"],0],
+["“Look after” means…",["take care of","call again","wake up"],0],
+["Which question asks about experience?",["Have you ever played golf?","Did you play yesterday?","Are you playing now?"],0],
+["In an emergency, all important words can carry…",["stress","a suffix","a prefix"],0],
+["A gerund is…",["verb + -ing working as a noun","a past verb","a prefix"],0],
+["Which is a gerund as a subject?",["Swimming is useful.","I am swimming now.","I swim every day."],0],
+["Which verb is commonly followed by a gerund?",["enjoy","must","can"],0],
+["Choose the correct phrase.",["interested in playing tennis","interested in play tennis","interested to playing tennis"],0]
+];
+P.push(["🏆","Final Exam",T("Final Exam · 20 Questions","آزمون نهایی · ۲۰ سؤال"),`<div class=cols>${C(T("Your result","نتیجه شما"),`<div class=sc><span id=sc>0</span> / 20</div><div class=rb><i id=rb></i></div><div id=gr class=ex>Answered <span id=an>0</span>/20</div><button class=btn style="margin-top:10px" onclick="mountExam()">↻ Restart</button>`,'ok')}</div><div id=exam class=cd style="margin-top:16px"></div>`]);
+function mark(i){DN=DN.includes(i)?DN.filter(x=>x!=i):[...DN,i];try{localStorage.setItem('lesson2done',JSON.stringify(DN))}catch(e){}rd()}
+function rd(){document.querySelectorAll('.dnb').forEach((b,i)=>b.innerHTML=DN.includes(i)?'✔ Done · انجام شد':'☐ Mark as done · تمام شد');[...document.getElementById('sd').children].forEach((b,i)=>b.classList.toggle('dn',DN.includes(i)));document.getElementById('dc').textContent=DN.length;document.getElementById('dp').style.width=DN.length/P.length*100+'%'}
+function glr(q){q=(q||'').toLowerCase();document.getElementById('gl').innerHTML=Object.keys(W).sort().filter(x=>!q||x.includes(q)||W[x][1].toLowerCase().includes(q)||W[x][0].toLowerCase().includes(q)).map(x=>`<tr><td><b class=w data-k="${x}">${x}</b><span class=spk data-sp="${x}">🔊</span><div class=ex>${PH[x]||''}</div></td><td>${W[x][0]}<div class=ex>${W[x][2]}</div></td><td style="direction:rtl;font-family:Vazirmatn;color:var(--acc2)">${W[x][1]}</td></tr>`).join('')}
+function mountExam(){let sc=0,an=0;document.getElementById('exam').innerHTML=EX.map((e,i)=>Q((i+1)+'. '+e[0],e[1],e[2])).join('');document.getElementById('sc').textContent=0;document.getElementById('an').textContent=0;document.getElementById('rb').style.width='0';document.getElementById('gr').innerHTML='Answered <span id=an>0</span>/20';}
+const st=document.getElementById('st'),sd=document.getElementById('sd');let c=0,score=0,answered=0;
+P.forEach((p,i)=>{const d=document.createElement('section');d.className='pg';d.innerHTML=`<div class=hd><div class=ic>${p[0]}</div><h2>${p[2]}</h2><span class=pn>${i+1} / ${P.length}</span></div>`+k(p[3])+`<div style="margin-top:22px;text-align:center"><button class="btn dnb" onclick="mark(${i})"></button></div>`;st.append(d);const b=document.createElement('button');b.innerHTML=`<i>${p[0]}</i>${p[2]}<span class=n>${i+1}</span>`;b.onclick=()=>go(i);sd.append(b)});
+const pg=[...st.querySelectorAll('.pg')];
+document.getElementById('jump').innerHTML=P.slice(1).map((p,i)=>`<div class="cd go" onclick="go(${i+1})"><span style="font-size:1.4rem">${p[0]}</span> <b>${p[2]}</b></div>`).join('');
+mountExam();glr();rd();
+document.getElementById('fz').onclick=e=>{const d=+e.target.dataset.v;if(d){fs=Math.max(13,Math.min(21,fs+d));document.body.style.fontSize=fs+'px'}};
+document.getElementById('menu').onclick=()=>sd.classList.toggle('on');
+document.getElementById('gear').onclick=()=>document.getElementById('tl').classList.toggle('on');
+function go(n){n=Math.max(0,Math.min(P.length-1,n));c=n;pg.forEach((p,i)=>{p.className='pg '+(i==n?'':i<n?'bf':'af');if(i==n)p.scrollTop=0});[...sd.children].forEach((b,i)=>b.classList.toggle('on',i==n));document.getElementById('br').style.width=((n+1)/P.length*100)+'%';document.getElementById('ct').textContent=(n+1)+' / '+P.length;document.getElementById('pv').disabled=!n;document.getElementById('nx').disabled=n==P.length-1;document.getElementById('pop').classList.remove('on');sd.classList.remove('on');document.getElementById('tl').classList.remove('on')}
+document.getElementById('pv').onclick=()=>go(c-1);document.getElementById('nx').onclick=()=>go(c+1);
+document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'||e.target.tagName=='TEXTAREA')return;if(e.key=='ArrowRight')go(c+1);if(e.key=='ArrowLeft')go(c-1)});
+function setS(g,v){document.querySelectorAll('#'+g+' button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));document.body.dataset[g=='lg'?'l':'t']=v;try{localStorage.setItem(g,v)}catch(e){}}
+['lg','th'].forEach(g=>{document.getElementById(g).onclick=e=>{if(e.target.dataset.v)setS(g,e.target.dataset.v)};try{const v=localStorage.getItem(g);if(v)setS(g,v)}catch(e){}});
+document.addEventListener('click',e=>{const t=e.target,pop=document.getElementById('pop');
+if(t.dataset.sp){speak(t.dataset.sp);return}
+if(t.classList.contains('w')){const m=W[t.dataset.k];if(m){pop.innerHTML=`<span class="x spk" style="float:right;margin:0">✕</span><b>${t.dataset.k}</b> <span class=spk data-sp="${t.dataset.k}">🔊</span><div class=ex style="color:var(--acc2)">${PH[t.dataset.k]||''}</div><div>🇬🇧 ${m[0]}</div><div style="direction:rtl;font-family:Vazirmatn;color:var(--acc2)">🇮🇷 ${m[1]}</div><div class=ex>e.g. ${m[2]}</div>`;pop.classList.add('on');return}}
+if(!t.closest('.pop')||t.classList.contains('x'))pop.classList.remove('on');
+const q=t.closest('.q');if(t.dataset.i!==undefined&&q&&!q.dataset.done){q.dataset.done=1;const r=+t.dataset.i==+q.dataset.a;t.classList.add(r?'ok':'no');if(!r)q.querySelectorAll('.o button')[q.dataset.a].classList.add('ok');if(q.dataset.x){const d=document.createElement('div');d.className='ex';d.textContent='💡 '+q.dataset.x;q.append(d)}
+if(q.closest('#exam')){answered++;if(r)score++;document.getElementById('sc').textContent=score;document.getElementById('an').textContent=answered;document.getElementById('rb').style.width=score*5+'%';if(answered==20)document.getElementById('gr').textContent=score>=18?'Excellent! · عالی':score>=13?'Good job! · آفرین':'Review and try again · دوباره مرور کنید'}}
+});
+go(0);
+</script></body></html>
