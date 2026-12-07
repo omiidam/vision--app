@@ -9572,7 +9572,7 @@ html[data-book="2"] .rb-legend {
   <header class="sp-page-bar">
     <button type="button" class="sp-page-icon" id="closeStudyPage" aria-label="بازگشت به صفحهٔ خانه">←</button>
     <div class="sp-page-heading">
-      <span class="sp-page-kicker" lang="fa">کتاب ویژن ۱ · برنامهٔ مطالعه</span>
+      <span class="sp-page-kicker" id="spPageKicker" lang="fa">کتاب ویژن ۱ · برنامهٔ مطالعه</span>
       <strong id="studyPageTitle" lang="fa">درخت یادگیری</strong>
     </div>
     <div class="sp-page-progress" aria-label="پیشرفت برنامهٔ مطالعه">
@@ -9616,7 +9616,7 @@ html[data-book="2"] .rb-legend {
   <header class="eh-bar">
     <button type="button" class="er-icon" id="closeExamHall" aria-label="بازگشت به صفحهٔ خانه">←</button>
     <div class="eh-heading">
-      <span class="er-kicker" lang="fa">کتاب ویژن ۱ · میز آزمون</span>
+      <span class="er-kicker" id="examHallKicker" lang="fa">کتاب ویژن ۱ · میز آزمون</span>
       <strong id="examHallTitle" lang="fa">سالن آزمون</strong>
     </div>
     <div class="eh-progress" aria-label="پیشرفت سالن آزمون">
@@ -11625,6 +11625,8 @@ html[data-book="2"] .rb-legend {
       studyDesc: 'مسیر کامل و دوزبانهٔ هر چهار درس — درخت مطالعه را باز کنید تا هر مرحله و بخش را به ترتیب ببینید.',
       examTitle: '۳۱ برگه. یک مسیر روشن.',
       browse: 'کاوش در چهار درس',
+      studyKicker: 'کتاب ویژن ۱ · برنامهٔ مطالعه',
+      examKicker: 'کتاب ویژن ۱ · میز آزمون',
       docTitle: 'ویژن ۱ · خوانندهٔ شیشه‌ای | کتاب انگلیسی برای فارسی‌زبانان',
       metaDesc: 'خوانندهٔ دوزبانه و شیشه‌ای کتاب ویژن ۱ برای فارسی‌زبانان: چهار درس، شصت بخش تعاملی، صدای واژه‌ها و سی‌ویک برگهٔ آزمون.'
     },
@@ -11648,6 +11650,8 @@ html[data-book="2"] .rb-legend {
       studyDesc: 'درخت مطالعهٔ درس ۲ با شش مرحلهٔ روشن، از آماده‌سازی تا سنجش پایانی — همراه با واژه‌نامه و آزمون.',
       examTitle: '۸ برگه. یک مسیر روشن.',
       browse: 'کاوش در درس ۲',
+      studyKicker: 'کتاب ویژن ۲ · برنامهٔ مطالعه',
+      examKicker: 'کتاب ویژن ۲ · میز آزمون',
       docTitle: 'ویژن ۲ · زندگی سالم‌تر و طولانی‌تر | خوانندهٔ شیشه‌ای',
       metaDesc: 'درس ۲ کتاب ویژن ۲ پایهٔ یازدهم با هجده بخش تعاملی، واژه‌نامهٔ دوزبانه، درخت مطالعه و هشت برگهٔ آزمون.'
     }
@@ -11716,9 +11720,13 @@ html[data-book="2"] .rb-legend {
 
     var studyDesc = $('#studyPlanDesc');
     if (studyDesc) studyDesc.textContent = chrome.studyDesc;
+    var spPageKicker = $('#spPageKicker');
+    if (spPageKicker) spPageKicker.textContent = chrome.studyKicker;
 
     var examsTitle = $('#examsTitle');
     if (examsTitle) examsTitle.textContent = chrome.examTitle;
+    var examHallKicker = $('#examHallKicker');
+    if (examHallKicker) examHallKicker.textContent = chrome.examKicker;
 
     var footerBrand = $('#footerBrand');
     if (footerBrand) footerBrand.innerHTML = '<span class="brand-mark">V<span>' + state.book + '</span></span> ' + book.fa;

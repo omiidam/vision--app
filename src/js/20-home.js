@@ -672,6 +672,8 @@
       studyDesc: 'مسیر کامل و دوزبانهٔ هر چهار درس — درخت مطالعه را باز کنید تا هر مرحله و بخش را به ترتیب ببینید.',
       examTitle: '۳۱ برگه. یک مسیر روشن.',
       browse: 'کاوش در چهار درس',
+      studyKicker: 'کتاب ویژن ۱ · برنامهٔ مطالعه',
+      examKicker: 'کتاب ویژن ۱ · میز آزمون',
       docTitle: 'ویژن ۱ · خوانندهٔ شیشه‌ای | کتاب انگلیسی برای فارسی‌زبانان',
       metaDesc: 'خوانندهٔ دوزبانه و شیشه‌ای کتاب ویژن ۱ برای فارسی‌زبانان: چهار درس، شصت بخش تعاملی، صدای واژه‌ها و سی‌ویک برگهٔ آزمون.'
     },
@@ -695,6 +697,8 @@
       studyDesc: 'درخت مطالعهٔ درس ۲ با شش مرحلهٔ روشن، از آماده‌سازی تا سنجش پایانی — همراه با واژه‌نامه و آزمون.',
       examTitle: '۸ برگه. یک مسیر روشن.',
       browse: 'کاوش در درس ۲',
+      studyKicker: 'کتاب ویژن ۲ · برنامهٔ مطالعه',
+      examKicker: 'کتاب ویژن ۲ · میز آزمون',
       docTitle: 'ویژن ۲ · زندگی سالم‌تر و طولانی‌تر | خوانندهٔ شیشه‌ای',
       metaDesc: 'درس ۲ کتاب ویژن ۲ پایهٔ یازدهم با هجده بخش تعاملی، واژه‌نامهٔ دوزبانه، درخت مطالعه و هشت برگهٔ آزمون.'
     }
@@ -763,9 +767,13 @@
 
     var studyDesc = $('#studyPlanDesc');
     if (studyDesc) studyDesc.textContent = chrome.studyDesc;
+    var spPageKicker = $('#spPageKicker');
+    if (spPageKicker) spPageKicker.textContent = chrome.studyKicker;
 
     var examsTitle = $('#examsTitle');
     if (examsTitle) examsTitle.textContent = chrome.examTitle;
+    var examHallKicker = $('#examHallKicker');
+    if (examHallKicker) examHallKicker.textContent = chrome.examKicker;
 
     var footerBrand = $('#footerBrand');
     if (footerBrand) footerBrand.innerHTML = '<span class="brand-mark">V<span>' + state.book + '</span></span> ' + book.fa;
