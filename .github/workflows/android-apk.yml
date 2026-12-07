@@ -1,3 +1,4 @@
+# Builds the single-file reader and debug APK for Vision 1 + Vision 2.
 name: Build Android APK
 
 on:
@@ -74,9 +75,9 @@ jobs:
       - name: Write job summary
         run: |
           {
-            echo "## Book Vision 1 APK"
+            echo "## Book Vision APK"
             echo ""
-            echo "Built \`BookVision1-debug.apk\` successfully."
+            echo "Built \`BookVision1-debug.apk\` successfully for Vision 1 + Vision 2."
             echo ""
             echo "Download it from the **Artifacts** section of this workflow run."
           } >> "$GITHUB_STEP_SUMMARY"
